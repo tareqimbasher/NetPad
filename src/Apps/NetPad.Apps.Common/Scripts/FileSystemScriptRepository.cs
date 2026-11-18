@@ -60,32 +60,29 @@ public class FileSystemScriptRepository : IScriptRepository
 
         foreach (var scriptFile in EnumerateScriptFiles())
         {
-            var scriptId = ReadScriptId(scriptFile);
-            if (scriptId == null) continue;
+            var name = Script.GetNameFromPath(scriptFile);
+            ScriptSerializer.ScriptHeader header;
 
-            ScriptSerializer.ScriptData? scriptData = null;
-            using (var sr = File.OpenText(scriptFile))
+            try
             {
-                // Skip first line (script ID)
-                sr.ReadLine();
-                if (sr.ReadLine() is { } secondLine)
-                {
-                    scriptData = ScriptSerializer.DeserializeScriptData(secondLine);
-                }
+                using var reader = File.OpenText(scriptFile);
+                header = ScriptSerializer.ReadHeader(name, reader);
             }
-
-            if (scriptData == null)
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidScriptFormatException)
             {
+                _logger.LogWarning("Skipped script file {FilePath}: {Reason}", scriptFile, e.Message);
                 continue;
             }
 
+            var config = header.Data.Config;
+
             summaries.Add(new ScriptSummary(
-                scriptId.Value,
-                Path.GetFileNameWithoutExtension(scriptFile),
-                scriptFile.Replace(Path.PathSeparator, '/'),
-                scriptData.Config.Kind ?? ScriptKind.Program,
-                scriptData.Config.TargetFrameworkVersion ?? scriptData.Config.ToScriptConfig(_dotNetInfo).TargetFrameworkVersion,
-                scriptData.DataConnection?.Id));
+                header.Id,
+                name,
+                scriptFile,
+                config.Kind ?? ScriptKind.Program,
+                config.TargetFrameworkVersion ?? config.ToScriptConfig(_dotNetInfo).TargetFrameworkVersion,
+                header.Data.DataConnection?.Id));
         }
 
         return Task.FromResult<IList<ScriptSummary>>(summaries);
@@ -226,16 +223,34 @@ public class FileSystemScriptRepository : IScriptRepository
 
     private IEnumerable<string> EnumerateScriptFiles()
     {
+        var dirPath = GetRepositoryDirPath();
+
+        if (!Directory.Exists(dirPath))
+        {
+            return [];
+        }
+
         return Directory.EnumerateFiles(
-            GetRepositoryDirPath(),
+            dirPath,
             $"*.{Script.STANDARD_EXTENSION_WO_DOT}",
-            SearchOption.AllDirectories);
+            new EnumerationOptions
+            {
+                RecurseSubdirectories = true,
+                IgnoreInaccessible = true
+            });
     }
 
     private static Guid? ReadScriptId(string filePath)
     {
-        var firstLine = File.ReadLines(filePath).FirstOrDefault();
-        return Guid.TryParse(firstLine, out var id) ? id : null;
+        try
+        {
+            using var reader = File.OpenText(filePath);
+            return ScriptSerializer.ReadId(reader);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
     }
 
     private async Task<Script> DeserializeScriptAsync(string path, string data)

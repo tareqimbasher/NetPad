@@ -12,6 +12,8 @@ namespace NetPad.Apps.Scripts;
 /// </summary>
 public static class ScriptSerializer
 {
+    private const string CodeMarker = "#Code";
+
     public static string Serialize(Script script)
     {
         SerializedDataConnection? serializedDataConnection = null;
@@ -45,37 +47,21 @@ public static class ScriptSerializer
 
         return $"{script.Id}\n" +
                $"{JsonSerializer.Serialize(scriptData)}\n" +
-               "#Code\n" +
+               $"{CodeMarker}\n" +
                $"{script.Code}";
     }
 
     public static async Task<Script> DeserializeAsync(string name, string data, IDataConnectionRepository dataConnectionRepository, IDotNetInfo dotNetInfo)
     {
-        var lines = data.Split("\n").ToList();
+        using var reader = new StringReader(data);
+        var header = ReadHeader(name, reader);
+        var code = reader.ReadToEnd();
 
-        // Parse ID
-        if (!Guid.TryParse(lines[0], out var id) || id == default)
-            throw new InvalidScriptFormatException(name, "Invalid or non-existent ID.");
+        var script = new Script(header.Id, name, header.Data.Config.ToScriptConfig(dotNetInfo), code);
 
-        int ixCodeMarker = lines.FindIndex(l => l.Trim() == "#Code");
-        if (ixCodeMarker < 0)
-            throw new InvalidScriptFormatException(name, "The script is missing #Code identifier.");
-
-        // Parse script data (skip first line (ID) and take up to code marker)
-        var scriptDataStr = string.Join("\n", lines.Skip(1).Take(lines.Count - (lines.Count - ixCodeMarker + 1))).Trim();
-        if (string.IsNullOrWhiteSpace(scriptDataStr))
-            throw new InvalidScriptFormatException(name, "The script is missing its config data.");
-
-        var scriptData = DeserializeScriptData(scriptDataStr) ?? throw new InvalidScriptFormatException(name, "Could not deserialize config data");
-
-        // Parse code
-        var code = string.Join("\n", lines.Skip(ixCodeMarker + 1));
-
-        var script = new Script(id, name, scriptData.Config.ToScriptConfig(dotNetInfo), code);
-
-        if (scriptData.DataConnection != null)
+        if (header.Data.DataConnection != null)
         {
-            var connection = await dataConnectionRepository.GetAsync(scriptData.DataConnection.Id);
+            var connection = await dataConnectionRepository.GetAsync(header.Data.DataConnection.Id);
 
             if (connection == null)
             {
@@ -83,13 +69,77 @@ public static class ScriptSerializer
             }
 
             if (connection != null)
+            {
                 script.SetDataConnection(connection);
+            }
         }
 
         return script;
     }
 
-    public static ScriptData? DeserializeScriptData(string json)
+    /// <summary>
+    /// Reads the ID from the first line of a script file, or null if that line is not a valid script ID.
+    /// </summary>
+    public static Guid? ReadId(TextReader reader)
+    {
+        return Guid.TryParse(reader.ReadLine(), out var id) && id != Guid.Empty ? id : null;
+    }
+
+    /// <summary>
+    /// Reads the ID and config at the top of a script file, stopping after the code marker line so that
+    /// the rest of <paramref name="reader"/> is the script's code.
+    /// </summary>
+    /// <param name="name">The script name, used in error messages.</param>
+    /// <param name="reader">A reader positioned at the start of the script file.</param>
+    /// <exception cref="InvalidScriptFormatException">The ID, code marker or config is missing or invalid.</exception>
+    public static ScriptHeader ReadHeader(string name, TextReader reader)
+    {
+        var id = ReadId(reader) ?? throw new InvalidScriptFormatException(name, "Invalid or non-existent ID.");
+
+        var configLines = new List<string>();
+        var foundCodeMarker = false;
+
+        while (reader.ReadLine() is { } line)
+        {
+            if (line.Trim() == CodeMarker)
+            {
+                foundCodeMarker = true;
+                break;
+            }
+
+            configLines.Add(line);
+        }
+
+        if (!foundCodeMarker)
+        {
+            throw new InvalidScriptFormatException(name, $"The script is missing {CodeMarker} identifier.");
+        }
+
+        var scriptDataStr = string.Join("\n", configLines).Trim();
+        if (string.IsNullOrWhiteSpace(scriptDataStr))
+        {
+            throw new InvalidScriptFormatException(name, "The script is missing its config data.");
+        }
+
+        ScriptData? scriptData;
+        try
+        {
+            scriptData = DeserializeScriptData(scriptDataStr);
+        }
+        catch (Exception ex)
+        {
+            throw new InvalidScriptFormatException(name, $"Could not deserialize config data: {ex.Message}", ex);
+        }
+
+        if (scriptData == null)
+        {
+            throw new InvalidScriptFormatException(name, "Could not deserialize config data");
+        }
+
+        return new ScriptHeader(id, scriptData);
+    }
+
+    private static ScriptData? DeserializeScriptData(string json)
     {
         var scriptData = JsonSerializer.Deserialize<ScriptData>(json);
 
@@ -105,6 +155,10 @@ public static class ScriptSerializer
         return scriptData;
     }
 
+    /// <summary>
+    /// The ID and config stored at the top of a script file, before its code.
+    /// </summary>
+    public record ScriptHeader(Guid Id, ScriptData Data);
 
     public class ScriptData(ScriptConfigData config, SerializedDataConnection? dataConnection)
     {
