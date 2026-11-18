@@ -71,12 +71,13 @@ Both variants have the same features and are equally maintained. The Native (vNe
 
 These packages are maintained by community members.
 
-| Installer                                                                                                                                                     | Channel    | Command                                              |
-|---------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|------------------------------------------------------|
-| [![AUR Version](https://img.shields.io/aur/version/netpad-bin)](https://aur.archlinux.org/packages/netpad-bin)                                                | **stable** | `yay -S netpad-bin`                                  |
-| [![AUR Version](https://img.shields.io/aur/version/netpad-vnext-bin)](https://aur.archlinux.org/packages/netpad-vnext-bin)                                    | **vNext**  | `yay -S netpad-vnext-bin`                            |
-| [![WinGet Package Version](https://img.shields.io/winget/v/TareqImbasher.NetPad?color=%23097bbb)](https://winstall.app/apps/TareqImbasher.NetPad)             | **stable** | `winget install --id=TareqImbasher.NetPad  -e`       |
-| [![WinGet Package Version](https://img.shields.io/winget/v/TareqImbasher.NetPad.vNext?color=%23097bbb)](https://winstall.app/apps/TareqImbasher.NetPad.vNext) | **vNext**  | `winget install --id=TareqImbasher.NetPad.vNext  -e` |
+| Installer                                                                                                                                                                       | Channel    | Command                                                                                                    |
+|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|------------------------------------------------------------------------------------------------------------|
+| [![AUR Version](https://img.shields.io/aur/version/netpad-bin)](https://aur.archlinux.org/packages/netpad-bin)                                                                  | **stable** | `yay -S netpad-bin`                                                                                        |
+| [![AUR Version](https://img.shields.io/aur/version/netpad-vnext-bin)](https://aur.archlinux.org/packages/netpad-vnext-bin)                                                      | **vNext**  | `yay -S netpad-vnext-bin`                                                                                  |
+| [![WinGet Package Version](https://img.shields.io/winget/v/TareqImbasher.NetPad?color=%23097bbb)](https://winstall.app/apps/TareqImbasher.NetPad)                               | **stable** | `winget install --id=TareqImbasher.NetPad  -e`                                                             |
+| [![WinGet Package Version](https://img.shields.io/winget/v/TareqImbasher.NetPad.vNext?color=%23097bbb)](https://winstall.app/apps/TareqImbasher.NetPad.vNext)                   | **vNext**  | `winget install --id=TareqImbasher.NetPad.vNext  -e`                                                       |
+| [![Scoop Version](https://img.shields.io/scoop/v/netpad?bucket=https%3A%2F%2Fgithub.com%2Fzeldrisho%2Fscoop-bucket&color=%23097bbb)](https://github.com/zeldrisho/scoop-bucket) | **vNext**  | `scoop bucket add zeldrisho https://github.com/zeldrisho/scoop-bucket`<br>`scoop install zeldrisho/netpad` |
 
 ## Updates
 
