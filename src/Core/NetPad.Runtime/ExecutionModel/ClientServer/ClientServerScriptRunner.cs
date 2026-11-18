@@ -243,15 +243,15 @@ public partial class ClientServerScriptRunner : IScriptRunner
             catch (CannotRunScriptException ex)
             {
                 await _combinedOutputWriter.WriteAsync(new ScriptOutput(ScriptOutputKind.Error, ex.Message));
-                run.SetResult(RunResult.RunAttemptFailure());
                 _ = _appStatusMessagePublisher.PublishNoticeAsync(_script.Id, "Could not run script", AppStatusMessageSeverity.Error);
+                run.SetResult(RunResult.RunAttemptFailure());
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error running script");
                 await _combinedOutputWriter.WriteAsync(new ScriptOutput(ScriptOutputKind.Error, ex.ToString()));
-                run.SetResult(RunResult.RunAttemptFailure());
                 _ = _appStatusMessagePublisher.PublishNoticeAsync(_script.Id, "Script finished with an error", AppStatusMessageSeverity.Error);
+                run.SetResult(RunResult.RunAttemptFailure());
             }
         });
 
