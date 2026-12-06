@@ -48,14 +48,11 @@ internal class EntityFrameworkResourcesGenerator(
             ApplicationCode = applicationCode
         };
 
-        var providerReference =
-            EntityFrameworkPackageUtils.GetProviderReference(efDbConnection, targetFrameworkVersion);
-
         return new DataConnectionResources(efDbConnection, DateTime.UtcNow)
         {
             SourceCode = sourceCode,
             Assembly = result.Assembly,
-            RequiredReferences = [providerReference],
+            RequiredReferences = [..result.RequiredReferences],
             DatabaseStructure = result.DatabaseStructure
         };
     }

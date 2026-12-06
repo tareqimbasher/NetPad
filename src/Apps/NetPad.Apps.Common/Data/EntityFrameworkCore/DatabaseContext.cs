@@ -25,7 +25,7 @@ public class DatabaseContext(DbContextOptions<DatabaseContext> options) : DbCont
         return Create(options => connection.ConfigureDbContextOptions(options, passwordProtector));
     }
 
-    public async Task<DataConnectionTestResult> TestConnectionAsync()
+    public async Task<DataConnectionTestResult> TestConnectionAsync(Func<Exception, string?>? explainError = null)
     {
         try
         {
@@ -37,7 +37,7 @@ public class DatabaseContext(DbContextOptions<DatabaseContext> options) : DbCont
         }
         catch (Exception ex)
         {
-            return DataConnectionTestResult.Failed(ex.Message);
+            return DataConnectionTestResult.Failed(explainError?.Invoke(ex) ?? ex.Message);
         }
     }
 

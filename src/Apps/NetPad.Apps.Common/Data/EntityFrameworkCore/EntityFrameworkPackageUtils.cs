@@ -35,6 +35,18 @@ public static class EntityFrameworkPackageUtils
     public const string ToolsPackageId = "Microsoft.EntityFrameworkCore.Tools";
 
     /// <summary>
+    /// A package that SQL Server's driver (Microsoft.Data.SqlClient) depends on since its version 7. The driver uses
+    /// it to load sign-in methods that are no longer built in.
+    /// </summary>
+    public const string SqlClientExtensionsAbstractionsPackageId = "Microsoft.Data.SqlClient.Extensions.Abstractions";
+
+    /// <summary>
+    /// The package that adds Microsoft Entra ID sign-in to version 7 and newer of SQL Server's driver. Older versions
+    /// of the driver have it built in.
+    /// </summary>
+    public const string SqlClientAzurePackageId = "Microsoft.Data.SqlClient.Extensions.Azure";
+
+    /// <summary>
     /// Gets the package of the EF Core provider a connection uses, at the version to use for a .NET framework version.
     /// This is the only EF Core package a script that uses the connection references.
     /// </summary>
@@ -67,6 +79,35 @@ public static class EntityFrameworkPackageUtils
             new PackageReference(DesignPackageId, DesignPackageId, entityFrameworkCoreVersion),
             new PackageReference(ToolsPackageId, ToolsPackageId, entityFrameworkCoreVersion),
         ];
+    }
+
+    public static bool IsDesignTimePackage(string packageId)
+    {
+        return packageId.Equals(DesignPackageId, StringComparison.OrdinalIgnoreCase)
+               || packageId.Equals(ToolsPackageId, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    /// Gets the packages, besides the provider, that a connection needs in order to sign in.
+    /// </summary>
+    public static PackageReference[] GetSignInReferences(
+        EntityFrameworkDatabaseConnection connection,
+        ProjectAssetsFile providerRestore)
+    {
+        if (connection is not IMsSqlServerConnection msSqlServerConnection
+            || !MsSqlServerUtils.UsesEntraSignIn(msSqlServerConnection))
+        {
+            return [];
+        }
+
+        // Only drivers that keep Entra sign-in in a separate package depend on the abstractions package. The Azure
+        // package is released with the same version numbers and requires a matching abstractions version, so it is
+        // pinned to the version the driver resolved.
+        var abstractions = providerRestore.FindPackage(SqlClientExtensionsAbstractionsPackageId);
+
+        return abstractions == null
+            ? []
+            : [new PackageReference(SqlClientAzurePackageId, SqlClientAzurePackageId, abstractions.Version)];
     }
 
     // The newest stable provider release for each .NET version. Where the provider has none for a .NET version yet,

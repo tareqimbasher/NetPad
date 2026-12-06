@@ -17,10 +17,12 @@ public abstract class EntityFrameworkDatabaseServerConnection(
         DbContextOptionsBuilder builder,
         IDataConnectionPasswordProtector passwordProtector);
 
+    public virtual string? ExplainConnectionError(Exception exception) => null;
+
     public override async Task<DataConnectionTestResult> TestConnectionAsync(
         IDataConnectionPasswordProtector passwordProtector)
     {
         await using var dbContext = DatabaseContext.Create(this, passwordProtector);
-        return await dbContext.TestConnectionAsync();
+        return await dbContext.TestConnectionAsync(ExplainConnectionError);
     }
 }

@@ -28,4 +28,7 @@ public sealed class MsSqlServerDatabaseServerConnection(Guid id, string name, Sc
 
     public override Task<IReadOnlyList<string>> GetDatabasesAsync(IDataConnectionPasswordProtector passwordProtector)
         => MsSqlServerUtils.GetDatabasesAsync(this, passwordProtector);
+
+    public override string? ExplainConnectionError(Exception exception)
+        => MsSqlServerConnectionErrors.Explain(exception);
 }

@@ -12,6 +12,7 @@ using NetPad.Data;
 using NetPad.Data.Metadata;
 using NetPad.Data.Security;
 using NetPad.DotNet;
+using NetPad.DotNet.References;
 using NetPad.Embedded;
 using NetPad.IO;
 
@@ -81,7 +82,16 @@ public class EntityFrameworkDatabaseScaffolder(
             DatabaseStructure? databaseStructure =
                 await GetDatabaseStructureAsync(project, model.DbContextFile.ClassName);
 
-            return new ScaffoldResult(model, new AssemblyImage(assemblyFilePath), databaseStructure);
+            var requiredReferences = project.References
+                .OfType<PackageReference>()
+                .Where(reference => !EntityFrameworkPackageUtils.IsDesignTimePackage(reference.PackageId))
+                .ToArray();
+
+            return new ScaffoldResult(
+                model,
+                new AssemblyImage(assemblyFilePath),
+                databaseStructure,
+                requiredReferences);
         }
         finally
         {
@@ -126,16 +136,23 @@ public class EntityFrameworkDatabaseScaffolder(
 
         var efTool = CreateEfToolInvocation(project, targetFrameworkVersion);
 
-        await RunEfToolAsync(
-            "Scaffolding",
-            project.ProjectDirectoryPath.Path,
-            targetFrameworkVersion,
-            efTool.GetScaffoldArguments(
-                connection.GetConnectionString(dataConnectionPasswordProtector),
-                connection.EntityFrameworkProviderName,
-                DbContextName,
-                dbModelOutputDirPath.Path,
-                connection.ScaffoldOptions));
+        try
+        {
+            await RunEfToolAsync(
+                "Scaffolding",
+                project.ProjectDirectoryPath.Path,
+                targetFrameworkVersion,
+                efTool.GetScaffoldArguments(
+                    connection.GetConnectionString(dataConnectionPasswordProtector),
+                    connection.EntityFrameworkProviderName,
+                    DbContextName,
+                    dbModelOutputDirPath.Path,
+                    connection.ScaffoldOptions));
+        }
+        catch (Exception ex) when (connection.ExplainConnectionError(ex) is { } explanation)
+        {
+            throw new Exception(explanation, ex);
+        }
 
         if (connection.ScaffoldOptions?.OptimizeDbContext == true)
         {
@@ -270,13 +287,16 @@ public class EntityFrameworkDatabaseScaffolder(
 
         await project.AddReferenceAsync(providerReference);
 
-        // Read the EF Core version before adding the design-time packages, which could raise it. Adding the provider
-        // has already restored the project.
-        var entityFrameworkCoreVersion = ProjectAssetsFile.Read(project.AssetsFilePath.Path)
-            .GetPackageVersion(EntityFrameworkPackageUtils.EntityFrameworkCorePackageId);
+        // Read what the provider resolved before adding more packages, which could raise the EF Core version.
+        var providerRestore = ProjectAssetsFile.Read(project.AssetsFilePath.Path);
+        var entityFrameworkCoreVersion =
+            providerRestore.GetPackageVersion(EntityFrameworkPackageUtils.EntityFrameworkCorePackageId);
 
         await project.AddReferencesAsync(
-            EntityFrameworkPackageUtils.GetDesignTimeReferences(entityFrameworkCoreVersion));
+        [
+            ..EntityFrameworkPackageUtils.GetSignInReferences(connection, providerRestore),
+            ..EntityFrameworkPackageUtils.GetDesignTimeReferences(entityFrameworkCoreVersion)
+        ]);
 
         return project;
     }

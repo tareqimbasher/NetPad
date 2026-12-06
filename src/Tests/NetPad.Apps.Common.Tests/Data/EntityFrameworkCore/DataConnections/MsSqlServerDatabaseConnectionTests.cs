@@ -1,3 +1,4 @@
+using System.Security.Authentication;
 using NetPad.Apps.Data.EntityFrameworkCore.DataConnections;
 using NetPad.Apps.Data.EntityFrameworkCore.DataConnections.MsSqlServer;
 using NetPad.Data;
@@ -44,6 +45,72 @@ public class MsSqlServerDatabaseConnectionTests() : CommonTests(DataConnectionTy
         ["host", "port", "db name", null, null, "Initial Catalog=new db", "Data Source=host,port;Initial Catalog=new db;"],
         new[] { "host", "port", "db name", null, null, "Trust Server Certificate=True;MultipleActiveResultSets=True;", "Data Source=host,port;Initial Catalog=db name;Trust Server Certificate=True;MultipleActiveResultSets=True;" }
     };
+
+    [Theory]
+    [InlineData("Authentication=Active Directory Default")]
+    [InlineData("Authentication=Active Directory Interactive;Encrypt=True")]
+    [InlineData("Encrypt=True;authentication=active directory managed identity")]
+    [InlineData("Authentication=ActiveDirectoryDefault")]
+    [InlineData("Authentication=\"Active Directory Default\"")]
+    [InlineData("Authentication = 'Active Directory Service Principal' ")]
+    public void UsesEntraSignIn_IsTrueForActiveDirectoryAuthentication(string connectionStringAugment)
+    {
+        var connection = new MsSqlServerDatabaseConnection(Guid.NewGuid(), "name")
+        {
+            ConnectionStringAugment = connectionStringAugment
+        };
+
+        Assert.True(MsSqlServerUtils.UsesEntraSignIn(connection));
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("Trust Server Certificate=True")]
+    [InlineData("Authentication=Sql Password")]
+    [InlineData("Authentication=")]
+    [InlineData("Application Name=Active Directory Default")]
+    public void UsesEntraSignIn_IsFalseWithoutActiveDirectoryAuthentication(string? connectionStringAugment)
+    {
+        var connection = new MsSqlServerDatabaseConnection(Guid.NewGuid(), "name")
+        {
+            ConnectionStringAugment = connectionStringAugment
+        };
+
+        Assert.False(MsSqlServerUtils.UsesEntraSignIn(connection));
+    }
+
+    [Fact]
+    public void UsesEntraSignIn_ReadsTheServersConnectionStringOnADatabaseOfAServer()
+    {
+        var server = new MsSqlServerDatabaseServerConnection(Guid.NewGuid(), "server")
+        {
+            ConnectionStringAugment = "Authentication=Active Directory Default"
+        };
+
+        var connection = server.CreateDatabaseConnection("db");
+
+        Assert.True(MsSqlServerUtils.UsesEntraSignIn((IMsSqlServerConnection)connection));
+    }
+
+    [Fact]
+    public void ExplainConnectionError_ExplainsAnUntrustedCertificate()
+    {
+        IEntityFrameworkDatabaseConnection[] connections =
+        [
+            new MsSqlServerDatabaseConnection(Guid.NewGuid(), "database"),
+            new MsSqlServerDatabaseServerConnection(Guid.NewGuid(), "server")
+        ];
+        var exception = new Exception(
+            "pre-login handshake failed",
+            new AuthenticationException("The remote certificate was rejected by the provided " +
+                                        "RemoteCertificateValidationCallback."));
+
+        Assert.All(connections, connection =>
+            Assert.StartsWith(
+                MsSqlServerConnectionErrors.UntrustedCertificateHint,
+                connection.ExplainConnectionError(exception)));
+    }
 
     protected override EntityFrameworkDatabaseConnection CreateConnection()
     {

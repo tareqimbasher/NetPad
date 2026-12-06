@@ -7,7 +7,8 @@ namespace NetPad.Apps.Common.Data.IntegrationTests.Scaffolding;
 
 public sealed class SqliteScaffoldTests : IDisposable
 {
-    private readonly string _databasePath = Path.Combine(Path.GetTempPath(), $"netpad-scaffold-{Guid.NewGuid()}.db");
+    // The space is on purpose: it gives the connection strings in these tests a value that contains a space
+    private readonly string _databasePath = Path.Combine(Path.GetTempPath(), $"netpad scaffold-{Guid.NewGuid()}.db");
 
     public void Dispose()
     {
@@ -39,6 +40,22 @@ public sealed class SqliteScaffoldTests : IDisposable
         await CreatePersonTableAsync();
 
         var connection = new SQLiteDatabaseConnection(Guid.NewGuid(), "test") { DatabaseName = _databasePath };
+
+        await ScaffolderTestHelper.AssertScaffoldsConnectionResourcesAsync(connection, framework);
+    }
+
+    [Theory]
+    [MemberData(nameof(Frameworks))]
+    public async Task ScaffoldConnectionResources_WithQuotedValueContainingSpaceInConnectionString_Succeeds(
+        DotNetFrameworkVersion framework)
+    {
+        await CreatePersonTableAsync();
+
+        var connection = new SQLiteDatabaseConnection(Guid.NewGuid(), "test")
+        {
+            DatabaseName = _databasePath,
+            ConnectionStringAugment = $"Foreign Keys=True;Data Source=\"{_databasePath}\""
+        };
 
         await ScaffolderTestHelper.AssertScaffoldsConnectionResourcesAsync(connection, framework);
     }
