@@ -11,6 +11,7 @@ use tauri_plugin_opener::OpenerExt;
 use tauri_plugin_window_state::AppHandleExt;
 
 use crate::errors::Result;
+use crate::settings::{self, TitlebarType};
 
 pub const MAIN_WINDOW_LABEL: &str = "main";
 
@@ -43,7 +44,7 @@ pub fn create_main_window(app_handle: &AppHandle) -> Result<WebviewWindow> {
             visible: false,
             position: None,
             center: false,
-            decorations: false,
+            decorations: settings::titlebar_type(app_handle) == TitlebarType::Native,
             disable_drag_drop: false,
         },
     )?;

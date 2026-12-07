@@ -1,6 +1,7 @@
 mod commands;
 mod dotnet_server_manager;
 mod errors;
+mod settings;
 mod startup;
 mod windows;
 
@@ -8,6 +9,7 @@ use std::sync::Mutex;
 
 use tauri::{Manager, State, WindowEvent};
 use tauri_plugin_log::{Target, TargetKind};
+use tauri_plugin_window_state::StateFlags;
 
 use crate::commands::{create_window_command, toggle_devtools};
 use crate::dotnet_server_manager::{DotNetServerManager, DotNetServerManagerState};
@@ -34,6 +36,8 @@ pub fn run() -> Result<()> {
         .plugin(
             tauri_plugin_window_state::Builder::default()
                 .with_filter(|label| label == MAIN_WINDOW_LABEL)
+                // The main window's decorations follow the Titlebar setting not restored from a previou session.
+                .with_state_flags(StateFlags::all() - StateFlags::DECORATIONS)
                 .build(),
         )
         .manage(server_manager_state)
@@ -47,16 +51,23 @@ pub fn run() -> Result<()> {
             Ok(())
         })
         .on_window_event(move |window, event| {
-            // Stop .NET app when main window is closed
+            // Stop .NET app and close any other open windows when main window is closed
             if let WindowEvent::Destroyed = event {
-                if cfg!(not(debug_assertions)) && window.label() == MAIN_WINDOW_LABEL {
-                    let state: State<DotNetServerManagerState> = window.state();
-                    state
-                        .server_manager_mutex
-                        .lock()
-                        .unwrap()
-                        .terminate_backend()
-                        .expect("Failed to terminate .NET server on 'main' window destroyed event");
+                if window.label() == MAIN_WINDOW_LABEL {
+                    // dev builds run the backend separately so keep it running.
+                    if cfg!(not(debug_assertions)) {
+                        let state: State<DotNetServerManagerState> = window.state();
+                        state
+                            .server_manager_mutex
+                            .lock()
+                            .unwrap()
+                            .terminate_backend()
+                            .expect(
+                                "Failed to terminate .NET server on 'main' window destroyed event",
+                            );
+                    }
+
+                    window.app_handle().exit(0);
                 }
             }
         })

@@ -98,7 +98,8 @@ export class NativeMainMenuEventHandler extends WithDisposables implements IBack
                         await this.fromAppMenuItem(appMenuItems, "file.close"),
                         await PredefinedMenuItem.new({item: "Separator"}),
                         await this.fromAppMenuItem(appMenuItems, "file.settings"),
-                        isMac ? undefined : await PredefinedMenuItem.new({item: "Quit", text: "Exit"})
+                        // The predefined Quit item is not supported on GTK and shows disabled there.
+                        isMac ? undefined : await this.fromAppMenuItem(appMenuItems, "file.exit")
                     ].filter(x => x).map(x => x!)
                 }),
                 await Submenu.new({
@@ -123,6 +124,7 @@ export class NativeMainMenuEventHandler extends WithDisposables implements IBack
                         await this.fromAppMenuItem(appMenuItems, "edit.transformToUpperCase"),
                         await this.fromAppMenuItem(appMenuItems, "edit.transformToLowerCase"),
                         await this.fromAppMenuItem(appMenuItems, "edit.transformToTitleCase"),
+                        await this.fromAppMenuItem(appMenuItems, "edit.transformToCamelCase"),
                         await this.fromAppMenuItem(appMenuItems, "edit.transformToKebabCase"),
                         await this.fromAppMenuItem(appMenuItems, "edit.transformToSnakeCase"),
                         await PredefinedMenuItem.new({item: "Separator"}),
@@ -162,6 +164,8 @@ export class NativeMainMenuEventHandler extends WithDisposables implements IBack
                     id: "help",
                     text: "Help",
                     items: [
+                        await this.fromAppMenuItem(appMenuItems, "help.quickStart"),
+                        await PredefinedMenuItem.new({item: "Separator"}),
                         await this.fromAppMenuItem(appMenuItems, "help.wiki"),
                         await this.fromAppMenuItem(appMenuItems, "help.github"),
                         await this.fromAppMenuItem(appMenuItems, "help.searchIssues"),

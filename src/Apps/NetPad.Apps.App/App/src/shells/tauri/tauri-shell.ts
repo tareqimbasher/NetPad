@@ -3,7 +3,6 @@ import {IShell} from "../ishell";
 import {IBackgroundService, IIpcGateway, IWindowService, Settings} from "@application";
 import {SignalRIpcGateway} from "@application/events/signalr-ipc-gateway";
 import {NativeMainMenuEventHandler} from "./services/native-main-menu-event-handler";
-import {Window} from "@tauri-apps/api/window"
 import {WindowId} from "@application/windowing/window-id";
 import {WindowParams} from "@application/windowing/window-params";
 import {INativeDialogService} from "@application/dialogs/inative-dialog-service";
@@ -36,10 +35,7 @@ export class TauriShell implements IShell {
             const settings = appBuilder.container.get(Settings);
 
             if (settings.appearance.titlebar.type === "Native") {
-                Window.getCurrent().setDecorations(true);
                 appBuilder.register(Registration.singleton(IBackgroundService, NativeMainMenuEventHandler));
-            } else {
-                Window.getCurrent().setDecorations(false);
             }
         }
 
