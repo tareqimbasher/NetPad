@@ -12,6 +12,7 @@ using NetPad.Apps.CQs;
 using NetPad.Apps.Security;
 using NetPad.Apps.Data.EntityFrameworkCore;
 using NetPad.Apps.Plugins;
+using NetPad.Apps.ProcessSetup;
 using NetPad.Apps.Resources;
 using NetPad.Apps.UiInterop;
 using NetPad.BackgroundServices;
@@ -54,6 +55,8 @@ public class Startup
     public void ConfigureServices(IServiceCollection services)
     {
         services.AddCoreServices();
+
+        services.AddProcessSetupStep<PathVariable>();
 
         // Application services
         services.AddSingleton<SecurityToken>();
