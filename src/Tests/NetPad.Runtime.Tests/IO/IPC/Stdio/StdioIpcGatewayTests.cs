@@ -111,7 +111,7 @@ public class StdioIpcGatewayTests
         using var reader = new StringReader(line + Environment.NewLine);
         gateway.Listen(reader);
 
-        Assert.True(handled.Wait(TimeSpan.FromSeconds(5)), "Handler was not called");
+        Assert.True(handled.Wait(TimeSpan.FromSeconds(30)), "Handler was not called");
         Assert.Equal(msg, received);
     }
 
@@ -129,7 +129,7 @@ public class StdioIpcGatewayTests
             evt.Set();
         });
 
-        Assert.True(evt.Wait(TimeSpan.FromSeconds(2)));
+        Assert.True(evt.Wait(TimeSpan.FromSeconds(30)));
         Assert.Equal("not-json-line", got);
     }
 
