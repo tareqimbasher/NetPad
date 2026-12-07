@@ -44,7 +44,7 @@
                 </div>
             </div>
 
-            <div class="setting-row dep-row">
+            <div class="setting-row dep-row dep-sdk-row">
                 <np-icon name.bind="dotnetSdkMissing ? 'error' : 'check-circle'"
                          class="dep-icon ${dotnetSdkMissing ? 'text-danger' : 'text-success'}"></np-icon>
                 <div class="setting-info">
@@ -65,12 +65,14 @@
                             <b>${input.supportedDotNetSdkVersionsInstalled.length}</b> supported SDKs installed
                         </div>
 
-                        <div class="dep-list" repeat.for="group of sdkGroups">
-                            <code class="dep-path">${group.path}</code>
-                            <div class="dep-sdk" repeat.for="sdk of group.sdks">
-                                ${sdk.version.string}
-                                <span class="chip chip-ok"
-                                      if.bind="supportedVersionStrings.has(sdk.version.string)">supported</span>
+                        <div class="dep-sdk-groups">
+                            <div class="dep-list" repeat.for="group of sdkGroups">
+                                <code class="dep-path">${group.path}</code>
+                                <div class="dep-sdk" repeat.for="sdk of group.sdks">
+                                    ${sdk.version.string}
+                                    <span class="chip chip-ok"
+                                          if.bind="supportedVersionStrings.has(sdk.version.string)">supported</span>
+                                </div>
                             </div>
                         </div>
                     </template>

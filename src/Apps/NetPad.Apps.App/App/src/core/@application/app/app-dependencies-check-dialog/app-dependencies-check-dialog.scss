@@ -1,8 +1,41 @@
 @use "styles/variables" as *;
 
 .app-dependencies-check-dialog {
+    &.dialog-frame {
+        max-height: min(600px, calc(100% - 32px));
+    }
+
+    .dialog-body {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .setting-group {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+
     .dep-row {
+        flex: none;
         align-items: flex-start;
+    }
+
+    .dep-sdk-row {
+        flex: 0 1 auto;
+        min-height: 0;
+
+        > .setting-info {
+            display: flex;
+            flex-direction: column;
+            align-self: stretch;
+            min-height: 0;
+        }
+    }
+
+    .dep-sdk-groups {
+        min-height: 0;
+        overflow-y: auto;
     }
 
     .dep-icon {
