@@ -2,11 +2,14 @@ using System.Runtime.InteropServices;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using NetPad.Application;
-using NetPad.Configuration;
 using NetPad.DotNet;
 using NetPad.Packages;
 using NetPad.Packages.NuGet;
+using NuGet.Configuration;
+using NuGet.Packaging;
+using NuGet.Protocol.Core.Types;
 using NuGet.Versioning;
+using Settings = NetPad.Configuration.Settings;
 
 namespace NetPad.Runtime.Tests.Packages.NuGet;
 
@@ -179,6 +182,32 @@ public class NuGetPackageProviderTests : TestBase, IAsyncLifetime
 
         Assert.NotEmpty(assets);
         Assert.StartsWith(_packageCacheDir, assets.First().Path);
+    }
+
+    [Fact]
+    public async Task InstallPackage_Installs_Package_From_Local_Folder_Source()
+    {
+        var feedDir = Path.Combine(_root, "local-feed");
+        CreateLocalFeedPackage(feedDir, "NetPad.Tests.LocalFolderPackage", "1.0.0");
+        var provider = new LocalFolderSourcePackageProvider(
+            feedDir,
+            new Settings(null!, _packageCacheDir),
+            ServiceProvider.GetRequiredService<IAppStatusMessagePublisher>(),
+            ServiceProvider.GetRequiredService<ILogger<NuGetPackageProvider>>());
+
+        await provider.InstallPackageAsync(
+            "NetPad.Tests.LocalFolderPackage",
+            "1.0.0",
+            DotNetFrameworkVersion.DotNet8);
+
+        var installInfo = await provider.GetPackageInstallInfoAsync("NetPad.Tests.LocalFolderPackage", "1.0.0");
+        Assert.NotNull(installInfo);
+        Assert.Equal(PackageInstallReason.Explicit, installInfo.InstallReason);
+        var assets = await provider.GetCachedPackageAssetsAsync(
+            "NetPad.Tests.LocalFolderPackage",
+            "1.0.0",
+            DotNetFrameworkVersion.DotNet8);
+        Assert.Equal(["NetPad.Tests.LocalFolderPackage.dll"], assets.Select(x => Path.GetFileName(x.Path)));
     }
 
     [Fact]
@@ -383,4 +412,35 @@ public class NuGetPackageProviderTests : TestBase, IAsyncLifetime
         ServiceProvider.GetRequiredService<IAppStatusMessagePublisher>(),
         ServiceProvider.GetRequiredService<ILogger<NuGetPackageProvider>>()
     );
+
+    private static void CreateLocalFeedPackage(string feedDir, string packageId, string packageVersion)
+    {
+        var builder = new PackageBuilder
+        {
+            Id = packageId,
+            Version = NuGetVersion.Parse(packageVersion),
+            Description = packageId
+        };
+        builder.Authors.Add("NetPad");
+        builder.Files.Add(new PhysicalPackageFile(new MemoryStream([0]))
+        {
+            TargetPath = $"lib/net6.0/{packageId}.dll"
+        });
+
+        Directory.CreateDirectory(feedDir);
+        using var stream = File.Create(Path.Combine(feedDir, $"{packageId}.{packageVersion}.nupkg"));
+        builder.Save(stream);
+    }
+
+    private class LocalFolderSourcePackageProvider(
+        string feedDir,
+        Settings settings,
+        IAppStatusMessagePublisher appStatusMessagePublisher,
+        ILogger<NuGetPackageProvider> logger)
+        : NuGetPackageProvider(settings, appStatusMessagePublisher, logger)
+    {
+        protected override SourceRepositoryProvider GetSourceRepositoryProvider() => new(
+            new PackageSourceProvider(NullSettings.Instance, [new PackageSource(feedDir)]),
+            Repository.Provider.GetCoreV3());
+    }
 }

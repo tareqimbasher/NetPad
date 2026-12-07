@@ -10,6 +10,7 @@ using NuGet.Configuration;
 using NuGet.Frameworks;
 using NuGet.Packaging;
 using NuGet.Packaging.Core;
+using NuGet.Protocol;
 using NuGet.Protocol.Core.Types;
 using NuGet.Resolver;
 using NuGet.Versioning;
@@ -782,34 +783,30 @@ public class NuGetPackageProvider(
                         nugetLogger,
                         cancellationToken);
 
-                    /*
-                     * Removed extracting of package since there is no way to control it to extract to the same directory
-                     * the downloader resource above extracts to.
-                     *
-                     * The download resource will download the package in dir "GetNuGetCacheDirectoryPath()/packageID/version/"
-                     * The PackageExtractor will extract the package in dir "GetNuGetCacheDirectoryPath()/packageID.version/"
-                     */
-
-                    // Extract the package into the target directory.
-                    // var packageExtractionContext = new PackageExtractionContext(
-                    //     PackageSaveMode.Defaultv3,
-                    //     XmlDocFileSaveMode.None,
-                    //     ClientPolicyContext.GetClientPolicy(nuGetSettings, logger),
-                    //     logger);
-                    //
-                    // await PackageExtractor.ExtractPackageAsync(
-                    //     downloadResult.PackageSource,
-                    //     downloadResult.PackageStream,
-                    //     packagePathResolver,
-                    //     packageExtractionContext,
-                    //     cancellationToken);
-
                     installPath = GetInstallPath(packageToInstall);
+
+                    // Not every source puts the downloaded package in our cache (a local folder does not),
+                    // so add it when it is missing.
+                    if (installPath == null && downloadResult.Status == DownloadResourceResultStatus.Available)
+                    {
+                        using var addResult = await GlobalPackagesFolderUtility.AddPackageAsync(
+                            source: downloadResult.PackageSource ?? packageToInstall.Source.PackageSource.Source,
+                            packageIdentity: packageToInstall,
+                            packageStream: downloadResult.PackageStream,
+                            globalPackagesFolder: GetNuGetCacheDirectoryPath(),
+                            parentId: Guid.Empty,
+                            clientPolicyContext: null,
+                            logger: nugetLogger,
+                            token: cancellationToken);
+
+                        installPath = GetInstallPath(packageToInstall);
+                    }
 
                     if (installPath == null)
                     {
                         throw new Exception(
-                            $"Could not locate install path after package was installed. Package ID: {packageToInstall.Id}, Version: {packageToInstall.Version}");
+                            $"Package {packageToInstall.Id} {packageToInstall.Version} could not be installed from " +
+                            $"source \"{packageToInstall.Source.PackageSource.Name}\". Download status: {downloadResult.Status}.");
                     }
                 }
 
@@ -1247,11 +1244,11 @@ public class NuGetPackageProvider(
         // });
     }
 
-    private SourceRepositoryProvider GetSourceRepositoryProvider()
+    protected virtual SourceRepositoryProvider GetSourceRepositoryProvider()
     {
-        var nugetSettings = global::NuGet.Configuration.Settings.LoadDefaultSettings(
-            global::NuGet.Configuration.Settings.DefaultSettingsFileName
-        );
+        // No root: the app has no project folder to search for a NuGet.Config, so only the user and
+        // machine-wide configs apply.
+        var nugetSettings = global::NuGet.Configuration.Settings.LoadDefaultSettings(root: null);
 
         var sourceProvider = new PackageSourceProvider(nugetSettings, [
             new PackageSource(NugetApiUri)
