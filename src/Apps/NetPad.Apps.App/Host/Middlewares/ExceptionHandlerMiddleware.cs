@@ -20,6 +20,11 @@ public class ExceptionHandlerMiddleware(
         {
             await next(httpContext);
         }
+        catch (OperationCanceledException ex) when (httpContext.RequestAborted.IsCancellationRequested)
+        {
+            logger.LogDebug(ex, "Request was aborted by the client: {Method} {Path}",
+                httpContext.Request.Method, httpContext.Request.Path);
+        }
         catch (Exception ex)
         {
             logger.LogError(ex, "An error occurred in request pipeline");
