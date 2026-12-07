@@ -1,4 +1,4 @@
-﻿import {AppDependencyCheckResult, DotNetPathReport, DotNetSdkVersion, IAppService} from "@application";
+﻿import {AppDependencyCheckResult, dotNetVersionLabel, DotNetPathReport, DotNetSdkVersion, IAppService} from "@application";
 import {Dialog} from "@application/dialogs/dialog";
 
 export type AspNetRuntimeStatus = "installed" | "partial" | "missing";
@@ -33,7 +33,7 @@ export class AppDependenciesCheckDialog extends Dialog<AppDependencyCheckResult>
 
     public get aspNetRuntimeMissingVersions(): string {
         return (this.input?.frameworkVersionsMissingAspNetRuntime ?? [])
-            .map(v => `.NET ${v.replace("DotNet", "")}`)
+            .map(v => dotNetVersionLabel(v))
             .join(", ");
     }
 

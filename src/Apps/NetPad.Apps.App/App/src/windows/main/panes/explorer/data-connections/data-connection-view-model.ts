@@ -1,6 +1,8 @@
 import {
     DatabaseStructure,
     DataConnection,
+    DotNetFrameworkVersion,
+    dotNetVersionLabel,
     errorMessageOf,
     IDataConnectionService
 } from "@application";
@@ -14,6 +16,8 @@ export class DataConnectionViewModel {
 
     private schemaValidationRunning = false;
     private resourcesSetupStageDescription: string | null = null;
+    private scaffoldingFor: DotNetFrameworkVersion | null = null;
+    private structureLoadIsOutOfDate = false;
 
     constructor(public connection: DataConnection, private readonly dataConnectionService: IDataConnectionService) {
     }
@@ -24,11 +28,11 @@ export class DataConnectionViewModel {
     }
 
     /**
-     * A single word reflecting the current load status. {@link loadingDescription} carries the full phrase.
+     * A short label reflecting the current load status. {@link loadingDescription} carries the full phrase.
      */
     public get loadingLabel(): string | null {
         if (this.loadingResources) {
-            return "Scaffolding";
+            return this.scaffoldingFor ? `Scaffolding ${dotNetVersionLabel(this.scaffoldingFor)}` : "Scaffolding";
         }
 
         if (this.schemaValidationRunning) {
@@ -40,7 +44,8 @@ export class DataConnectionViewModel {
 
     public get loadingDescription(): string | null {
         if (this.loadingResources) {
-            return this.resourcesSetupStageDescription ?? "Scaffolding database resources...";
+            const stage = this.resourcesSetupStageDescription ?? "Scaffolding database resources...";
+            return this.scaffoldingFor ? DataConnectionViewModel.withVersion(stage, this.scaffoldingFor) : stage;
         }
 
         if (this.schemaValidationRunning) {
@@ -66,30 +71,53 @@ export class DataConnectionViewModel {
         if (this.loadingStructure) return;
 
         this.loadingStructure = true;
+        this.structureLoadIsOutOfDate = false;
         this.error = null;
 
         this.dataConnectionService.getDatabaseStructure(this.connection.id)
             .then(structure => {
-                this.structure = structure;
+                if (!this.structureLoadIsOutOfDate) this.structure = structure;
             })
             .catch((err) => {
-                this.error = errorMessageOf(err, "Couldn't load the database structure.");
+                if (!this.structureLoadIsOutOfDate) {
+                    this.error = errorMessageOf(err, "Couldn't load the database structure.");
+                }
             })
-            .finally(() => this.loadingStructure = false);
+            .finally(() => {
+                this.loadingStructure = false;
+
+                if (this.structureLoadIsOutOfDate && this.expanded) {
+                    this.getDatabaseStructure();
+                }
+            });
     }
 
-    public resourcesAreLoading() {
+    public resourcesAreLoading(targetFrameworkVersion: DotNetFrameworkVersion) {
         this.loadingResources = true;
         this.resourcesSetupStageDescription = null;
+        this.scaffoldingFor = targetFrameworkVersion;
     }
 
-    public resourcesSetupStageStarted(stageDescription: string) {
+    public resourcesSetupStageStarted(stageDescription: string, targetFrameworkVersion: DotNetFrameworkVersion) {
         this.resourcesSetupStageDescription = stageDescription;
+        this.scaffoldingFor = targetFrameworkVersion;
+    }
+
+    public resourcesInvalidated() {
+        this.structure = undefined;
+        this.error = null;
+
+        if (this.loadingStructure) {
+            this.structureLoadIsOutOfDate = true;
+        } else if (this.expanded) {
+            this.getDatabaseStructure();
+        }
     }
 
     public resourcesCompletedLoading() {
         this.loadingResources = false;
         this.resourcesSetupStageDescription = null;
+        this.scaffoldingFor = null;
         this.error = null;
 
         // If structure was previously fetched and resources were renewed, fetch it again
@@ -101,6 +129,7 @@ export class DataConnectionViewModel {
     public resourcesFailedLoading(error: string | undefined) {
         this.loadingResources = false;
         this.resourcesSetupStageDescription = null;
+        this.scaffoldingFor = null;
         this.error = error || "Error";
     }
 
@@ -110,5 +139,11 @@ export class DataConnectionViewModel {
 
     public schemaValidationCompleted() {
         this.schemaValidationRunning = false;
+    }
+
+    /** Turns "Scaffolding database..." into "Scaffolding database for .NET 10...". */
+    private static withVersion(stageDescription: string, version: DotNetFrameworkVersion): string {
+        const stage = stageDescription.replace(/\.{3}$/, "");
+        return `${stage} for ${dotNetVersionLabel(version)}...`;
     }
 }

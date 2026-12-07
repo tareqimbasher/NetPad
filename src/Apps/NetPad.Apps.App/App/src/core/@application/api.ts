@@ -7844,6 +7844,7 @@ export class Types implements ITypes {
     dataConnectionResourcesUpdateProgressEvent?: DataConnectionResourcesUpdateProgressEvent | undefined;
     dataConnectionResourcesUpdatedEvent?: DataConnectionResourcesUpdatedEvent | undefined;
     dataConnectionResourcesUpdateFailedEvent?: DataConnectionResourcesUpdateFailedEvent | undefined;
+    dataConnectionResourcesInvalidatedEvent?: DataConnectionResourcesInvalidatedEvent | undefined;
     dataConnectionSchemaValidationStartedEvent?: DataConnectionSchemaValidationStartedEvent | undefined;
     dataConnectionSchemaValidationCompletedEvent?: DataConnectionSchemaValidationCompletedEvent | undefined;
     databaseServerSavedEvent?: DatabaseServerSavedEvent | undefined;
@@ -7905,6 +7906,7 @@ export class Types implements ITypes {
             this.dataConnectionResourcesUpdateProgressEvent = _data["dataConnectionResourcesUpdateProgressEvent"] ? DataConnectionResourcesUpdateProgressEvent.fromJS(_data["dataConnectionResourcesUpdateProgressEvent"]) : <any>undefined;
             this.dataConnectionResourcesUpdatedEvent = _data["dataConnectionResourcesUpdatedEvent"] ? DataConnectionResourcesUpdatedEvent.fromJS(_data["dataConnectionResourcesUpdatedEvent"]) : <any>undefined;
             this.dataConnectionResourcesUpdateFailedEvent = _data["dataConnectionResourcesUpdateFailedEvent"] ? DataConnectionResourcesUpdateFailedEvent.fromJS(_data["dataConnectionResourcesUpdateFailedEvent"]) : <any>undefined;
+            this.dataConnectionResourcesInvalidatedEvent = _data["dataConnectionResourcesInvalidatedEvent"] ? DataConnectionResourcesInvalidatedEvent.fromJS(_data["dataConnectionResourcesInvalidatedEvent"]) : <any>undefined;
             this.dataConnectionSchemaValidationStartedEvent = _data["dataConnectionSchemaValidationStartedEvent"] ? DataConnectionSchemaValidationStartedEvent.fromJS(_data["dataConnectionSchemaValidationStartedEvent"]) : <any>undefined;
             this.dataConnectionSchemaValidationCompletedEvent = _data["dataConnectionSchemaValidationCompletedEvent"] ? DataConnectionSchemaValidationCompletedEvent.fromJS(_data["dataConnectionSchemaValidationCompletedEvent"]) : <any>undefined;
             this.databaseServerSavedEvent = _data["databaseServerSavedEvent"] ? DatabaseServerSavedEvent.fromJS(_data["databaseServerSavedEvent"]) : <any>undefined;
@@ -7966,6 +7968,7 @@ export class Types implements ITypes {
         data["dataConnectionResourcesUpdateProgressEvent"] = this.dataConnectionResourcesUpdateProgressEvent ? this.dataConnectionResourcesUpdateProgressEvent.toJSON() : <any>undefined;
         data["dataConnectionResourcesUpdatedEvent"] = this.dataConnectionResourcesUpdatedEvent ? this.dataConnectionResourcesUpdatedEvent.toJSON() : <any>undefined;
         data["dataConnectionResourcesUpdateFailedEvent"] = this.dataConnectionResourcesUpdateFailedEvent ? this.dataConnectionResourcesUpdateFailedEvent.toJSON() : <any>undefined;
+        data["dataConnectionResourcesInvalidatedEvent"] = this.dataConnectionResourcesInvalidatedEvent ? this.dataConnectionResourcesInvalidatedEvent.toJSON() : <any>undefined;
         data["dataConnectionSchemaValidationStartedEvent"] = this.dataConnectionSchemaValidationStartedEvent ? this.dataConnectionSchemaValidationStartedEvent.toJSON() : <any>undefined;
         data["dataConnectionSchemaValidationCompletedEvent"] = this.dataConnectionSchemaValidationCompletedEvent ? this.dataConnectionSchemaValidationCompletedEvent.toJSON() : <any>undefined;
         data["databaseServerSavedEvent"] = this.databaseServerSavedEvent ? this.databaseServerSavedEvent.toJSON() : <any>undefined;
@@ -8027,6 +8030,7 @@ export interface ITypes {
     dataConnectionResourcesUpdateProgressEvent?: DataConnectionResourcesUpdateProgressEvent | undefined;
     dataConnectionResourcesUpdatedEvent?: DataConnectionResourcesUpdatedEvent | undefined;
     dataConnectionResourcesUpdateFailedEvent?: DataConnectionResourcesUpdateFailedEvent | undefined;
+    dataConnectionResourcesInvalidatedEvent?: DataConnectionResourcesInvalidatedEvent | undefined;
     dataConnectionSchemaValidationStartedEvent?: DataConnectionSchemaValidationStartedEvent | undefined;
     dataConnectionSchemaValidationCompletedEvent?: DataConnectionSchemaValidationCompletedEvent | undefined;
     databaseServerSavedEvent?: DatabaseServerSavedEvent | undefined;
@@ -9191,6 +9195,51 @@ export interface IDataConnectionResourcesUpdateFailedEvent {
     dataConnection: DataConnection;
     targetFrameworkVersion: DotNetFrameworkVersion;
     error?: string | undefined;
+}
+
+/** Published when a data connection's cached resources are out of date and were removed. They are generated again the next time something uses the connection. */
+export class DataConnectionResourcesInvalidatedEvent implements IDataConnectionResourcesInvalidatedEvent {
+    dataConnectionId!: string;
+
+    constructor(data?: IDataConnectionResourcesInvalidatedEvent) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.dataConnectionId = _data["dataConnectionId"];
+        }
+    }
+
+    static fromJS(data: any): DataConnectionResourcesInvalidatedEvent {
+        data = typeof data === 'object' ? data : {};
+        let result = new DataConnectionResourcesInvalidatedEvent();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["dataConnectionId"] = this.dataConnectionId;
+        return data;
+    }
+
+    clone(): DataConnectionResourcesInvalidatedEvent {
+        const json = this.toJSON();
+        let result = new DataConnectionResourcesInvalidatedEvent();
+        result.init(json);
+        return result;
+    }
+}
+
+/** Published when a data connection's cached resources are out of date and were removed. They are generated again the next time something uses the connection. */
+export interface IDataConnectionResourcesInvalidatedEvent {
+    dataConnectionId: string;
 }
 
 export class DataConnectionSchemaValidationStartedEvent implements IDataConnectionSchemaValidationStartedEvent {

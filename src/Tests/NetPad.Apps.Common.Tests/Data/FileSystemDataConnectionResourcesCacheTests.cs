@@ -191,6 +191,38 @@ public class FileSystemDataConnectionResourcesCacheTests
         Assert.DoesNotContain(_progressEvents, e => e.Stage == DataConnectionSetupStage.CheckingSchema);
     }
 
+    [Fact]
+    public async Task InvalidatedWhileGenerating_ResultIsRemovedAndInvalidatedAgainWhenGenerationEnds()
+    {
+        var atGate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        _generate = async _ =>
+        {
+            atGate.SetResult();
+            await gate.Task;
+        };
+        var invalidations = new ConcurrentQueue<DataConnectionResourcesInvalidatedEvent>();
+        _eventBus.Subscribe<DataConnectionResourcesInvalidatedEvent>(ev =>
+        {
+            invalidations.Enqueue(ev);
+            return Task.CompletedTask;
+        });
+        var cache = CreateCache();
+
+        var generation = cache.GetResourcesAsync(_connection, Framework);
+        await atGate.Task.WaitAsync(_testTimeout);
+        await cache.InvalidateAsync(_connection.Id).WaitAsync(_testTimeout);
+
+        Assert.Single(invalidations);
+
+        gate.SetResult();
+        await generation.WaitAsync(_testTimeout);
+
+        Assert.Equal(2, invalidations.Count);
+        Assert.All(invalidations, e => Assert.Equal(_connection.Id, e.DataConnectionId));
+        Assert.False(await cache.HasCachedResourcesAsync(_connection.Id, Framework));
+    }
+
     private FileSystemDataConnectionResourcesCache CreateCache()
     {
         var repository = new Mock<IDataConnectionResourcesRepository>();

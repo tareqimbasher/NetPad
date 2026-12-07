@@ -5,6 +5,7 @@ import {
     ContextMenuOptions,
     CreateScriptDto,
     DatabaseConnection,
+    DataConnectionResourcesInvalidatedEvent,
     DataConnectionResourcesUpdatedEvent,
     DataConnectionResourcesUpdateFailedEvent,
     DataConnectionResourcesUpdateProgressEvent,
@@ -200,14 +201,14 @@ export class DataConnectionsList extends ViewModelBase {
         this.eventBus.subscribeToServer(DataConnectionResourcesUpdatingEvent, msg => {
             const vm = this.dataConnectionViewModels.find(v => v.connection.id == msg.dataConnection.id);
             if (vm) {
-                vm.resourcesAreLoading();
+                vm.resourcesAreLoading(msg.targetFrameworkVersion);
             }
         });
 
         this.eventBus.subscribeToServer(DataConnectionResourcesUpdateProgressEvent, msg => {
             const vm = this.dataConnectionViewModels.find(v => v.connection.id == msg.dataConnection.id);
             if (vm) {
-                vm.resourcesSetupStageStarted(msg.stageDescription);
+                vm.resourcesSetupStageStarted(msg.stageDescription, msg.targetFrameworkVersion);
             }
         });
 
@@ -222,6 +223,13 @@ export class DataConnectionsList extends ViewModelBase {
             const vm = this.dataConnectionViewModels.find(v => v.connection.id == msg.dataConnection.id);
             if (vm) {
                 vm.resourcesFailedLoading(msg.error);
+            }
+        });
+
+        this.eventBus.subscribeToServer(DataConnectionResourcesInvalidatedEvent, msg => {
+            const vm = this.dataConnectionViewModels.find(v => v.connection.id == msg.dataConnectionId);
+            if (vm) {
+                vm.resourcesInvalidated();
             }
         });
 

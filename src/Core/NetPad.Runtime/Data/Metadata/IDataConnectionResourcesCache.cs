@@ -20,14 +20,20 @@ public interface IDataConnectionResourcesCache
     Task<IList<DotNetFrameworkVersion>> GetCachedDotNetFrameworkVersions(Guid dataConnectionId);
 
     /// <summary>
-    /// Removes all cached resources for data connection.
+    /// Marks the resources of a data connection as out of date: removes them for all .NET framework versions and
+    /// publishes a <see cref="NetPad.Data.Events.DataConnectionResourcesInvalidatedEvent"/>. Resources are
+    /// generated again the next time something uses the connection.
     /// </summary>
-    Task RemoveCachedResourcesAsync(Guid dataConnectionId);
+    /// <remarks>
+    /// Does not wait for a load of the connection's resources that is in progress, such as a scaffold. When such a
+    /// load ends, what it cached is removed and the event is published again.
+    /// </remarks>
+    Task InvalidateAsync(Guid dataConnectionId);
 
     /// <summary>
-    /// Removes cached resources for data connection for the target .NET framework version.
+    /// Removes all cached resources for data connection, without telling the rest of the app.
     /// </summary>
-    Task RemoveCachedResourcesAsync(Guid dataConnectionId, DotNetFrameworkVersion targetFrameworkVersion);
+    Task RemoveCachedResourcesAsync(Guid dataConnectionId);
 
     /// <summary>
     /// Gets resource assets needed to use data connection on the target .NET framework.

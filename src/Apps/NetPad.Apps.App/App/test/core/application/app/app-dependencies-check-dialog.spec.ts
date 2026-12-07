@@ -14,6 +14,7 @@ import {AppDependenciesCheckDialog} from "@application/app/app-dependencies-chec
 jest.mock("@application", () => ({
     ...jest.requireActual("@application/api"),
     ...jest.requireActual("@application/app/iapp-service"),
+    ...jest.requireActual("@application/dotnet-version-label"),
 }));
 jest.mock(
     "@application/app/app-dependencies-check-dialog/app-dependencies-check-dialog.html",

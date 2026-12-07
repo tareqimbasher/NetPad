@@ -19,7 +19,7 @@ public class RefreshDataConnectionToolTests
         var result = await RefreshDataConnectionTool.RefreshDataConnection(client, connId.ToString(), CancellationToken.None);
 
         Assert.Contains(connId.ToString(), result);
-        Assert.Contains("refresh initiated", result);
+        Assert.Contains("refreshed", result);
     }
 
     [Fact]

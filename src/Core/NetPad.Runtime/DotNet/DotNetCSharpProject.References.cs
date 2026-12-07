@@ -1,5 +1,6 @@
 using System.IO;
 using System.Reflection;
+using System.Security.Cryptography;
 using System.Xml.Linq;
 using NetPad.DotNet.References;
 using NetPad.IO;
@@ -152,7 +153,7 @@ public partial class DotNetCSharpProject
         {
             var assemblyImage = reference.AssemblyImage;
 
-            var assemblyPath = ProjectDirectoryPath.CombineFilePath(assemblyImage.ConstructAssemblyFileName());
+            var assemblyPath = GetAssemblyImageFilePath(assemblyImage);
 
             await File.WriteAllBytesAsync(assemblyPath.Path, assemblyImage.Image);
 
@@ -182,9 +183,7 @@ public partial class DotNetCSharpProject
 
         try
         {
-            var assemblyImage = reference.AssemblyImage;
-
-            var assemblyPath = ProjectDirectoryPath.CombineFilePath(assemblyImage.ConstructAssemblyFileName());
+            var assemblyPath = GetAssemblyImageFilePath(reference.AssemblyImage);
 
             assemblyPath.DeleteIfExists();
 
@@ -383,6 +382,18 @@ public partial class DotNetCSharpProject
         referenceElementToRemove.Remove();
 
         await File.WriteAllTextAsync(ProjectFilePath.Path, xmlDoc.ToString());
+    }
+
+    /// <summary>
+    /// The file an assembly image is written to in the project directory. The name ends with a hash of the image,
+    /// so a changed image of the same assembly gets a new file.
+    /// </summary>
+    private FilePath GetAssemblyImageFilePath(AssemblyImage assemblyImage)
+    {
+        var name = Path.GetFileNameWithoutExtension(assemblyImage.ConstructAssemblyFileName());
+        var hash = Convert.ToHexString(SHA256.HashData(assemblyImage.Image), 0, 8).ToLowerInvariant();
+
+        return ProjectDirectoryPath.CombineFilePath($"{name}.{hash}.dll");
     }
 
     private XElement? FindAssemblyReferenceElement(FilePath assemblyPath, XDocument xmlDoc)

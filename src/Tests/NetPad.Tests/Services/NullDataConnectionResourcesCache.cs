@@ -16,12 +16,12 @@ public class NullDataConnectionResourcesCache : IDataConnectionResourcesCache
         return Task.FromResult<IList<DotNetFrameworkVersion>>(Array.Empty<DotNetFrameworkVersion>());
     }
 
-    public Task RemoveCachedResourcesAsync(Guid dataConnectionId)
+    public Task InvalidateAsync(Guid dataConnectionId)
     {
         return Task.CompletedTask;
     }
 
-    public Task RemoveCachedResourcesAsync(Guid dataConnectionId, DotNetFrameworkVersion targetFrameworkVersion)
+    public Task RemoveCachedResourcesAsync(Guid dataConnectionId)
     {
         return Task.CompletedTask;
     }

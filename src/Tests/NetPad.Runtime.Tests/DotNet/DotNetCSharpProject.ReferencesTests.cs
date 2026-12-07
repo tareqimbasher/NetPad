@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Security.Cryptography;
 using System.Xml.Linq;
 using NetPad.DotNet;
 using NetPad.DotNet.References;
@@ -192,6 +193,25 @@ public partial class DotNetCSharpProjectTests
         Assert.Empty(proj.References);
     }
 
+    [Fact]
+    public async Task AssemblyImage_ReplacedByANewBuild_IsWrittenToANewFileAndTheOldFileIsDeleted()
+    {
+        var proj = NewProject();
+        await proj.CreateAsync(DotNetFrameworkVersion.DotNet8, ProjectOutputType.Library);
+        var (oldBuild, _, _) = MakeAssemblyImageReference();
+        var (newBuild, _, _) = MakeAssemblyImageReference(typeof(XDocument).Assembly.Location);
+
+        await proj.AddReferenceAsync(oldBuild);
+        var oldPath = AssemblyHintPathInProjectDirectory(proj);
+        await proj.RemoveReferenceAsync(oldBuild);
+        await proj.AddReferenceAsync(newBuild);
+        var newPath = AssemblyHintPathInProjectDirectory(proj);
+
+        Assert.NotEqual(oldPath, newPath);
+        Assert.False(File.Exists(oldPath));
+        Assert.True(File.Exists(newPath));
+    }
+
     [Theory]
     [InlineData(".nupkg.metadata")]
     [InlineData("some.package.1.2.3.nupkg.sha512")]
@@ -283,22 +303,37 @@ public partial class DotNetCSharpProjectTests
                 r.Elements("HintPath").Any(h => string.Equals(h.Value, assemblyPath, StringComparison.Ordinal)));
     }
 
+    private string AssemblyHintPathInProjectDirectory(DotNetCSharpProject proj)
+    {
+        return XDocument.Load(proj.ProjectFilePath.Path)
+            .Root!
+            .Elements("ItemGroup")
+            .SelectMany(g => g.Elements("Reference"))
+            .Select(r => r.Element("HintPath")?.Value)
+            .Single(path => path != null && path.StartsWith(_projectDir))!;
+    }
+
     /// <summary>
     /// Creates a valid AssemblyImageReference from a real framework assembly so that
     /// AssemblyName.GetAssemblyName() succeeds when project code inspects the file we write.
     /// </summary>
-    private (AssemblyImageReference Reference, string ExpectedPath, string ExpectedInclude) MakeAssemblyImageReference()
+    /// <param name="imageSourcePath">
+    /// Where the image's bytes come from. A different assembly than the name stands in for a new build of it.
+    /// </param>
+    private (AssemblyImageReference Reference, string ExpectedPath, string ExpectedInclude) MakeAssemblyImageReference(
+        string? imageSourcePath = null)
     {
         var runtimeAssemblyPath = typeof(object).Assembly.Location; // System.Private.CoreLib.dll
+        imageSourcePath ??= runtimeAssemblyPath;
         var asmName = AssemblyName.GetAssemblyName(runtimeAssemblyPath);
-        var imageBytes = File.ReadAllBytes(runtimeAssemblyPath);
+        var imageBytes = File.ReadAllBytes(imageSourcePath);
 
         var image = new AssemblyImage(asmName, imageBytes);
         var reference = new AssemblyImageReference(image);
 
-        var expectedFileName = image.ConstructAssemblyFileName(); // e.g., "System.Private.CoreLib.dll"
-        var expectedPath = Path.Combine(_projectDir, expectedFileName);
-        var expectedInclude = asmName.FullName;
+        var hash = Convert.ToHexString(SHA256.HashData(imageBytes), 0, 8).ToLowerInvariant();
+        var expectedPath = Path.Combine(_projectDir, $"System.Private.CoreLib.{hash}.dll");
+        var expectedInclude = AssemblyName.GetAssemblyName(imageSourcePath).FullName;
 
         return (reference, expectedPath, expectedInclude);
     }

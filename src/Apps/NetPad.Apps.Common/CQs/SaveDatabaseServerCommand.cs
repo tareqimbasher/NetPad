@@ -1,8 +1,7 @@
 using MediatR;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
 using NetPad.Data;
 using NetPad.Data.Events;
+using NetPad.Data.Metadata;
 using NetPad.Events;
 
 namespace NetPad.Apps.CQs;
@@ -13,13 +12,12 @@ public class SaveDatabaseServerCommand(DatabaseServerConnection server) : Comman
 
     public class Handler(
         IDataConnectionRepository dataConnectionRepository,
+        IDataConnectionResourcesCache dataConnectionResourcesCache,
         IMediator mediator,
-        IServiceScopeFactory serviceScopeFactory,
-        IEventBus eventBus,
-        ILogger<Handler> logger)
+        IEventBus eventBus)
         : IRequestHandler<SaveDatabaseServerCommand, Unit>
     {
-        private static readonly HashSet<string> _propertiesThatDoNotTriggerRefresh =
+        private static readonly HashSet<string> _propertiesThatDoNotAffectResources =
         [
             nameof(DatabaseServerConnection.Name),
             nameof(DatabaseServerConnection.ContainsProductionData),
@@ -35,11 +33,10 @@ public class SaveDatabaseServerCommand(DatabaseServerConnection server) : Comman
                 throw new InvalidOperationException("Database server connection cannot have a null or empty ID.");
             }
 
-            // Check if connection-relevant properties changed compared to existing server
             var existingServer = await dataConnectionRepository.GetServerAsync(server.Id);
             bool connectionDetailsChanged = existingServer != null
                                             && PropertyChangeDetector.HasChanges(existingServer, server,
-                                                _propertiesThatDoNotTriggerRefresh);
+                                                _propertiesThatDoNotAffectResources);
 
             // Get existing connections attached to this server
             var allConnections = (await dataConnectionRepository.GetAllAsync())
@@ -79,17 +76,22 @@ public class SaveDatabaseServerCommand(DatabaseServerConnection server) : Comman
                 await mediator.Send(new SaveDataConnectionCommand(connection), cancellationToken);
             }
 
-            // If connection details changed, refresh existing connections that weren't added or removed
-            if (connectionDetailsChanged)
-            {
-                var retained = allConnections
-                    .Where(c => c.DatabaseName != null
-                                && !added.Contains(c.DatabaseName)
-                                && !removed.Contains(c.DatabaseName));
+            var retainedIds = allConnections
+                .Where(c => c.DatabaseName != null && !removed.Contains(c.DatabaseName))
+                .Select(c => c.Id)
+                .ToHashSet();
 
-                foreach (var connection in retained)
+            // Read again, so each connection comes with the server as it was just saved
+            var retained = (await dataConnectionRepository.GetAllAsync())
+                .Where(c => retainedIds.Contains(c.Id));
+
+            foreach (var connection in retained)
+            {
+                await mediator.Send(new UpdateDataConnectionInOpenScriptsCommand(connection), cancellationToken);
+
+                if (connectionDetailsChanged)
                 {
-                    RefreshDataConnectionCommand.RunInBackground(connection.Id, serviceScopeFactory, logger);
+                    await dataConnectionResourcesCache.InvalidateAsync(connection.Id);
                 }
             }
 

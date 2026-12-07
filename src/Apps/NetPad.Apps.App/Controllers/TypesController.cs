@@ -59,6 +59,7 @@ public class TypesController : ControllerBase
         public DataConnectionResourcesUpdateProgressEvent? DataConnectionResourcesUpdateProgressEvent { get; set; }
         public DataConnectionResourcesUpdatedEvent? DataConnectionResourcesUpdatedEvent { get; set; }
         public DataConnectionResourcesUpdateFailedEvent? DataConnectionResourcesUpdateFailedEvent { get; set; }
+        public DataConnectionResourcesInvalidatedEvent? DataConnectionResourcesInvalidatedEvent { get; set; }
         public DataConnectionSchemaValidationStartedEvent? DataConnectionSchemaValidationStartedEvent { get; set; }
         public DataConnectionSchemaValidationCompletedEvent? DataConnectionSchemaValidationCompletedEvent { get; set; }
         public DatabaseServerSavedEvent? DatabaseServerSavedEvent { get; set; }

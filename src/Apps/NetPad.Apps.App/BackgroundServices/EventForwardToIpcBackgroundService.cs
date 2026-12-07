@@ -48,6 +48,7 @@ public class EventForwardToIpcBackgroundService(
         SubscribeAndForwardToIpc<DataConnectionResourcesUpdateProgressEvent>();
         SubscribeAndForwardToIpc<DataConnectionResourcesUpdatedEvent>();
         SubscribeAndForwardToIpc<DataConnectionResourcesUpdateFailedEvent>();
+        SubscribeAndForwardToIpc<DataConnectionResourcesInvalidatedEvent>();
         SubscribeAndForwardToIpc<DataConnectionSchemaValidationStartedEvent>();
         SubscribeAndForwardToIpc<DataConnectionSchemaValidationCompletedEvent>();
         SubscribeAndForwardToIpc<RecentScriptsChangedEvent>();

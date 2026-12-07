@@ -8,6 +8,7 @@ export * from "./windowing/iwindow-bootstrapper";
 // HTTP API interface
 export * from "./api";
 export * from "./error-message";
+export * from "./dotnet-version-label";
 
 // Events
 export * from "./events/channel-info";

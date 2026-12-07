@@ -1,8 +1,7 @@
 using MediatR;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
 using NetPad.Data;
 using NetPad.Data.Events;
+using NetPad.Data.Metadata;
 using NetPad.Events;
 
 namespace NetPad.Apps.CQs;
@@ -13,9 +12,9 @@ public class SaveDataConnectionCommand(DataConnection connection) : Command
 
     public class Handler(
         IDataConnectionRepository dataConnectionRepository,
-        IServiceScopeFactory serviceScopeFactory,
-        IEventBus eventBus,
-        ILogger<Handler> logger)
+        IDataConnectionResourcesCache dataConnectionResourcesCache,
+        IMediator mediator,
+        IEventBus eventBus)
         : IRequestHandler<SaveDataConnectionCommand, Unit>
     {
         public async Task<Unit> Handle(SaveDataConnectionCommand request, CancellationToken cancellationToken)
@@ -32,31 +31,33 @@ public class SaveDataConnectionCommand(DataConnection connection) : Command
 
             await eventBus.PublishAsync(new DataConnectionSavedEvent(updated));
 
-            bool shouldRefreshResources = existing == null || ShouldRefreshResources(existing, updated);
+            // Read back, because the repository attaches the server to a connection that belongs to one
+            var saved = await dataConnectionRepository.GetAsync(updated.Id) ?? updated;
+            await mediator.Send(new UpdateDataConnectionInOpenScriptsCommand(saved), cancellationToken);
 
-            if (shouldRefreshResources)
+            if (existing != null && DetailsChanged(existing, saved))
             {
-                RefreshDataConnectionCommand.RunInBackground(updated.Id, serviceScopeFactory, logger);
+                await dataConnectionResourcesCache.InvalidateAsync(updated.Id);
             }
 
             return Unit.Value;
         }
 
-        private static readonly HashSet<string> _propertiesThatDoNotTriggerResourceRefresh =
+        private static readonly HashSet<string> _propertiesThatDoNotAffectResources =
         [
             nameof(DataConnection.Name),
             nameof(DatabaseConnection.ContainsProductionData),
             nameof(DatabaseConnection.Server),
         ];
 
-        private static bool ShouldRefreshResources(DataConnection existing, DataConnection updated)
+        private static bool DetailsChanged(DataConnection existing, DataConnection updated)
         {
             if (existing.GetType() != updated.GetType())
             {
                 return true;
             }
 
-            return PropertyChangeDetector.HasChanges(existing, updated, _propertiesThatDoNotTriggerResourceRefresh);
+            return PropertyChangeDetector.HasChanges(existing, updated, _propertiesThatDoNotAffectResources);
         }
     }
 }

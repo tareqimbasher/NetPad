@@ -43,7 +43,8 @@ public class EntityFrameworkDatabaseScaffolder(
         DotNetFrameworkVersion targetFrameworkVersion,
         Action<DataConnectionSetupStage>? reportStage = null)
     {
-        var projectDirectory = AppDataProvider.TypedDataContextTempDirectoryPath.Combine(connection.Id.ToString());
+        var projectDirectory = AppDataProvider.TypedDataContextTempDirectoryPath
+            .Combine($"{connection.Id}_{targetFrameworkVersion}");
 
         // DANGER: make sure that whatever path we use here is meant to be temporary and can be safely deleted
         projectDirectory.DeleteIfExists();

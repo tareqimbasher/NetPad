@@ -4,6 +4,7 @@ import {
     DataConnection,
     DataConnectionStore,
     DotNetFrameworkVersion,
+    dotNetVersionLabel,
     IAppService,
     ICommandRegistry,
     IEventBus,
@@ -83,11 +84,11 @@ export class ScriptToolbar extends ViewModelBase {
 
     public get sdkOptions(): ValueSelectOption[] {
         const installed = this.availableFrameworkVersions;
-        const options = installed.map(v => ({value: v, label: ScriptToolbar.sdkLabel(v)}));
+        const options = installed.map(v => ({value: v, label: dotNetVersionLabel(v)}));
 
         const targeted = this.targetFrameworkVersion;
         if (targeted && !installed.includes(targeted)) {
-            options.unshift({value: targeted, label: `${ScriptToolbar.sdkLabel(targeted)} (not installed)`});
+            options.unshift({value: targeted, label: `${dotNetVersionLabel(targeted)} (not installed)`});
         }
 
         return options;
@@ -199,10 +200,6 @@ export class ScriptToolbar extends ViewModelBase {
 
     private execute(commandId: string) {
         return this.commandRegistry.execute(commandId, this.script?.id);
-    }
-
-    private static sdkLabel(version: DotNetFrameworkVersion): string {
-        return `.NET ${version.replace("DotNet", "")}`;
     }
 
     private viewableChanged() {

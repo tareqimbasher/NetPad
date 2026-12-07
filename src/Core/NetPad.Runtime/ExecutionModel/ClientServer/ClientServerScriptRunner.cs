@@ -125,16 +125,21 @@ public partial class ClientServerScriptRunner : IScriptRunner
         );
 
         _subscriptions.Add(eventBus.Subscribe<DataConnectionResourcesUpdatingEvent>(ev =>
-        {
-            // script-host should be restarted if data connection resources (code, assemblies, dependencies) change
-            if (_currentRun?.DataConnectionId == ev.DataConnection.Id)
-            {
-                _restartScriptHostOnNextRun = true;
-                InvalidateCompilationCache();
-            }
+            OnDataConnectionResourcesChanging(ev.DataConnection.Id)));
+        _subscriptions.Add(eventBus.Subscribe<DataConnectionResourcesInvalidatedEvent>(ev =>
+            OnDataConnectionResourcesChanging(ev.DataConnectionId)));
+    }
 
-            return Task.CompletedTask;
-        }));
+    private Task OnDataConnectionResourcesChanging(Guid dataConnectionId)
+    {
+        // script-host should be restarted if data connection resources change
+        if (_currentRun?.DataConnectionId == dataConnectionId)
+        {
+            _restartScriptHostOnNextRun = true;
+            InvalidateCompilationCache();
+        }
+
+        return Task.CompletedTask;
     }
 
     public Task<RunResult> RunScriptAsync(RunOptions runOptions)

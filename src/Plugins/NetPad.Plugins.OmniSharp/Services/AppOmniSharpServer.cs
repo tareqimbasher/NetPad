@@ -275,7 +275,7 @@ public class AppOmniSharpServer(
 
         _ = PublishReadyWhenProjectLoadedAsync(projectLoadedTcs.Task, omniSharpServer);
 
-        if (!string.IsNullOrWhiteSpace(environment.Script.Code))
+        if (!string.IsNullOrWhiteSpace(environment.Script.Code) || environment.Script.DataConnection != null)
         {
             var ct = _backgroundTasksCts.Token;
             var bufferUpdated = 0;
@@ -288,17 +288,25 @@ public class AppOmniSharpServer(
 
                 try
                 {
-                    bool shouldUpdateDataConnectionCodeBuffer =
-                        environment.Script.DataConnection == null
+                    var dataConnection = environment.Script.DataConnection;
+
+                    bool canLoadWithoutScaffolding =
+                        dataConnection == null
                         || await dataConnectionResourcesCache.HasCachedResourcesAsync(
-                            environment.Script.DataConnection.Id,
+                            dataConnection.Id,
                             environment.Script.Config.TargetFrameworkVersion
                         );
 
-                    if (shouldUpdateDataConnectionCodeBuffer)
-                        await UpdateOmniSharpCodeBufferWithDataConnectionAsync(environment.Script.DataConnection);
+                    if (canLoadWithoutScaffolding)
+                    {
+                        await UpdateOmniSharpCodeBufferWithDataConnectionAsync(dataConnection);
+                    }
                     else
+                    {
+                        // Scaffolding can take a while, so the code is loaded first for completions to work meanwhile
                         await UpdateOmniSharpCodeBufferAsync();
+                        UpdateDataConnectionBuffersInBackground(dataConnection, "after OmniSharp server started");
+                    }
 
                     foreach (var token in projectEventTokens)
                     {
@@ -553,23 +561,10 @@ public class AppOmniSharpServer(
             // OmniSharp must be restarted because the SDK it uses is set at startup and cannot be changed without a restart.
             await RestartAsync();
 
+            // When target framework version changes, we need to update OmniSharp's data connection assembly references
             if (ev.Script.DataConnection != null)
             {
-                var ct = BackgroundCancellationToken;
-
-                // When target framework version changes, we need to update OmniSharp's data connection assembly references
-                _ = Task.Run(async () =>
-                {
-                    try
-                    {
-                        await UpdateOmniSharpCodeBufferWithDataConnectionAsync(ev.Script.DataConnection);
-                    }
-                    catch (Exception ex) when (ex is not OperationCanceledException)
-                    {
-                        _logger.LogError(ex,
-                            "Failed to update OmniSharp data connection buffers after target framework change");
-                    }
-                }, ct);
+                UpdateDataConnectionBuffersInBackground(ev.Script.DataConnection, "after target framework change");
             }
         });
 
@@ -615,28 +610,31 @@ public class AppOmniSharpServer(
 
         Subscribe<DataConnectionResourcesUpdatedEvent>(ev =>
         {
-            if (environment.Script.DataConnection == null
-                || ev.DataConnection.Id != environment.Script.DataConnection.Id
+            // The script's own connection, not the event's: a generation that started before the connection was
+            // edited carries the old details, and loading with those would scaffold them again.
+            var dataConnection = environment.Script.DataConnection;
+
+            if (dataConnection == null
+                || ev.DataConnection.Id != dataConnection.Id
                 || ev.TargetFrameworkVersion != environment.Script.Config.TargetFrameworkVersion)
             {
                 return Task.CompletedTask;
             }
 
-            var dataConnection = ev.DataConnection;
-            var ct = BackgroundCancellationToken;
+            UpdateDataConnectionBuffersInBackground(dataConnection, "after resource update");
+            return Task.CompletedTask;
+        });
 
-            Task.Run(async () =>
+        Subscribe<DataConnectionResourcesInvalidatedEvent>(ev =>
+        {
+            var dataConnection = environment.Script.DataConnection;
+
+            if (dataConnection == null || ev.DataConnectionId != dataConnection.Id)
             {
-                try
-                {
-                    await UpdateOmniSharpCodeBufferWithDataConnectionAsync(dataConnection);
-                }
-                catch (Exception ex) when (ex is not OperationCanceledException)
-                {
-                    _logger.LogError(ex, "Failed to update OmniSharp data connection buffers after resource update");
-                }
-            }, ct);
+                return Task.CompletedTask;
+            }
 
+            UpdateDataConnectionBuffersInBackground(dataConnection, "after resources were invalidated");
             return Task.CompletedTask;
         });
 
@@ -644,23 +642,26 @@ public class AppOmniSharpServer(
         {
             if (ev.Script.Id != environment.Script.Id) return Task.CompletedTask;
 
-            var dataConnection = ev.DataConnection;
-            var ct = BackgroundCancellationToken;
-
-            Task.Run(async () =>
-            {
-                try
-                {
-                    await UpdateOmniSharpCodeBufferWithDataConnectionAsync(dataConnection);
-                }
-                catch (Exception ex) when (ex is not OperationCanceledException)
-                {
-                    _logger.LogError(ex, "Failed to update OmniSharp data connection buffers after connection change");
-                }
-            }, ct);
-
+            UpdateDataConnectionBuffersInBackground(ev.DataConnection, "after connection change");
             return Task.CompletedTask;
         });
+    }
+
+    private void UpdateDataConnectionBuffersInBackground(DataConnection? dataConnection, string reason)
+    {
+        var ct = BackgroundCancellationToken;
+
+        Task.Run(async () =>
+        {
+            try
+            {
+                await UpdateOmniSharpCodeBufferWithDataConnectionAsync(dataConnection);
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                _logger.LogError(ex, "Failed to update OmniSharp data connection buffers {Reason}", reason);
+            }
+        }, ct);
     }
 
     private void Subscribe<TEvent>(Func<TEvent, Task> handler) where TEvent : class, IEvent

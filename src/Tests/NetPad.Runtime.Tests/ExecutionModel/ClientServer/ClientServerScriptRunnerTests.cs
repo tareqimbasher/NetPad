@@ -478,6 +478,34 @@ public class ClientServerScriptRunnerTests : IDisposable
     }
 
     [Fact]
+    public async Task DataConnectionResourcesInvalidated_InvalidatesCacheAndRecompilesOnNextRun()
+    {
+        SetupCompilationSuccess();
+        var dataConnection = CreateMockDataConnection();
+        _script.SetDataConnection(dataConnection);
+        using var runner = CreateRunner();
+
+        await RunAndStop(runner);
+
+        await _eventBus.PublishAsync(new DataConnectionResourcesInvalidatedEvent(dataConnection.Id));
+
+        _compiler.Invocations.Clear();
+
+        _ = runner.RunScriptAsync(new RunOptions());
+        await WaitForRunScriptCalled();
+
+        _compiler.Verify(
+            c => c.ParseAndCompile(
+                It.IsAny<string>(),
+                It.IsAny<Script>(),
+                It.IsAny<ScriptDependencies>(),
+                It.IsAny<CancellationToken>()),
+            Times.Once);
+
+        await runner.StopScriptAsync();
+    }
+
+    [Fact]
     public async Task CompilationCacheHit_SkipsRecompilation()
     {
         SetupCompilationSuccess();
