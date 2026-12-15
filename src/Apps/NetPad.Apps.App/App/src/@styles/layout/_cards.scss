@@ -1,5 +1,5 @@
-@use "../variables" as *;
-@use "../placeholders";
+@use "@styles/variables" as *;
+@use "@styles/placeholders";
 
 .setting-group {
     @extend %setting-group;
@@ -26,6 +26,11 @@
         .setting-title {
             font-size: $text-base;
             font-weight: 550;
+        }
+
+        // The setting-row element always renders this, so hide it when the row has no description.
+        .setting-description:empty {
+            display: none;
         }
 
         .setting-description {

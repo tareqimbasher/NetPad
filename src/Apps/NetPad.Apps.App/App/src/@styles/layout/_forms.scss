@@ -1,5 +1,5 @@
-@use "../variables" as *;
-@use "../placeholders";
+@use "@styles/variables" as *;
+@use "@styles/placeholders";
 
 // The note under a field holds a hint, or the reason when the control is invalid.
 .field {

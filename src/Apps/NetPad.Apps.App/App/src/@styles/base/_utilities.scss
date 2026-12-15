@@ -1,4 +1,4 @@
-@use "../placeholders";
+@use "@styles/placeholders";
 
 .flex-grow-height-restricted {
     @extend %flex-grow-height-restricted;

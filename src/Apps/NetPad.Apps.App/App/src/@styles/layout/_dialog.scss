@@ -1,5 +1,5 @@
-@use "../variables" as *;
-@use "../placeholders";
+@use "@styles/variables" as *;
+@use "@styles/placeholders";
 
 // `.dialog` and `.dialog-overlay` go on the host elements the dialog plugin renders.
 .dialog {

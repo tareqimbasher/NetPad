@@ -1,4 +1,4 @@
-@use "../variables" as *;
+@use "@styles/variables" as *;
 
 // The gutter is the 1px seam between split surfaces; its width is set in TS (`splitterGutterSize`)
 // and the inset below assumes it. A pseudo-element widens the grab target, and pointer events on it

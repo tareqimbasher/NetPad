@@ -1,6 +1,6 @@
 @use "sass:map";
-@use "common/build" as *;
-@use "registry" as *;
+@use "@styles/themes/common/build" as *;
+@use "@styles/themes/registry" as *;
 
 // The Background setting's "Neutral" option: one set of faintly cool grey backgrounds and text colors
 // per mode, shared by every family. A family keeps its own accent and syntax colors.

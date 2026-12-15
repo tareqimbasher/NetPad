@@ -1,4 +1,4 @@
-@use "../variables" as *;
+@use "@styles/variables" as *;
 
 html {
     --font-sans: #{$font-sans};

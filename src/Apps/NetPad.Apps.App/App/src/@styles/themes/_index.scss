@@ -1,6 +1,6 @@
 @use "sass:map";
-@use "registry" as *;
-@use "common/build" as *;
+@use "@styles/themes/registry" as *;
+@use "@styles/themes/common/build" as *;
 @use "neutral-grounds";
 @use "families/steel";
 @use "families/inkwell";

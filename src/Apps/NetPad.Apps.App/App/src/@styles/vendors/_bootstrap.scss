@@ -1,5 +1,5 @@
-@use "../variables" as *;
-@use "../themes/registry" as *;
+@use "@styles/variables" as *;
+@use "@styles/themes/registry" as *;
 
 $font-family-sans-serif: $font-sans;
 $font-family-monospace: $font-mono;

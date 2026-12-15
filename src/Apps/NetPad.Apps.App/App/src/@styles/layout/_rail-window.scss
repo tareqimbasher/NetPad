@@ -1,5 +1,5 @@
-@use "../variables" as *;
-@use "../placeholders";
+@use "@styles/variables" as *;
+@use "@styles/placeholders";
 
 .rail-window {
     display: grid;

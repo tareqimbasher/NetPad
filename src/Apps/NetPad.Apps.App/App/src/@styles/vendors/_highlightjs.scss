@@ -5,7 +5,7 @@
 
 @use "sass:map";
 @use "sass:meta";
-@use "../themes/registry" as *;
+@use "@styles/themes/registry" as *;
 
 $hljs-themes: (
     steel: (dark: "vs2015", light: "vs"),
