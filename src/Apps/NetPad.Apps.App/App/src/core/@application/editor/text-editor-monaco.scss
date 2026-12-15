@@ -1,4 +1,4 @@
-@use "styles/variables" as *;
+@use "@styles/variables" as *;
 
 // Rules that restyle Monaco's own DOM, kept out of `@layer app` (see webpack.config.js).
 

@@ -1,5 +1,7 @@
 ﻿import {Constructable, IAurelia, IContainer, ILogger, LogLevel} from "aurelia";
+
 import {IHttpClient} from "@aurelia/fetch-client";
+
 import {
     Env,
     IBackgroundService,
@@ -8,10 +10,11 @@ import {
     IWindowBootstrapperConstructor,
     Settings
 } from "@application";
-import {WindowParams} from "@application/windowing/window-params";
 import {WindowId} from "@application/windowing/window-id";
+import {WindowParams} from "@application/windowing/window-params";
 import {expectedFailureHeader} from "@application/api-client-base";
-import {IShell} from "./shells/ishell";
+
+import {IShell} from "@shells/ishell";
 
 /**
  * Loads main app settings.
@@ -31,11 +34,11 @@ export const configureAndGetShell = async (builder: IAurelia) => {
     let shellType: Constructable<IShell>;
 
     if (WindowParams.shell === "electron") {
-        shellType = (await import("./shells/electron/electron-shell")).ElectronShell;
+        shellType = (await import("@shells/electron")).ElectronShell;
     } else if (WindowParams.shell === "tauri") {
-        shellType = (await import("./shells/tauri/tauri-shell")).TauriShell;
+        shellType = (await import("@shells/tauri")).TauriShell;
     } else {
-        shellType = (await import("./shells/browser/browser-shell")).BrowserShell;
+        shellType = (await import("@shells/browser")).BrowserShell;
     }
 
     const shell = new shellType() as IShell;
@@ -55,17 +58,17 @@ export const configureAndGetAppEntryPoint = async (builder: IAurelia) => {
     let bootstrapperCtor: IWindowBootstrapperConstructor;
 
     if (windowId === WindowId.Main)
-        bootstrapperCtor = (await import("./windows/main/main-window-bootstrapper")).MainWindowBootstrapper;
+        bootstrapperCtor = (await import("@windows/main")).MainWindowBootstrapper;
     else if (windowId === WindowId.Settings)
-        bootstrapperCtor = (await import("./windows/settings/settings-window-bootstrapper")).SettingsWindowBootstrapper;
+        bootstrapperCtor = (await import("@windows/settings")).SettingsWindowBootstrapper;
     else if (windowId === WindowId.ScriptConfig)
-        bootstrapperCtor = (await import("./windows/script-config/script-config-window-bootstrapper")).ScriptConfigWindowBootstrapper;
+        bootstrapperCtor = (await import("@windows/script-config")).ScriptConfigWindowBootstrapper;
     else if (windowId === WindowId.DataConnection)
-        bootstrapperCtor = (await import("./windows/data-connection/data-connection-window-bootstrapper")).DataConnectionWindowBootstrapper;
+        bootstrapperCtor = (await import("@windows/data-connection")).DataConnectionWindowBootstrapper;
     else if (windowId === WindowId.Output)
-        bootstrapperCtor = (await import("./windows/output/output-window-bootstrapper")).OutputWindowBootstrapper;
+        bootstrapperCtor = (await import("@windows/output")).OutputWindowBootstrapper;
     else if (windowId === WindowId.Code)
-        bootstrapperCtor = (await import("./windows/code/code-window-bootstrapper")).CodeWindowBootstrapper;
+        bootstrapperCtor = (await import("@windows/code")).CodeWindowBootstrapper;
     else
         throw new Error(`Unrecognized window: ${windowId}`);
 

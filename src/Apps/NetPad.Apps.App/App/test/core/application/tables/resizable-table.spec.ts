@@ -1,4 +1,4 @@
-import {ResizableTable} from "../../../../src/core/@application/tables/resizable-table";
+import {ResizableTable} from "@application/tables/resizable-table";
 
 describe("ResizableTable", () => {
     let table: HTMLTableElement;

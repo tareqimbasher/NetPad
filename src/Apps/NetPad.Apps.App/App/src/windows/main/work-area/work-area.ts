@@ -1,10 +1,13 @@
 import {ILogger} from "aurelia";
+
 import {watch} from "@aurelia/runtime-html";
+
 import {ISession, ScriptEnvironment} from "@application";
 import {ViewModelBase} from "@application/view-model-base";
-import {ViewableObject} from "./viewers/viewable-object";
-import {ViewableScriptDocument} from "./viewers/script-viewer/viewable-script-document";
-import {Workbench} from "../workbench";
+
+import {Workbench} from "@windows/main";
+import {ViewableObject} from "@windows/main/work-area/viewers";
+import {ViewableScriptDocument} from "@windows/main/work-area/viewers/script-viewer/viewable-script-document";
 
 export class WorkArea extends ViewModelBase {
     constructor(

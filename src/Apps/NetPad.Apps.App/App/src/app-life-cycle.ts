@@ -1,5 +1,5 @@
-import * as appActions from "./app-actions";
 import {IContainer, ILogger} from "aurelia";
+
 import {
     AppActivatedEvent,
     AppActivatingEvent,
@@ -12,6 +12,7 @@ import {
 } from "@application";
 import {IAppWindowEvent} from "@application/windowing/app-windows";
 import {WindowParams} from "@application/windowing/window-params";
+import * as appActions from "app-actions";
 
 /**
  * Actions that run at specific points in the app's lifecycle

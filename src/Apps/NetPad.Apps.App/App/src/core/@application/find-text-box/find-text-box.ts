@@ -1,7 +1,8 @@
 import {ILogger} from "aurelia";
-import {watch} from "@aurelia/runtime-html";
-import {KeyCombo, ViewModelBase} from "@application";
 
+import {watch} from "@aurelia/runtime-html";
+
+import {KeyCombo, ViewModelBase} from "@application";
 import {HtmlTextSearcher} from "@application/find-text-box/html-text-searcher";
 import {shownContentChangedEvent} from "@application/find-text-box/shown-content-changed-event";
 

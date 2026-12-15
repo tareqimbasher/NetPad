@@ -1,5 +1,7 @@
 import {ILogger} from "aurelia";
+
 import {IHttpClient} from "@aurelia/fetch-client";
+
 import {
     ActiveEnvironmentChangedEvent,
     ApiException,

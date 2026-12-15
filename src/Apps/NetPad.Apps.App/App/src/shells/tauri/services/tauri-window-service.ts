@@ -1,6 +1,7 @@
-import {IWindowService, WindowApiClient, WindowState, WindowViewStatus} from "@application";
 import {Window} from "@tauri-apps/api/window"
 import {invoke} from "@tauri-apps/api/core"
+
+import {IWindowService, WindowApiClient, WindowState, WindowViewStatus} from "@application";
 
 export class TauriWindowService extends WindowApiClient implements IWindowService {
     private static isAlwaysOnTop = false;

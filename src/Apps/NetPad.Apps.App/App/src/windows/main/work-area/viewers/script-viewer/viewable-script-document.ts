@@ -10,16 +10,15 @@ import {
 import {IAppService} from "@application/app/iapp-service";
 import {IEventBus} from "@application/events/ievent-bus";
 import {IScriptService} from "@application/scripts/iscript-service";
+import {scriptKindBadge} from "@application/scripts/script-kind-badge";
 import {resolveScriptStatusIndicator} from "@application/scripts/script-status-indicator";
 import {ISession} from "@application/sessions/isession";
-import {ViewableTextDocument} from "../viewable-text-document";
-import {ViewerHost} from "../viewer-host";
-import {IWorkAreaService} from "../../work-area-service";
 import {TextLanguage} from "@application/editor/text-language";
-import {DndType} from "@application/dnd/dnd-type";
-import {DragAndDropBase} from "@application/dnd/drag-and-drop-base";
-import {DataConnectionDnd} from "@application/dnd/data-connection-dnd";
-import {scriptKindBadge} from "@application/scripts/script-kind-badge";
+import {DataConnectionDnd,DndType,DragAndDropBase} from "@application/dnd";
+
+
+import {ViewableTextDocument,ViewerHost} from "@windows/main/work-area/viewers";
+import {IWorkAreaService} from "@windows/main/work-area";
 
 export class ViewableScriptDocument extends ViewableTextDocument {
     constructor(

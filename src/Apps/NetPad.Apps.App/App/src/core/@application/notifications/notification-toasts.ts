@@ -1,6 +1,6 @@
-import {INotificationService} from "./inotification-service";
-import {INotification} from "./inotification";
-import {severityIcon, severityTextClass} from "./notification-appearance";
+import {INotificationService} from "@application/notifications/inotification-service";
+import {INotification} from "@application/notifications/inotification";
+import {severityIcon, severityTextClass} from "@application/notifications/notification-appearance";
 
 /**
  * Renders active toasts. Backed by {@link INotificationService}.

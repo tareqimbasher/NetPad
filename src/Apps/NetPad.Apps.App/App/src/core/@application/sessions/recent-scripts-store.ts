@@ -1,4 +1,5 @@
 import {ILogger} from "aurelia";
+
 import {IDisposable} from "@common";
 import {IEventBus, ISession, RecentScriptsChangedEvent} from "@application";
 

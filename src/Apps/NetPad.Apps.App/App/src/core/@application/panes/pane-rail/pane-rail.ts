@@ -1,4 +1,5 @@
 import {bindable, resolve} from "aurelia";
+
 import {IKeybindingManager, Pane, PaneHost} from "@application";
 
 interface RailGroup {

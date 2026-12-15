@@ -1,4 +1,5 @@
 import {ILogger, resolve} from "aurelia";
+
 import {IconName, PaneHost, PaneHostOrientation, PaneHostViewMode} from "@application";
 
 export abstract class Pane {

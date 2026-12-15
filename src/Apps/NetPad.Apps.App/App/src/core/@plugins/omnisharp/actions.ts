@@ -1,7 +1,9 @@
 import {IContainer} from "aurelia";
+
 import * as monaco from "monaco-editor";
+
 import {MonacoEditorUtil} from "@application";
-import {IOmniSharpService} from "./omnisharp-service";
+import {IOmniSharpService} from "@plugins/omnisharp/omnisharp-service";
 
 export class Actions {
     constructor(private readonly container: IContainer) {

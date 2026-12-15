@@ -1,4 +1,5 @@
 import {watch} from "@aurelia/runtime-html";
+
 import {IWindowService, Pane, PaneIds} from "@application";
 import {AppWindows} from "@application/windowing/app-windows";
 

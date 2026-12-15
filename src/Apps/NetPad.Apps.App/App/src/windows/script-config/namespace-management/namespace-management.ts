@@ -1,7 +1,9 @@
 import {observable} from "@aurelia/runtime";
 import {watch} from "@aurelia/runtime-html";
-import {ConfigStore} from "../config-store";
+
 import {Util} from "@common";
+
+import {ConfigStore} from "@windows/script-config";
 
 export class NamespaceManagement {
     @observable namespaces: string;

@@ -1,5 +1,5 @@
 import {IconName} from "@application/ui";
-import {KeybindingCaps} from "@application/keybindings/keybinding-caps";
+import {KeybindingCaps} from "@application/keybindings";
 
 /**
  * One selectable row in the command palette. At most one of {@link icon}, {@link badge} and

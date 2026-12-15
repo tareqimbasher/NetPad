@@ -1,9 +1,12 @@
 import {ILogger, resolve} from "aurelia";
+
 import {watch} from "@aurelia/runtime-html";
+
 import * as monaco from "monaco-editor";
 import {EditorVimMode, initVimMode, VimMode} from "monaco-vim";
-import {MonacoVimStatusbarOverride} from "./monaco-vim-statusbar-override";
+
 import {CommandIds, CreateScriptDto, IKeybindingManager, IScriptService, ISession, Settings} from "@application";
+import {MonacoVimStatusbarOverride} from "@application/editor/vim/monaco-vim-statusbar-override";
 
 export class VimStatusbarItem {
     private readonly element = resolve(HTMLElement);

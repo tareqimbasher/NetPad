@@ -1,11 +1,12 @@
 import {optional, resolve} from "aurelia";
+
 import {System, Util} from "@common";
 import {ChannelInfo, IIpcGateway, INotificationService, ScriptStatus} from "@application";
-import {ExcelExportDialog} from "../excel-export/excel-export-dialog";
-import {ExcelService, IExcelExportOptions} from "../excel-export/excel-service";
-import {HtmlExportService} from "../html-export/html-export-service";
 import {DialogUtil} from "@application/dialogs/dialog-util";
-import {OutputViewBase} from "../output-view-base";
+
+import {ExcelExportDialog,ExcelService, IExcelExportOptions} from "@windows/main/panes/output-pane/components/excel-export";
+import {HtmlExportService} from "@windows/main/panes/output-pane/components/html-export";
+import {OutputViewBase} from "@windows/main/panes/output-pane/components/output-view-base";
 
 export class ResultsView extends OutputViewBase {
     private txtUserInput: HTMLInputElement;

@@ -1,8 +1,9 @@
 import {CancellationToken, editor, languages, Range as MonacoRange} from "monaco-editor";
+
 import {MonacoEditorUtil, IDocumentRangeFormattingEditProvider} from "@application";
-import {FormatRangeRequest} from "../api";
-import {Converter} from "../utils";
-import {FeatureProvider} from "./feature-provider";
+import {FormatRangeRequest} from "@plugins/omnisharp";
+import {Converter} from "@plugins/omnisharp/utils";
+import {FeatureProvider} from "@plugins/omnisharp/features/feature-provider";
 
 export class OmnisharpDocumentRangeFormattingEditProvider extends FeatureProvider implements IDocumentRangeFormattingEditProvider {
     public async provideDocumentRangeFormattingEdits(model: editor.ITextModel, range: MonacoRange, options: languages.FormattingOptions, token: CancellationToken): Promise<languages.TextEdit[]> {

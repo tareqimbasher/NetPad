@@ -1,3 +1,5 @@
+import {Aurelia, Registration} from "aurelia";
+
 import {
     ICodeService,
     IPaneManager,
@@ -5,12 +7,12 @@ import {
     PaneHost,
     PaneManager
 } from "@application";
-import {Window} from "./window";
-import {Aurelia, Registration} from "aurelia";
 import {PaneToolbar} from "@application/panes/pane-toolbar";
 import {ITextEditorService} from "@application/editor/itext-editor-service";
 import {TextEditorService} from "@application/editor/text-editor-service";
-import {CodeService} from "@application/code/code-service";
+import {CodeService} from "@application/code";
+
+import {Window} from "@windows/code/window";
 
 export class CodeWindowBootstrapper implements IWindowBootstrapper {
     public getEntry = () => Window;

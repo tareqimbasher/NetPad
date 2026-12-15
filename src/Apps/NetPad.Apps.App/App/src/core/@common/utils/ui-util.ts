@@ -1,5 +1,5 @@
 import {normalizeLogicalKey} from "@common/utils/logical-key";
-import {SubscriptionToken} from "@common/events/subscription-token";
+import {SubscriptionToken} from "@common/events";
 
 /**
  * A set of utility functions related to UI functionality.

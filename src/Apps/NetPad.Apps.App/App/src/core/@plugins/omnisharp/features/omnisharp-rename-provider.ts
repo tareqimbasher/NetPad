@@ -1,8 +1,9 @@
 import {CancellationToken, editor, languages, Position} from "monaco-editor";
+
 import {MonacoEditorUtil, IRenameProvider} from "@application";
-import * as api from "../api";
-import {Converter} from "../utils";
-import {FeatureProvider} from "./feature-provider";
+import * as api from "@plugins/omnisharp";
+import {Converter} from "@plugins/omnisharp/utils";
+import {FeatureProvider} from "@plugins/omnisharp/features/feature-provider";
 
 export class OmnisharpRenameProvider extends FeatureProvider implements IRenameProvider {
     public async provideRenameEdits(model: editor.ITextModel, position: Position, newName: string, token: CancellationToken): Promise<languages.WorkspaceEdit & languages.Rejection | undefined> {

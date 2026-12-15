@@ -1,4 +1,5 @@
 ﻿import {ILogger} from "aurelia";
+
 import {WithDisposables} from "@common";
 import {
     AlertUserAboutMissingAppDependencies,
@@ -10,9 +11,9 @@ import {
     PromptUserCommand,
     YesNoCancel
 } from "@application";
-import {AppDependenciesCheckDialog} from "@application/app/app-dependencies-check-dialog/app-dependencies-check-dialog";
+import {AppDependenciesCheckDialog} from "@application/app/app-dependencies-check-dialog";
 import {DialogUtil} from "@application/dialogs/dialog-util";
-import {answerBackend} from "./answer-backend";
+import {answerBackend} from "@application/background-services/answer-backend";
 
 /**
  * Listens and reacts to dialog-related commands pushed by the Backend application.

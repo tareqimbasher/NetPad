@@ -1,5 +1,6 @@
 import {ScriptOutput, Settings} from "@application/api";
-import {DumpContainer} from "../../../../../../src/windows/main/panes/output-pane/components/dump-container";
+
+import {DumpContainer} from "@windows/main/panes/output-pane/components/dump-container";
 
 describe("DumpContainer", () => {
     let container: DumpContainer;

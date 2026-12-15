@@ -1,6 +1,6 @@
 import {ILogger} from "aurelia";
+
 import {IDisposable} from "@common";
-import {IMenuItem} from "./imenu-item";
 import {
     ApiException,
     CommandIds,
@@ -12,11 +12,12 @@ import {
     RecentScriptsStore
 } from "@application";
 import {MonacoEditorUtil} from "@application/editor/monaco/monaco-editor-util";
-import {spellKeybindingCaps} from "@application/keybindings/keybinding-caps";
-import {IMainMenuService} from "./imain-menu-service";
+import {spellKeybindingCaps} from "@application/keybindings";
 import {isBlockedByOpenDialog} from "@application/dialogs/dialog-command-rule";
-import {WindowParams} from "@application/windowing/window-params";
 import {ShellType} from "@application/windowing/shell-type";
+import {WindowParams} from "@application/windowing/window-params";
+import {IMainMenuService} from "@application/main-menu/imain-menu-service";
+import {IMenuItem} from "@application/main-menu/imenu-item";
 
 export class MainMenuService implements IMainMenuService {
     private readonly _items: IMenuItem[] = [];

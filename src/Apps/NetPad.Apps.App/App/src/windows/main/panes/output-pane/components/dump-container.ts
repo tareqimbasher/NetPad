@@ -1,8 +1,9 @@
 import {ScriptOutput, Settings} from "@application";
 import {DisposableCollection, IDisposable, Util} from "@common";
-import {ResultControls} from "./result-controls";
-import {NavigationControls} from "./navigation-controls";
-import {UiUtil} from "@common/utils/ui-util";
+import {UiUtil} from "@common/utils";
+
+import {ResultControls} from "@windows/main/panes/output-pane/components/result-controls";
+import {NavigationControls} from "@windows/main/panes/output-pane/components/navigation-controls";
 
 export class DumpContainer implements IDisposable {
     public readonly element: HTMLElement;

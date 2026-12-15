@@ -1,9 +1,10 @@
 import {CancellationToken, editor, languages} from "monaco-editor";
+
 import {IDisposable} from "@common";
 import {IEventBus, MonacoEditorUtil} from "@application";
-import {IOmniSharpService} from "../omnisharp-service";
-import * as api from "../api";
-import {Converter} from "../utils";
+import {IOmniSharpService} from "@plugins/omnisharp";
+import {Converter} from "@plugins/omnisharp/utils";
+import * as api from "@plugins/omnisharp";
 
 /**
  * The script's editor model, if this window has created one.

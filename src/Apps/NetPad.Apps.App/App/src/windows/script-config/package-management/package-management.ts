@@ -1,6 +1,9 @@
 import {ILogger} from "aurelia";
+
 import {watch} from "@aurelia/runtime-html";
+
 import Split from "split.js";
+
 import {
     IAppService,
     IPackageService,
@@ -11,10 +14,11 @@ import {
 } from "@application";
 import {LocalStorageValue} from "@common";
 import {DialogUtil} from "@application/dialogs/dialog-util";
-import {ConfigStore} from "../config-store";
-import {PackageFeedSearch} from "./package-feed-search";
-import {PackageCache} from "./package-cache";
-import {CachedPackageViewModel, PackageRowViewModel, PackageSelection} from "./package-view-models";
+
+import {ConfigStore} from "@windows/script-config";
+import {PackageFeedSearch} from "@windows/script-config/package-management/package-feed-search";
+import {PackageCache} from "@windows/script-config/package-management/package-cache";
+import {CachedPackageViewModel, PackageRowViewModel, PackageSelection} from "@windows/script-config/package-management/package-view-models";
 
 type PackageSource = "feeds" | "cache";
 

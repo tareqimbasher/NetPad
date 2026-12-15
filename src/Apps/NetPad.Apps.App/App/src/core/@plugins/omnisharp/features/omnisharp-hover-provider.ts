@@ -1,7 +1,8 @@
 import {CancellationToken, editor, languages, Position} from "monaco-editor";
+
 import {MonacoEditorUtil, IHoverProvider} from "@application";
-import * as api from "../api";
-import {FeatureProvider} from "./feature-provider";
+import * as api from "@plugins/omnisharp";
+import {FeatureProvider} from "@plugins/omnisharp/features/feature-provider";
 
 export class OmniSharpHoverProvider extends FeatureProvider implements IHoverProvider {
     public async provideHover(model: editor.ITextModel, position: Position, token: CancellationToken): Promise<languages.Hover> {

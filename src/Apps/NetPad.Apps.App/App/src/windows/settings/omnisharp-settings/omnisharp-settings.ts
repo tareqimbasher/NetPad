@@ -1,4 +1,5 @@
 import {bindable} from "aurelia";
+
 import {Settings} from "@application";
 import {INativeDialogService} from "@application/dialogs/inative-dialog-service";
 

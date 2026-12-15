@@ -1,6 +1,6 @@
 import {IDisposable} from "@common";
 import {IEventBus, Settings, SettingsUpdatedEvent} from "@application";
-import {IBackgroundService} from "./ibackground-service";
+import {IBackgroundService} from "@application/background-services/ibackground-service";
 
 /**
  * Used to update the main app Settings singleton when settings change.

@@ -1,4 +1,7 @@
+import {ILogger} from "aurelia";
+
 import {watch} from "@aurelia/runtime-html";
+
 import {
     ContextMenuOptions,
     IAppService,
@@ -14,9 +17,9 @@ import {
 } from "@application";
 import {DialogUtil} from "@application/dialogs/dialog-util";
 import {Util} from "@common";
-import {ILogger} from "aurelia";
-import {ScriptFolderViewModel} from "./script-folder-view-model";
-import {ScriptViewModel} from "./script-view-model";
+
+import {ScriptFolderViewModel} from "@windows/main/panes/explorer/scripts/script-folder-view-model";
+import {ScriptViewModel} from "@windows/main/panes/explorer/scripts/script-view-model";
 
 export class ScriptsList extends ViewModelBase {
     private readonly rootScriptFolder: ScriptFolderViewModel;

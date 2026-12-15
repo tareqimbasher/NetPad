@@ -1,7 +1,8 @@
 import {CancellationToken, editor, languages, Position} from "monaco-editor";
+
 import {IDocumentHighlightProvider} from "@application";
-import {FeatureProvider} from "./feature-provider";
-import {findUsages} from "./common";
+import {FeatureProvider} from "@plugins/omnisharp/features/feature-provider";
+import {findUsages} from "@plugins/omnisharp/features/common";
 
 export class OmnisharpDocumentHighlightProvider extends FeatureProvider implements IDocumentHighlightProvider {
     public async provideDocumentHighlights(model: editor.ITextModel, position: Position, token: CancellationToken) {

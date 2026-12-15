@@ -1,116 +1,116 @@
-export * from "./env";
-export * from "./splitter";
-export * from "./view-model-base";
-export * from "./app/app-lifecycle-events";
-export * from "./background-services/ibackground-service";
-export * from "./windowing/iwindow-bootstrapper";
+export * from "@application/env";
+export * from "@application/splitter";
+export * from "@application/view-model-base";
+export * from "@application/app/app-lifecycle-events";
+export * from "@application/background-services/ibackground-service";
+export * from "@application/windowing/iwindow-bootstrapper";
 
 // HTTP API interface
-export * from "./api";
-export * from "./error-message";
-export * from "./dotnet-version-label";
+export * from "@application/api";
+export * from "@application/error-message";
+export * from "@application/dotnet-version-label";
 
 // Events
-export * from "./events/channel-info";
-export * from "./events/ievent-bus";
-export * from "./events/iipc-gateway";
+export * from "@application/events/channel-info";
+export * from "@application/events/ievent-bus";
+export * from "@application/events/iipc-gateway";
 
 // Services
-export * from "./app/iapp-service";
-export * from "./assemblies/iassembly-service";
-export * from "./code/icode-service";
-export * from "./configuration/isettings-service";
-export * from "./data-connections/idata-connection-service";
-export * from "./data-connections/data-connection-store";
-export * from "./packages/ipackage-service";
-export * from "./scripts/iscript-service";
-export * from "./scripts/script-kind-badge";
-export * from "./scripts/script-status-indicator";
-export * from "./scripts/scripts-store";
-export * from "./scripts/run-script-command";
-export * from "./scripts/stop-script-command";
-export * from "./scripts/close-tabs-command";
-export * from "./sessions/isession";
-export * from "./sessions/recent-scripts-store";
-export * from "./windowing/window-state";
-export * from "./windowing/iwindow-service";
-export * from "./windowing/iwindow-destinations";
-export * from "./user-secrets/iuser-secret-service";
+export * from "@application/app/iapp-service";
+export * from "@application/assemblies/iassembly-service";
+export * from "@application/code/icode-service";
+export * from "@application/configuration/isettings-service";
+export * from "@application/data-connections/idata-connection-service";
+export * from "@application/data-connections/data-connection-store";
+export * from "@application/packages/ipackage-service";
+export * from "@application/scripts/iscript-service";
+export * from "@application/scripts/script-kind-badge";
+export * from "@application/scripts/script-status-indicator";
+export * from "@application/scripts/scripts-store";
+export * from "@application/scripts/run-script-command";
+export * from "@application/scripts/stop-script-command";
+export * from "@application/scripts/close-tabs-command";
+export * from "@application/sessions/isession";
+export * from "@application/sessions/recent-scripts-store";
+export * from "@application/windowing/window-state";
+export * from "@application/windowing/iwindow-service";
+export * from "@application/windowing/iwindow-destinations";
+export * from "@application/user-secrets/iuser-secret-service";
 
 // Notifications
-export * from "./notifications/inotification";
-export * from "./notifications/inotification-service";
-export * from "./notifications/notification-service";
-export * from "./notifications/notification-appearance";
-export * from "./notifications/notification-toasts";
+export * from "@application/notifications/inotification";
+export * from "@application/notifications/inotification-service";
+export * from "@application/notifications/notification-service";
+export * from "@application/notifications/notification-appearance";
+export * from "@application/notifications/notification-toasts";
 
 // Logging
-export * from "./logging/console-log-sink";
-export * from "./logging/log-config";
+export * from "@application/logging/console-log-sink";
+export * from "@application/logging/log-config";
 
 // Custom HTML attributes
-export * from "./attributes/external-link-attribute";
-export * from "./attributes/shells-attribute";
-export * from "./attributes/tooltip-attribute";
+export * from "@application/attributes/external-link-attribute";
+export * from "@application/attributes/shells-attribute";
+export * from "@application/attributes/tooltip-attribute";
 
 // Custom value converters
-export * from "./value-converters/date-time-value-converter";
-export * from "./value-converters/sort-value-converter";
-export * from "./value-converters/take-value-converter";
-export * from "./value-converters/time-value-converter";
-export * from "./value-converters/truncate-value-converter";
-export * from "./value-converters/yes-no-value-converter";
+export * from "@application/value-converters/date-time-value-converter";
+export * from "@application/value-converters/sort-value-converter";
+export * from "@application/value-converters/take-value-converter";
+export * from "@application/value-converters/time-value-converter";
+export * from "@application/value-converters/truncate-value-converter";
+export * from "@application/value-converters/yes-no-value-converter";
 
 // Commands
-export * from "./commands/command";
-export * from "./commands/command-ids";
-export * from "./commands/icommand-registry";
-export * from "./commands/command-registry";
-export * from "./commands/builtin-commands";
+export * from "@application/commands/command";
+export * from "@application/commands/command-ids";
+export * from "@application/commands/icommand-registry";
+export * from "@application/commands/command-registry";
+export * from "@application/commands/builtin-commands";
 
 // Command palette
-export * from "./command-palette/palette-grammar";
-export * from "./command-palette/palette-item";
-export * from "./command-palette/palette-matching";
-export * from "./command-palette/ipalette-source";
-export * from "./command-palette/icommand-palette";
-export * from "./command-palette/command-palette-service";
-export * from "./command-palette/command-palette";
-export * from "./command-palette/sources/app-command-palette-source";
-export * from "./command-palette/sources/editor-action-palette-source";
-export * from "./command-palette/sources/script-palette-source";
+export * from "@application/command-palette/palette-grammar";
+export * from "@application/command-palette/palette-item";
+export * from "@application/command-palette/palette-matching";
+export * from "@application/command-palette/ipalette-source";
+export * from "@application/command-palette/icommand-palette";
+export * from "@application/command-palette/command-palette-service";
+export * from "@application/command-palette/command-palette";
+export * from "@application/command-palette/sources/app-command-palette-source";
+export * from "@application/command-palette/sources/editor-action-palette-source";
+export * from "@application/command-palette/sources/script-palette-source";
 
 // Keybindings
-export * from "./keybindings/keybinding-caps";
-export * from "./keybindings/key-combo";
-export * from "./keybindings/keybinding";
-export * from "./keybindings/ikeybinding-manager";
-export * from "./keybindings/keybinding-manager";
-export * from "./keybindings/builtin-keybindings";
-export * from "./keybindings/keybinding-assignment";
+export * from "@application/keybindings/keybinding-caps";
+export * from "@application/keybindings/key-combo";
+export * from "@application/keybindings/keybinding";
+export * from "@application/keybindings/ikeybinding-manager";
+export * from "@application/keybindings/keybinding-manager";
+export * from "@application/keybindings/builtin-keybindings";
+export * from "@application/keybindings/keybinding-assignment";
 
 // Text Editor
-export * from "./editor/text-language";
-export * from "./editor/monaco/monaco-environment-manager";
-export * from "./editor/monaco/monaco-editor-util";
-export type {EditorThemeSettings} from "./themes/app-theme";
-export * from "./editor/monaco/monaco-keybinding-label";
-export * from "./editor/providers/interfaces";
+export * from "@application/editor/text-language";
+export * from "@application/editor/monaco/monaco-environment-manager";
+export * from "@application/editor/monaco/monaco-editor-util";
+export type {EditorThemeSettings} from "@application/themes/app-theme";
+export * from "@application/editor/monaco/monaco-keybinding-label";
+export * from "@application/editor/providers/interfaces";
 
 // Panes
-export * from "./panes/pane-ids";
-export * from "./panes/ipane-manager";
-export * from "./panes/pane-manager";
-export * from "./panes/pane-host/pane-host";
-export * from "./panes/pane-rail/pane-rail";
-export * from "./panes/pane-host-orientation";
-export * from "./panes/pane-host-view-mode";
-export * from "./panes/ipane-host-view-state-controller";
-export * from "./panes/pane";
+export * from "@application/panes/pane-ids";
+export * from "@application/panes/ipane-manager";
+export * from "@application/panes/pane-manager";
+export * from "@application/panes/pane-host/pane-host";
+export * from "@application/panes/pane-rail/pane-rail";
+export * from "@application/panes/pane-host-orientation";
+export * from "@application/panes/pane-host-view-mode";
+export * from "@application/panes/ipane-host-view-state-controller";
+export * from "@application/panes/pane";
 
 // Context Menu
-export * from "./context-menu/context-menu-options";
-export * from "./context-menu/context-menu";
+export * from "@application/context-menu/context-menu-options";
+export * from "@application/context-menu/context-menu";
 
 // UI elements
-export * from "./ui";
+export * from "@application/ui";

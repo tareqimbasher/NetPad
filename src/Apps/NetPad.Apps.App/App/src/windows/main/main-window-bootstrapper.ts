@@ -1,4 +1,5 @@
 import {AppTask, Aurelia, IContainer, ILogger, Registration} from "aurelia";
+
 import {
     EditorActionPaletteSource,
     IActionProvider,
@@ -21,32 +22,30 @@ import {
     ScriptPaletteSource,
     Settings,
 } from "@application";
-import {Workbench} from "./workbench";
-import {Window} from "./window";
-import {IStatusbarService, StatusbarService} from "./statusbar/statusbar-service";
-import {IWorkAreaService, WorkAreaService} from "./work-area/work-area-service";
-import {IViewerRegistry, ViewerRegistry} from "./work-area/viewers/viewer-registry";
-import {ScriptViewer} from "./work-area/viewers/script-viewer/script-viewer";
-import {ViewableScriptDocument} from "./work-area/viewers/script-viewer/viewable-script-document";
-import {ITextEditor, TextEditor} from "@application/editor/text-editor";
 import {ITextEditorService} from "@application/editor/itext-editor-service";
-import {IMainMenuService} from "@application/main-menu/imain-menu-service";
+import {ITextEditor, TextEditor} from "@application/editor/text-editor";
 import {TextEditorService} from "@application/editor/text-editor-service";
+import {IMainMenuService,MainMenuService} from "@application/main-menu";
 import {AppWindows} from "@application/windowing/app-windows";
 import {DialogUtil} from "@application/dialogs/dialog-util";
 import {DialogBackgroundService} from "@application/background-services/dialog-background-service";
-import {QuickStartDialog} from "@application/app/quick-start-dialog/quick-start-dialog";
+import {QuickStartDialog} from "@application/app/quick-start-dialog";
 import {WhatsNew} from "@application/app/whats-new";
-import {MainMenuService} from "@application/main-menu/main-menu-service";
 import {PaneToolbar} from "@application/panes/pane-toolbar";
-import {CodeService} from "@application/code/code-service";
-import {DataConnectionService} from "@application/data-connections/data-connection-service";
+import {CodeService} from "@application/code";
+import {DataConnectionService} from "@application/data-connections";
 import {ScriptService} from "@application/scripts/script-service";
-import {DataConnectionName} from "@application/data-connections/data-connection-name/data-connection-name";
-import {BuiltinActionProvider} from "@application/editor/providers/builtin-action-provider";
-import {BuiltinCSharpCompletionProvider} from "@application/editor/providers/builtin-csharp-completion-provider";
-import {BuiltinSqlCompletionProvider} from "@application/editor/providers/builtin-sql-completion-provider";
-import {UserSecretService} from "@application/user-secrets/user-secret-service";
+import {DataConnectionName} from "@application/data-connections/data-connection-name";
+import {BuiltinActionProvider,BuiltinCSharpCompletionProvider,BuiltinSqlCompletionProvider} from "@application/editor/providers";
+import {UserSecretService} from "@application/user-secrets";
+
+import {ScriptViewer} from "@windows/main/work-area/viewers/script-viewer/script-viewer";
+import {ViewableScriptDocument} from "@windows/main/work-area/viewers/script-viewer/viewable-script-document";
+import {IViewerRegistry, ViewerRegistry} from "@windows/main/work-area/viewers";
+import {IWorkAreaService, WorkAreaService} from "@windows/main/work-area";
+import {IStatusbarService, StatusbarService} from "@windows/main/statusbar";
+import {Window} from "@windows/main/window";
+import {Workbench} from "@windows/main/workbench";
 
 export class MainWindowBootstrapper implements IWindowBootstrapper {
     constructor(private readonly logger: ILogger) {
@@ -136,8 +135,8 @@ export class MainWindowBootstrapper implements IWindowBootstrapper {
             .filter((k: string) => {
                 // For a plugin.ts file in "@plugins/plugin-dir/plugin.ts", require.context will return:
                 // 1. "@plugins/plugin-dir/plugin.ts"
-                // 2. "./plugin-dir/plugin.ts"
-                // 3. "core/@plugins/plugin-dir/plugin.ts"
+                // 2. "@windows/main/plugin-dir/plugin.ts"
+                // 3. "@plugins/plugin-dir/plugin.ts"
                 //
                 // We only want the one that starts with "@plugins"
                 const startsWithPluginsRoot = k.startsWith("@plugins");

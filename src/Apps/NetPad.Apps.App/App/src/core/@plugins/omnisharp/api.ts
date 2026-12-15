@@ -9,6 +9,7 @@
 /* eslint-disable */
 import {IHttpClient} from "@aurelia/fetch-client";
 import {ApiClientBase} from "@application/api-client-base";
+
 // ReSharper disable InconsistentNaming
 
 

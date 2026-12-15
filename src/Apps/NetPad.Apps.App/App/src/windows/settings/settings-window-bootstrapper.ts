@@ -1,9 +1,11 @@
 import {Aurelia, Registration} from "aurelia";
-import {Window} from "./window";
+
 import {IBackgroundService, IPackageService, IWindowBootstrapper, IWindowDestinations} from "@application";
-import {PackageService} from "@application/packages/package-service";
+import {PackageService} from "@application/packages";
 import {WindowDestinationBackgroundService} from "@application/windowing/window-destination-background-service";
-import {SettingsStore} from "./settings-store";
+
+import {Window} from "@windows/settings/window";
+import {SettingsStore} from "@windows/settings/settings-store";
 
 export class SettingsWindowBootstrapper implements IWindowBootstrapper {
     public getEntry = () => Window;

@@ -1,13 +1,14 @@
 import {IContainer, ILogger, observable, watch} from "aurelia";
+
 import {MatchSegment} from "@common";
 import {ViewModelBase} from "@application/view-model-base";
 import {ITextEditorService} from "@application/editor/itext-editor-service";
 import {MonacoEditorUtil} from "@application/editor/monaco/monaco-editor-util";
-import {CommandPaletteService} from "./command-palette-service";
-import {IPaletteSource} from "./ipalette-source";
-import {PaletteMode, PaletteModeInfo, paletteModes, palettePrefixes, prefixOf} from "./palette-grammar";
-import {PaletteGroup, PaletteItem} from "./palette-item";
-import {comparePaletteMatches, matchPaletteItem, orderGroupsByBestMatch, PaletteMatch} from "./palette-matching";
+import {CommandPaletteService} from "@application/command-palette/command-palette-service";
+import {IPaletteSource} from "@application/command-palette/ipalette-source";
+import {PaletteMode, PaletteModeInfo, paletteModes, palettePrefixes, prefixOf} from "@application/command-palette/palette-grammar";
+import {PaletteGroup, PaletteItem} from "@application/command-palette/palette-item";
+import {comparePaletteMatches, matchPaletteItem, orderGroupsByBestMatch, PaletteMatch} from "@application/command-palette/palette-matching";
 
 export interface PaletteRow {
     item: PaletteItem;

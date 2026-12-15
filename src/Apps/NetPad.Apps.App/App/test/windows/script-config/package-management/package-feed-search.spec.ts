@@ -1,7 +1,9 @@
 import {ILogger} from "aurelia";
-import {PackageSearchResults} from "../../../../src/core/@application/api";
-import {IPackageService} from "../../../../src/core/@application/packages/ipackage-service";
-import {PackageFeedSearch} from "../../../../src/windows/script-config/package-management/package-feed-search";
+
+import {PackageSearchResults} from "@application/api";
+import {IPackageService} from "@application/packages/ipackage-service";
+
+import {PackageFeedSearch} from "@windows/script-config/package-management/package-feed-search";
 
 interface RecordedCall {
     term: string;

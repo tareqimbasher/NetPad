@@ -1,5 +1,5 @@
-import {ViewerHost} from "./viewer-host";
-import {ViewableObject} from "./viewable-object";
+import {ViewerHost} from "@windows/main/work-area/viewers/viewer-host";
+import {ViewableObject} from "@windows/main/work-area/viewers/viewable-object";
 
 export class ViewerHostCollection {
     private _items: ViewerHost[] = [];

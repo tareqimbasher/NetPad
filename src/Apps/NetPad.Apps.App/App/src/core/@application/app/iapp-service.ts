@@ -1,6 +1,7 @@
-import {DotNetFrameworkVersion, IAppApiClient} from "@application";
-import {Version} from "@common/data/version";
 import {DI} from "aurelia";
+
+import {DotNetFrameworkVersion, IAppApiClient} from "@application";
+import {Version} from "@common/data";
 
 export interface IAppService extends IAppApiClient {
     /**

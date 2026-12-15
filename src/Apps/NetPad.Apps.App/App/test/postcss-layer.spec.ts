@@ -1,7 +1,7 @@
 import postcss from "postcss";
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
-const postcssLayer = require("../postcss-layer");
+const postcssLayer = require("@root/postcss-layer");
 
 const run = async (css: string, from = "/app/src/component.scss") =>
     (await postcss([postcssLayer({name: "app", exclude: [/excluded\.scss$/]})]).process(css, {from})).root;

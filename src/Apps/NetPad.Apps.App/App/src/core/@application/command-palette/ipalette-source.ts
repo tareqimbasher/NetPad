@@ -1,6 +1,7 @@
 import {DI} from "aurelia";
-import {PaletteMode} from "./palette-grammar";
-import {PaletteGroup} from "./palette-item";
+
+import {PaletteMode} from "@application/command-palette/palette-grammar";
+import {PaletteGroup} from "@application/command-palette/palette-item";
 
 /**
  * Supplies rows for one palette mode. Windows register sources in DI, and several can feed one mode.

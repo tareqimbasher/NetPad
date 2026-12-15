@@ -1,5 +1,6 @@
 import {Settings} from "@application/api";
-import {serializationLimit, SettingsDraft} from "../../../src/windows/settings/settings-draft";
+
+import {serializationLimit, SettingsDraft} from "@windows/settings/settings-draft";
 
 const saved = (results: Record<string, unknown> = {}, mode = "Dark") => Settings.fromJS({
     appearance: {mode, themeFamily: "steel"},

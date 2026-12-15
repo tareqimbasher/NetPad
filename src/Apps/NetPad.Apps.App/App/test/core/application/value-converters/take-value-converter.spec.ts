@@ -1,4 +1,4 @@
-﻿import {TakeValueConverter} from "@application/value-converters/take-value-converter";
+﻿import {TakeValueConverter} from "@application/value-converters";
 
 describe("Take Value Converter", () => {
     it("should return an empty array if passed an invalid value", () => {

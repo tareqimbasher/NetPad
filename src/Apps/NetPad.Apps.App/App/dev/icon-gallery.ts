@@ -2,9 +2,10 @@
  * Dev-only page that renders every `<np-icon>` glyph at each size: http://localhost:9000/icon-gallery.html.
  */
 import {Icon, icons, iconSvgMarkup} from "@application/ui/np-icon/icons";
+
 import {AppTheme} from "@application/themes/app-theme";
-import "../src/styles/main.scss";
-import "./icon-gallery.scss";
+import "@styles/main.scss";
+import "@dev/icon-gallery.scss";
 
 const SIZES = [11, 13, 15, 24];
 const THEMES = AppTheme.families.flatMap(family =>

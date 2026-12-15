@@ -1,5 +1,6 @@
-import {SubscriptionToken, WithDisposables} from "@common";
 import * as monaco from "monaco-editor";
+
+import {SubscriptionToken, WithDisposables} from "@common";
 import {MonacoEditorUtil} from "@application/editor/monaco/monaco-editor-util";
 import {TextLanguage} from "@application/editor/text-language";
 

@@ -1,8 +1,9 @@
 import {editor} from "monaco-editor";
+
 import {Util} from "@common";
 import {IScriptService, ISession, MonacoEditorUtil} from "@application";
-import {LinePositionSpanTextChange} from "../api";
-import {Converter} from "./converter";
+import {LinePositionSpanTextChange} from "@plugins/omnisharp";
+import {Converter} from "@plugins/omnisharp/utils/converter";
 
 export class TextChangeUtil {
     public static async applyTextChanges(

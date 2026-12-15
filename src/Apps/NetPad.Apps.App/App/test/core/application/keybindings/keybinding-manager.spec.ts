@@ -1,4 +1,5 @@
 import {ILogger} from "aurelia";
+
 import {KeybindingManager} from "@application/keybindings/keybinding-manager";
 import {CommandIds} from "@application/commands/command-ids";
 import {ICommandRegistry} from "@application/commands/icommand-registry";

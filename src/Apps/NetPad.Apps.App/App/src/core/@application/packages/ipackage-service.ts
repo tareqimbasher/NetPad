@@ -1,5 +1,6 @@
-import {IPackagesApiClient} from "@application";
 import {DI} from "aurelia";
+
+import {IPackagesApiClient} from "@application";
 
 export const IPackageService = DI.createInterface<IPackageService>();
 

@@ -1,7 +1,9 @@
 import {resolve} from "aurelia";
+
 import {CancellationToken} from "monaco-editor";
-import {IOmniSharpService} from "../omnisharp-service";
+
 import {MonacoEditorUtil} from "@application";
+import {IOmniSharpService} from "@plugins/omnisharp";
 
 export abstract class FeatureProvider {
     protected readonly omnisharpService: IOmniSharpService = resolve(IOmniSharpService);

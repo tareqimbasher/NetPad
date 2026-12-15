@@ -1,9 +1,12 @@
+import * as path from "path";
+
 import {observable} from "@aurelia/runtime";
 import {watch} from "@aurelia/runtime-html";
-import * as path from "path";
+
 import {AssemblyFileReference, IAssemblyService, Reference} from "@application";
-import {ConfigStore} from "../config-store";
 import {INativeDialogService} from "@application/dialogs/inative-dialog-service";
+
+import {ConfigStore} from "@windows/script-config";
 
 export class ReferenceManagement {
     public selectedReference?: Reference;

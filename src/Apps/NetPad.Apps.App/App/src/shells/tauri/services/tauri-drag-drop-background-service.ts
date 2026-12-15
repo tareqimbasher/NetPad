@@ -1,7 +1,9 @@
 import {ILogger} from "aurelia";
+
+import {getCurrentWebview} from "@tauri-apps/api/webview";
+
 import {WithDisposables} from "@common";
 import {IBackgroundService, ISession} from "@application";
-import {getCurrentWebview} from "@tauri-apps/api/webview";
 
 /**
  * Listens for OS file drops on the Tauri webview and opens any dropped `.netpad` files.

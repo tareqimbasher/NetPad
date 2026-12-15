@@ -1,4 +1,5 @@
 import {bindable, ILogger} from "aurelia";
+
 import {
     CommandIds,
     DataConnection,
@@ -18,7 +19,8 @@ import {
     ValueSelectOption,
     ViewModelBase
 } from "@application";
-import {ViewableScriptDocument} from "./viewable-script-document";
+
+import {ViewableScriptDocument} from "@windows/main/work-area/viewers/script-viewer/viewable-script-document";
 
 const kindOptions: ValueSelectOption[] = [
     {value: "Program", label: "C# Program"},

@@ -1,6 +1,7 @@
-import {ViewableObject} from "./viewable-object";
-import {TextLanguage} from "@application/editor/text-language";
 import {TextDocument} from "@application/editor/text-document";
+import {TextLanguage} from "@application/editor/text-language";
+
+import {ViewableObject} from "@windows/main/work-area/viewers/viewable-object";
 
 export abstract class ViewableTextDocument extends ViewableObject {
     private readonly _name: string;

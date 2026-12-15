@@ -1,6 +1,9 @@
 import {bindable, ILogger} from "aurelia";
+
 import {watch} from "@aurelia/runtime-html";
+
 import * as monaco from "monaco-editor";
+
 import {
     ICodeService,
     IEventBus,

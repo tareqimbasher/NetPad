@@ -1,4 +1,4 @@
-﻿import {YesNoValueConverter} from "@application/value-converters/yes-no-value-converter";
+﻿import {YesNoValueConverter} from "@application/value-converters";
 
 describe("Yes/No Value Converter", () => {
     it("should return null when it cannot convert value", () => {
