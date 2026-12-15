@@ -33,6 +33,7 @@ import {
     NpIcon,
     NpRailNav,
     NpSegmentedControl,
+    NpSettingRow,
     NpValueSelect,
     ShellsCustomAttribute,
     Settings,
@@ -100,6 +101,7 @@ const builder = Aurelia.register(
     NpIcon,
     NpRailNav,
     NpSegmentedControl,
+    NpSettingRow,
     NpValueSelect,
     Spinner,
 

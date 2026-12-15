@@ -1,19 +1,15 @@
 <span class="group-label">Server</span>
 <div class="setting-group">
-    <div class="setting-row">
-        <div class="setting-info">
-            <div class="setting-title">Custom executable path</div>
-            <div class="setting-description">Leave empty and NetPad downloads and manages OmniSharp itself.</div>
-        </div>
-        <div class="setting-control setting-control-wide">
-            <input type="text"
-                   class="form-control mono-value"
-                   value.bind="settings.omniSharp.executablePath"
-                   placeholder="/path/to/omnisharp"
-                   spellcheck="false">
-            <button class="btn" shells="!browser" click.trigger="browseForExecutable()">Browse…</button>
-        </div>
-    </div>
+    <np-setting-row label="Custom executable path"
+                    description="Leave empty and NetPad downloads and manages OmniSharp itself."
+                    wide.bind="true">
+        <input type="text"
+               class="form-control mono-value"
+               value.bind="settings.omniSharp.executablePath"
+               placeholder="/path/to/omnisharp"
+               spellcheck="false">
+        <button class="btn" shells="!browser" click.trigger="browseForExecutable()">Browse…</button>
+    </np-setting-row>
 </div>
 
 <div class="group-note">
