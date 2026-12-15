@@ -1,7 +1,7 @@
 import {Aurelia, Registration} from "aurelia";
 
 import {IBackgroundService, IPackageService, IWindowBootstrapper, IWindowDestinations} from "@application";
-import {PackageService} from "@application/packages";
+import {PackageService} from "@application/packages/package-service";
 import {WindowDestinationBackgroundService} from "@application/windowing/window-destination-background-service";
 
 import {Window} from "@windows/settings/window";

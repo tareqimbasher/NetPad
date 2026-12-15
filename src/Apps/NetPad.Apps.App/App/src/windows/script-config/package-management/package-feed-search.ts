@@ -1,7 +1,7 @@
 import {ILogger} from "aurelia";
 
 import {PackageMetadata} from "@application/api";
-import {IPackageService} from "@application/packages";
+import {IPackageService} from "@application/packages/ipackage-service";
 
 import {SearchResultViewModel} from "@windows/script-config/package-management/package-view-models";
 

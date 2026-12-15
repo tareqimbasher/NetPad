@@ -9,7 +9,7 @@ import {
     IWindowDestinations,
 } from "@application";
 import {AssemblyService} from "@application/assemblies";
-import {PackageService} from "@application/packages";
+import {PackageService} from "@application/packages/package-service";
 import {ScriptService} from "@application/scripts/script-service";
 import {WindowDestinationBackgroundService} from "@application/windowing/window-destination-background-service";
 
