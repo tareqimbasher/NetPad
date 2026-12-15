@@ -1,5 +1,6 @@
 import {observable} from "@aurelia/runtime";
 import {watch} from "@aurelia/runtime-html";
+
 import {CommandIds, IScriptService, ISession, Pane, PaneIds} from "@application";
 import {Util} from "@common";
 

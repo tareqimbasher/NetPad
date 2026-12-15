@@ -1,5 +1,7 @@
 import {ILogger} from "aurelia";
+
 import {DialogOpenResult} from "@aurelia/dialog";
+
 import {CommandIds} from "@application/commands/command-ids";
 import {ICommandRegistry} from "@application/commands/icommand-registry";
 import {IEventBus} from "@application/events/ievent-bus";

@@ -1,5 +1,6 @@
-import {ICompletionItemProvider, TextLanguage} from "@application";
 import {CancellationToken, editor, languages, Position} from "monaco-editor";
+
+import {ICompletionItemProvider, TextLanguage} from "@application";
 
 export class BuiltinSqlCompletionProvider implements ICompletionItemProvider {
     public triggerCharacters = [" "];

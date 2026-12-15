@@ -1,4 +1,5 @@
 import {Constructable, IContainer} from "aurelia";
+
 import {
     IEventBus,
     IPaneHostViewStateController,
@@ -7,8 +8,8 @@ import {
     PaneHost,
     PaneHostOrientation
 } from "@application";
-import {IPaneManager} from "./ipane-manager";
 import {TogglePaneCommand} from "@application/panes/toggle-pane-command";
+import {IPaneManager} from "@application/panes/ipane-manager";
 
 export class PaneManager implements IPaneManager {
     private _paneHosts: PaneHost[] = [];

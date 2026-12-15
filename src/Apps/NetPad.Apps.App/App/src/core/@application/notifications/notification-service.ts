@@ -1,10 +1,11 @@
 import {PLATFORM} from "aurelia";
+
 import {WithDisposables} from "@common";
-import {AppStatusMessage, AppStatusMessageKind, AppStatusMessagePublishedEvent} from "../api";
-import {IEventBus} from "../events/ievent-bus";
-import {ISession} from "../sessions/isession";
-import {INotificationService, INotifyOptions} from "./inotification-service";
-import {INotification} from "./inotification";
+import {IEventBus} from "@application/events/ievent-bus";
+import {ISession} from "@application/sessions/isession";
+import {AppStatusMessage, AppStatusMessageKind, AppStatusMessagePublishedEvent} from "@application/api";
+import {INotificationService, INotifyOptions} from "@application/notifications/inotification-service";
+import {INotification} from "@application/notifications/inotification";
 
 const STATUS_BAR_CLEAR_MS = 15000;
 const MAX_HISTORY = 200;

@@ -1,4 +1,5 @@
 import {IContainer} from "aurelia";
+
 import {
     DataConnectionStore,
     IPaneManager,
@@ -9,6 +10,8 @@ import {
     RecentScriptsStore,
     ScriptsStore
 } from "@application";
+import {WindowBase} from "@application/windowing/window-base";
+
 import {
     ClipboardPane,
     CodePane,
@@ -18,10 +21,9 @@ import {
     NotificationsPane,
     OutputPane,
     SplitViewController
-} from "./panes";
-import {Workbench} from "./workbench";
-import {WindowBase} from "@application/windowing/window-base";
-import {SecretsManagerPane} from "./panes/secrets-manager-pane/secrets-manager-pane";
+} from "@windows/main/panes";
+import {Workbench} from "@windows/main/workbench";
+import {SecretsManagerPane} from "@windows/main/panes/secrets-manager-pane";
 
 export class Window extends WindowBase {
     private workbench: Workbench

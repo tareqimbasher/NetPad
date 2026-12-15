@@ -1,5 +1,6 @@
 import {Settings} from "@application/api";
-import {SqlViewDumpContainer} from "../../../../../../../src/windows/main/panes/output-pane/components/sql-view/sql-view-dump-container";
+
+import {SqlViewDumpContainer} from "@windows/main/panes/output-pane/components/sql-view/sql-view-dump-container";
 
 class TestSqlViewDumpContainer extends SqlViewDumpContainer {
     public prepare(html: string): DocumentFragment {

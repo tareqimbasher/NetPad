@@ -1,6 +1,7 @@
+import {listen} from "@tauri-apps/api/event";
+
 import {WithDisposables} from "@common";
 import {IBackgroundService, INotificationService} from "@application";
-import {listen} from "@tauri-apps/api/event";
 
 /**
  * Tells the user where a file the webview downloaded, such as an export, was saved.

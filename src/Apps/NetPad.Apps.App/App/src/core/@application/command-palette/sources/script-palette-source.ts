@@ -2,11 +2,11 @@ import {Util} from "@common";
 import {ApiException, ScriptKind, ScriptSummary, Settings} from "@application/api";
 import {ISession} from "@application/sessions/isession";
 import {RecentScriptsStore} from "@application/sessions/recent-scripts-store";
-import {ScriptsStore} from "@application/scripts/scripts-store";
 import {scriptKindBadge} from "@application/scripts/script-kind-badge";
-import {IPaletteSource} from "../ipalette-source";
-import {PaletteMode} from "../palette-grammar";
-import {PaletteGroup, PaletteItem} from "../palette-item";
+import {ScriptsStore} from "@application/scripts/scripts-store";
+import {IPaletteSource} from "@application/command-palette/ipalette-source";
+import {PaletteMode} from "@application/command-palette/palette-grammar";
+import {PaletteGroup, PaletteItem} from "@application/command-palette/palette-item";
 
 interface ScriptRef {
     id?: string;

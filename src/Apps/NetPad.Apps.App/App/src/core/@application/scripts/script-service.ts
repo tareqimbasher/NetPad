@@ -1,4 +1,5 @@
 import {IHttpClient} from "@aurelia/fetch-client";
+
 import {errorMessageOf, IEventBus, IScriptService, Script, ScriptCodeUpdatedEvent, ScriptsApiClient} from "@application";
 import {ScriptCodeUpdatingEvent} from "@application/scripts/script-code-updating-event";
 import {DialogUtil} from "@application/dialogs/dialog-util";

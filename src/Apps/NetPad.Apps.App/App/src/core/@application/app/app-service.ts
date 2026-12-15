@@ -1,7 +1,6 @@
-import {AppApiClient, AppDependencyCheckResult, DotNetFrameworkVersion} from "@application";
-import {Util} from "@common/utils/util";
-import {Version} from "@common/data/version";
-import {IAppService} from "@application";
+import {AppApiClient, AppDependencyCheckResult, DotNetFrameworkVersion, IAppService} from "@application";
+import {Util} from "@common/utils";
+import {Version} from "@common/data";
 
 export class AppService extends AppApiClient implements IAppService {
     public get appHasUpdate() {

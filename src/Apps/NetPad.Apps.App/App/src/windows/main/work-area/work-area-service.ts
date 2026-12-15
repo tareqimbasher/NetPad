@@ -1,17 +1,17 @@
 import {DI, IContainer, ILogger} from "aurelia";
+
 import {WithDisposables} from "@common";
 import {CreateScriptDto, EnvironmentsRemovedEvent, ScriptEnvironment} from "@application/api";
 import {IAppService} from "@application/app/iapp-service";
 import {IEventBus} from "@application/events/ievent-bus";
+import {CloseTabsCommand} from "@application/scripts/close-tabs-command";
 import {IScriptService} from "@application/scripts/iscript-service";
-import {ISession} from "@application/sessions/isession";
 import {RunScriptCommand} from "@application/scripts/run-script-command";
 import {StopScriptCommand} from "@application/scripts/stop-script-command";
-import {CloseTabsCommand} from "@application/scripts/close-tabs-command";
-import {ViewerHostCollection} from "./viewers/viewer-host-collection";
-import {ViewerHost} from "./viewers/viewer-host";
-import {ViewableObject} from "./viewers/viewable-object";
-import {ViewableScriptDocument} from "./viewers/script-viewer/viewable-script-document";
+import {ISession} from "@application/sessions/isession";
+
+import {ViewableObject,ViewerHost,ViewerHostCollection} from "@windows/main/work-area/viewers";
+import {ViewableScriptDocument} from "@windows/main/work-area/viewers/script-viewer/viewable-script-document";
 
 export const IWorkAreaService = DI.createInterface<IWorkAreaService>();
 

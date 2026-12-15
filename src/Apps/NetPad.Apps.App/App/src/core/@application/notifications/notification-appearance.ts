@@ -1,5 +1,6 @@
-import {AppStatusMessageSeverity} from "../api";
-import {IconName} from "../ui/np-icon/icons";
+import {IconName} from "@application/ui/np-icon";
+
+import {AppStatusMessageSeverity} from "@application/api";
 
 interface SeverityAppearance {
     readonly icon: IconName;

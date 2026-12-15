@@ -1,6 +1,7 @@
-import {ViewModelBase} from "@application";
-import {ISystemService} from "@application/system/isystem-service";
 import {ILogger} from "aurelia";
+
+import {ViewModelBase} from "@application";
+import {ISystemService} from "@application/system";
 
 /**
  * Used to mark an anchor tag to be opened in a new browser/window.

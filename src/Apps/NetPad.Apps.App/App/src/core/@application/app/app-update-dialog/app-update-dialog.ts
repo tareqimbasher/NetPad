@@ -1,7 +1,7 @@
-import {Version} from "@common/data/version";
+import {Version} from "@common/data";
 import {Dialog} from "@application/dialogs/dialog";
 import {IAppService} from "@application";
-import {ISystemService} from "@application/system/isystem-service";
+import {ISystemService} from "@application/system";
 
 export interface IAppUpdateDialogModel {
     current: Version,

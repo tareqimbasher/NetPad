@@ -1,5 +1,6 @@
 import {Settings} from "@application/api";
-import {mergeSavedSettings} from "./settings-changes";
+
+import {mergeSavedSettings} from "@windows/settings/settings-changes";
 
 /**
  * The settings the user is editing, and the saved settings they were edited from.

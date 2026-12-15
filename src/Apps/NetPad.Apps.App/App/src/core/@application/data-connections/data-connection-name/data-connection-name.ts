@@ -1,4 +1,5 @@
 import {bindable} from "aurelia";
+
 import {DataConnection} from "@application";
 
 export class DataConnectionName {

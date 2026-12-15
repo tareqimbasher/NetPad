@@ -1,7 +1,9 @@
 import {DI, IEventAggregator} from "aurelia";
+
 import {Constructable} from "@aurelia/kernel/src/interfaces";
+
 import {IDisposable} from "@common";
-import {ChannelInfo} from "./channel-info";
+import {ChannelInfo} from "@application/events/channel-info";
 
 /**
  * An event message bus.

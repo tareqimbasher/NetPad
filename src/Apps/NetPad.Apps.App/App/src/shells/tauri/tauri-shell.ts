@@ -1,19 +1,14 @@
 import {IAurelia, Registration} from "aurelia";
-import {IShell} from "../ishell";
+
 import {IBackgroundService, IIpcGateway, IWindowService, Settings} from "@application";
 import {SignalRIpcGateway} from "@application/events/signalr-ipc-gateway";
-import {NativeMainMenuEventHandler} from "./services/native-main-menu-event-handler";
 import {WindowId} from "@application/windowing/window-id";
 import {WindowParams} from "@application/windowing/window-params";
 import {INativeDialogService} from "@application/dialogs/inative-dialog-service";
-import {ISystemService} from "@application/system/isystem-service";
-import {TauriWindowService} from "./services/tauri-window-service";
-import {TauriNativeDialogService} from "./services/tauri-native-dialog-service";
-import {TauriSystemService} from "./services/tauri-system-service";
-import {TauriWindowBackgroundService} from "./services/tauri-window-background-service";
-import {TauriDialogBackgroundService} from "./services/tauri-dialog-background-service";
-import {TauriDragDropBackgroundService} from "./services/tauri-drag-drop-background-service";
-import {TauriDownloadNoticeBackgroundService} from "./services/tauri-download-notice-background-service";
+import {ISystemService} from "@application/system";
+
+import {IShell} from "@shells/ishell";
+import {NativeMainMenuEventHandler,TauriDialogBackgroundService,TauriDownloadNoticeBackgroundService,TauriDragDropBackgroundService,TauriNativeDialogService,TauriSystemService,TauriWindowBackgroundService,TauriWindowService} from "@shells/tauri/services";
 
 export class TauriShell implements IShell {
     public configure(appBuilder: IAurelia): void {

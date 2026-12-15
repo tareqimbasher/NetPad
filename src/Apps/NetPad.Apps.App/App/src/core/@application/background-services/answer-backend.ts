@@ -1,6 +1,7 @@
 import {ILogger} from "aurelia";
-import {ChannelInfo} from "../events/channel-info";
-import {IIpcGateway} from "../events/iipc-gateway";
+
+import {ChannelInfo} from "@application/events/channel-info";
+import {IIpcGateway} from "@application/events/iipc-gateway";
 
 /**
  * Asks the user something the backend is waiting on and sends the answer, or sends `unanswered` (what Cancel

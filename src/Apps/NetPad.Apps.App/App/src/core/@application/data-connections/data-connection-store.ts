@@ -1,3 +1,5 @@
+import {ILogger} from "aurelia";
+
 import {
     DatabaseServerConnection,
     DatabaseServerDeletedEvent,
@@ -8,7 +10,6 @@ import {
     IDataConnectionService,
     IEventBus
 } from "@application";
-import {ILogger} from "aurelia";
 
 export class DataConnectionStore {
     private readonly logger: ILogger;

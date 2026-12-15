@@ -1,5 +1,6 @@
-import {INotificationService, IUserSecretService, Pane, PaneIds, UserSecretListingDto} from "@application";
 import {resolve} from "aurelia";
+
+import {INotificationService, IUserSecretService, Pane, PaneIds, UserSecretListingDto} from "@application";
 import {html} from "@common";
 import {DialogUtil} from "@application/dialogs/dialog-util";
 

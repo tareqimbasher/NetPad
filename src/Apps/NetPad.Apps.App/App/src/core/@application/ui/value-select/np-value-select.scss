@@ -1,5 +1,5 @@
-@use "styles/variables" as *;
-@use "styles/placeholders";
+@use "@styles/variables" as *;
+@use "@styles/placeholders";
 
 // The element itself is the field: it carries the control chrome, and the input or button inside it
 // is chrome-less.

@@ -1,25 +1,25 @@
 import {ILogger} from "aurelia";
-import {CreateScriptDto} from "@application/api";
+
+import {CreateScriptDto, Settings} from "@application/api";
+import {CloseTabsCommand} from "@application/scripts/close-tabs-command";
 import {IScriptService} from "@application/scripts/iscript-service";
-import {ISettingsService} from "@application/configuration/isettings-service";
-import {IWindowService} from "@application/windowing/iwindow-service";
-import {IPaneManager} from "@application/panes/ipane-manager";
-import {ISystemService} from "@application/system/isystem-service";
-import {INativeDialogService} from "@application/dialogs/inative-dialog-service";
-import {ITextEditorService} from "@application/editor/itext-editor-service";
-import {ICommandPalette} from "@application/command-palette/icommand-palette";
-import {PaneIds} from "@application/panes/pane-ids";
-import {TogglePaneCommand} from "@application/panes/toggle-pane-command";
 import {RunScriptCommand} from "@application/scripts/run-script-command";
 import {StopScriptCommand} from "@application/scripts/stop-script-command";
-import {CloseTabsCommand} from "@application/scripts/close-tabs-command";
-import {Settings} from "@application/api";
+import {ISettingsService} from "@application/configuration/isettings-service";
 import {IWindowDestinations} from "@application/windowing/iwindow-destinations";
+import {IWindowService} from "@application/windowing/iwindow-service";
 import {ShellType} from "@application/windowing/shell-type";
 import {WindowId} from "@application/windowing/window-id";
 import {WindowParams} from "@application/windowing/window-params";
-import {AppCommand, CommandContext, CommandDefinition} from "./command";
-import {CommandIds} from "./command-ids";
+import {IPaneManager} from "@application/panes/ipane-manager";
+import {PaneIds} from "@application/panes/pane-ids";
+import {TogglePaneCommand} from "@application/panes/toggle-pane-command";
+import {ISystemService} from "@application/system";
+import {INativeDialogService} from "@application/dialogs/inative-dialog-service";
+import {ITextEditorService} from "@application/editor/itext-editor-service";
+import {ICommandPalette} from "@application/command-palette/icommand-palette";
+import {AppCommand, CommandContext, CommandDefinition} from "@application/commands/command";
+import {CommandIds} from "@application/commands/command-ids";
 
 const desktopShells = [ShellType.Electron, ShellType.Tauri];
 
@@ -441,7 +441,7 @@ export function createBuiltinCommands(): AppCommand[] {
             icon: "app-deps-check",
             execute: async (ctx) => {
                 const {AppDependenciesCheckDialog} =
-                    await import("@application/app/app-dependencies-check-dialog/app-dependencies-check-dialog");
+                    await import("@application/app/app-dependencies-check-dialog");
                 await (await dialogUtil(ctx)).toggle(AppDependenciesCheckDialog);
             },
         }),
@@ -476,7 +476,7 @@ export function createBuiltinCommands(): AppCommand[] {
             icon: "quick-start",
             description: "The five things that get you from an empty editor to live results.",
             execute: async (ctx) => {
-                const {QuickStartDialog} = await import("@application/app/quick-start-dialog/quick-start-dialog");
+                const {QuickStartDialog} = await import("@application/app/quick-start-dialog");
                 await (await dialogUtil(ctx)).toggle(QuickStartDialog);
             },
         }),
@@ -514,7 +514,7 @@ export function createBuiltinCommands(): AppCommand[] {
             category: "Help",
             icon: "app-update",
             execute: async (ctx) => {
-                const {AppUpdateDialog} = await import("@application/app/app-update-dialog/app-update-dialog");
+                const {AppUpdateDialog} = await import("@application/app/app-update-dialog");
                 await (await dialogUtil(ctx)).toggle(AppUpdateDialog);
             },
         }),

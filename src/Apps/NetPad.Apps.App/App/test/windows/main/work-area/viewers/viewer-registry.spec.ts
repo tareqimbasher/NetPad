@@ -1,11 +1,9 @@
 import {DI, ILogger} from "aurelia";
-import {Viewer} from "../../../../../src/windows/main/work-area/viewers/viewer";
-import {ViewableObject} from "../../../../../src/windows/main/work-area/viewers/viewable-object";
-import {ViewerHost} from "../../../../../src/windows/main/work-area/viewers/viewer-host";
-import {
-    IViewerRegistry,
-    ViewerRegistry,
-} from "../../../../../src/windows/main/work-area/viewers/viewer-registry";
+
+import {ViewableObject} from "@windows/main/work-area/viewers/viewable-object";
+import {Viewer} from "@windows/main/work-area/viewers/viewer";
+import {ViewerHost} from "@windows/main/work-area/viewers/viewer-host";
+import {IViewerRegistry, ViewerRegistry} from "@windows/main/work-area/viewers/viewer-registry";
 
 class ViewableA extends ViewableObject {
     constructor() { super("a"); }

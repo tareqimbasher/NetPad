@@ -1,6 +1,7 @@
+import {IconName, createIconElement} from "@application/ui/np-icon";
+
 import {WithDisposables} from "@common";
-import {ResizableTable} from "@application/tables/resizable-table";
-import {IconName, createIconElement} from "@application/ui/np-icon/icons";
+import {ResizableTable} from "@application/tables";
 
 export class ResultControls extends WithDisposables {
     constructor(private readonly resultsElement: HTMLElement) {

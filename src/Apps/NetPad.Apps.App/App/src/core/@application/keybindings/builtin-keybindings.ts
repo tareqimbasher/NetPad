@@ -1,7 +1,7 @@
 import {Settings} from "@application/api";
-import {CommandIds} from "@application/commands/command-ids";
-import {KeyCombo, KeyComboParts} from "./key-combo";
-import {Keybinding} from "./keybinding";
+import {CommandIds} from "@application/commands";
+import {KeyCombo, KeyComboParts} from "@application/keybindings/key-combo";
+import {Keybinding} from "@application/keybindings/keybinding";
 
 /**
  * The key combinations NetPad ships with. Unlisted commands start unbound.

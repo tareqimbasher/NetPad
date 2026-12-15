@@ -1,6 +1,7 @@
+import {RailNavPage} from "@application/ui/rail-nav";
+
 import {PackageReference, Reference, Script} from "@application";
 import {RoutedPages} from "@application/windowing/routed-pages";
-import {RailNavPage} from "@application/ui/rail-nav/np-rail-nav";
 
 export interface ConfigPage extends RailNavPage {
     count: number;

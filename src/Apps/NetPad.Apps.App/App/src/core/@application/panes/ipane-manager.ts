@@ -1,5 +1,6 @@
-import {IPaneHostViewStateController, Pane, PaneHost, PaneHostOrientation} from "@application";
 import {Constructable, DI} from "aurelia";
+
+import {IPaneHostViewStateController, Pane, PaneHost, PaneHostOrientation} from "@application";
 
 export interface IPaneManager {
     createPaneHost(orientation: PaneHostOrientation, viewStateController?: IPaneHostViewStateController): PaneHost;

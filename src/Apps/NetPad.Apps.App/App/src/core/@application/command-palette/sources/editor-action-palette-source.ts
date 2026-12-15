@@ -1,9 +1,9 @@
-import {ICommandRegistry} from "@application/commands/icommand-registry";
+import {ICommandRegistry} from "@application/commands";
 import {ITextEditorService} from "@application/editor/itext-editor-service";
 import {MonacoEditorUtil} from "@application/editor/monaco/monaco-editor-util";
-import {IPaletteSource} from "../ipalette-source";
-import {PaletteMode} from "../palette-grammar";
-import {PaletteGroup, PaletteItem} from "../palette-item";
+import {IPaletteSource} from "@application/command-palette/ipalette-source";
+import {PaletteMode} from "@application/command-palette/palette-grammar";
+import {PaletteGroup, PaletteItem} from "@application/command-palette/palette-item";
 
 /**
  * The active editor's own actions, minus those an app command already wraps.

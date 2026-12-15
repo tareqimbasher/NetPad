@@ -1,8 +1,9 @@
 import {errorMessageOf, IScriptService, ISession, IWindowService, Reference, Script} from "@application";
 import {DialogUtil} from "@application/dialogs/dialog-util";
-import {ConfigStore} from "./config-store";
 import {WindowBase} from "@application/windowing/window-base";
 import {WindowParams} from "@application/windowing/window-params";
+
+import {ConfigStore} from "@windows/script-config/config-store";
 
 export class Window extends WindowBase {
     public script: Script;

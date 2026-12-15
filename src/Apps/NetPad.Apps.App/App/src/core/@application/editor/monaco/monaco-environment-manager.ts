@@ -1,31 +1,13 @@
 import {IContainer, ILogger} from "aurelia";
+
 import * as monaco from "monaco-editor";
-import {
-    IActionProvider,
-    ICodeActionProvider,
-    ICodeLensProvider,
-    ICommandProvider,
-    ICompletionItemProvider,
-    IDiagnosticsProvider,
-    IDocumentHighlightProvider,
-    IDocumentRangeFormattingEditProvider,
-    IDocumentRangeSemanticTokensProvider,
-    IDocumentSemanticTokensProvider,
-    IDocumentSymbolProvider,
-    IFoldingRangeProvider,
-    IHoverProvider,
-    IImplementationProvider,
-    IInlayHintsProvider,
-    IOnTypeFormattingEditProvider,
-    IReferenceProvider,
-    IRenameProvider,
-    ISignatureHelpProvider
-} from "../providers/interfaces";
+
 import {IEventBus, Settings, SettingsUpdatedEvent} from "@application";
-import {ICommandRegistry} from "@application/commands/icommand-registry";
-import {resolveKeybindings} from "@application/keybindings/builtin-keybindings";
-import {MonacoThemeManager} from "./monaco-theme-manager";
-import {toMonacoKeybinding} from "./monaco-key-combo";
+import {ICommandRegistry} from "@application/commands";
+import {resolveKeybindings} from "@application/keybindings";
+import {IActionProvider, ICodeActionProvider, ICodeLensProvider, ICommandProvider, ICompletionItemProvider, IDiagnosticsProvider, IDocumentHighlightProvider, IDocumentRangeFormattingEditProvider, IDocumentRangeSemanticTokensProvider, IDocumentSemanticTokensProvider, IDocumentSymbolProvider, IFoldingRangeProvider, IHoverProvider, IImplementationProvider, IInlayHintsProvider, IOnTypeFormattingEditProvider, IReferenceProvider, IRenameProvider, ISignatureHelpProvider} from "@application/editor/providers";
+import {MonacoThemeManager} from "@application/editor/monaco/monaco-theme-manager";
+import {toMonacoKeybinding} from "@application/editor/monaco/monaco-key-combo";
 
 export class MonacoEnvironmentInfo {
     commands: unknown[] = [];

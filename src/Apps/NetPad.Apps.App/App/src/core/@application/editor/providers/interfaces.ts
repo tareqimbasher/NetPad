@@ -1,6 +1,8 @@
 import {DI} from "aurelia";
+
 import {editor, languages} from "monaco-editor";
-import {TextLanguage} from "../text-language";
+
+import {TextLanguage} from "@application/editor/text-language";
 
 export interface ICompletionItemProvider extends languages.CompletionItemProvider {
     get language(): TextLanguage;

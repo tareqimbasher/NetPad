@@ -81,6 +81,10 @@ module.exports = function (env, {analyze}) {
                 // all of it. The "$" here is so we allow more specific imports like:
                 // import {IQuickInputService} from "monaco-editor/esm/vs/platform/quickinput/common/quickInput"
                 "monaco-editor$": "monaco-editor/esm/vs/editor/editor.api.js",
+                "@windows": path.resolve(__dirname, "src/windows"),
+                "@shells": path.resolve(__dirname, "src/shells"),
+                "@plugins": path.resolve(__dirname, "src/core/@plugins"),
+                "@dev": path.resolve(__dirname, "dev"),
                 ...getAureliaAliases(production)
             }
         },

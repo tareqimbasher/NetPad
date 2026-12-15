@@ -1,4 +1,5 @@
 import {IContainer} from "aurelia";
+
 import {IconName} from "@application/ui";
 import {IEventBus} from "@application/events/ievent-bus";
 import {ISession} from "@application/sessions/isession";

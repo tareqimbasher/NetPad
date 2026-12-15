@@ -1,17 +1,14 @@
 import {IAurelia, Registration} from "aurelia";
+
 import {IBackgroundService, IIpcGateway, IWindowService, Settings} from "@application";
-import {IShell} from "../ishell";
 import {SignalRIpcGateway} from "@application/events/signalr-ipc-gateway";
-import {WindowParams} from "@application/windowing/window-params";
 import {WindowId} from "@application/windowing/window-id";
+import {WindowParams} from "@application/windowing/window-params";
 import {INativeDialogService} from "@application/dialogs/inative-dialog-service";
-import {ISystemService} from "@application/system/isystem-service";
-import {ElectronWindowService} from "./services/electron-window-service";
-import {ElectronNativeDialogService} from "./services/electron-native-dialog-service";
-import {ElectronSystemService} from "./services/electron-system-service";
-import {NativeMainMenuEventHandler} from "./services/native-main-menu-event-handler";
-import {ElectronEventSync} from "./services/electron-event-sync";
-import {ElectronDragDropBackgroundService} from "./services/electron-drag-drop-background-service";
+import {ISystemService} from "@application/system";
+
+import {IShell} from "@shells/ishell";
+import {ElectronDragDropBackgroundService,ElectronEventSync,ElectronNativeDialogService,ElectronSystemService,ElectronWindowService,NativeMainMenuEventHandler} from "@shells/electron/services";
 
 /**
  * Configurations for when the app is running in Electron.

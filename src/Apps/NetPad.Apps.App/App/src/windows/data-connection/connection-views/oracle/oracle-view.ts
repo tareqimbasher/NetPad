@@ -1,9 +1,7 @@
-import {DataConnectionView} from "../data-connection-view";
 import {DataConnection, OracleDatabaseConnection} from "@application";
-import {CommonServices} from "../common-services";
-import {AuthComponent} from "../components/auth-component";
-import {ConnectionDatabaseComponent} from "../components/connection-database-component";
-import {HostAndPortComponent} from "../components/host-and-port-component";
+
+import {AuthComponent,ConnectionDatabaseComponent,HostAndPortComponent} from "@windows/data-connection/connection-views/components";
+import {CommonServices,DataConnectionView} from "@windows/data-connection/connection-views";
 
 export class OracleView extends DataConnectionView<OracleDatabaseConnection> {
     constructor(connection: DataConnection | undefined, commonServices: CommonServices) {

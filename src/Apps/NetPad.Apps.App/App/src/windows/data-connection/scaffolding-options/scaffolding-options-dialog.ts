@@ -1,4 +1,5 @@
 import {observable} from "@aurelia/runtime";
+
 import {EntityFrameworkDatabaseConnection, EntityFrameworkDatabaseServerConnection, ScaffoldOptions} from "@application";
 import {Dialog} from "@application/dialogs/dialog";
 

@@ -1,7 +1,8 @@
 import {WithDisposables} from "@common";
 import {IconName, ScriptStatusIndicator} from "@application";
-import {ViewerHost} from "./viewer-host";
-import {DragAndDropBase} from "@application/dnd/drag-and-drop-base";
+import {DragAndDropBase} from "@application/dnd";
+
+import {ViewerHost} from "@windows/main/work-area/viewers/viewer-host";
 
 export type ViewableStatusIndicator = ScriptStatusIndicator;
 

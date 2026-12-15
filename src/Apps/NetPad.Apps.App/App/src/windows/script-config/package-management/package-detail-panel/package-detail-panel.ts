@@ -1,12 +1,13 @@
 import {bindable, ILogger} from "aurelia";
+
 import {watch} from "@aurelia/runtime-html";
+
 import {errorMessageOf, IPackageService, PackageDependencySet, PackageReference, ViewModelBase} from "@application";
 import {Util} from "@common";
-import {ConfigStore} from "../../config-store";
-import {PackageExtendedMetadataLoader} from "../package-extended-metadata-loader";
-import {PackageRowViewModel, PackageSelection} from "../package-view-models";
-import {PackageCache} from "../package-cache";
-import {computeDetailState, DetailState, emptyDetailState} from "../package-detail-state";
+
+
+import {PackageCache,computeDetailState, DetailState, emptyDetailState,PackageExtendedMetadataLoader,PackageRowViewModel, PackageSelection} from "@windows/script-config/package-management";
+import {ConfigStore} from "@windows/script-config";
 
 /** Shows the selected package's details, versions and actions. */
 export class PackageDetailPanel extends ViewModelBase {

@@ -1,5 +1,5 @@
-@use "styles/variables" as *;
-@use "styles/placeholders";
+@use "@styles/variables" as *;
+@use "@styles/placeholders";
 
 $tab-fade-width: 24px;
 $tab-sides: inset 1px 0 0 var(--line-soft), inset -1px 0 0 var(--line-soft);

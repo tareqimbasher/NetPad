@@ -1,4 +1,5 @@
 import {ILogger} from "aurelia";
+
 import {html, WithDisposables} from "@common";
 import {
     ConfirmOpenAsDuplicateCommand,

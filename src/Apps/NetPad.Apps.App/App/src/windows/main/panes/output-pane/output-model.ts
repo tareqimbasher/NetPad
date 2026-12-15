@@ -1,7 +1,8 @@
 import {DisposableCollection} from "@common";
 import {ScriptEnvironment, Settings} from "@application";
-import {DumpContainer} from "./components/dump-container";
-import {SqlViewDumpContainer} from "./components/sql-view/sql-view-dump-container";
+
+import {DumpContainer} from "@windows/main/panes/output-pane/components/dump-container";
+import {SqlViewDumpContainer} from "@windows/main/panes/output-pane/components/sql-view/sql-view-dump-container";
 
 export interface IUserInputRequest {
     commandId: string;

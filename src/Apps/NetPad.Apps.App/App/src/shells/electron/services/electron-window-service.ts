@@ -1,8 +1,11 @@
-import {ipcRenderer} from "electron";
 import {IHttpClient} from "@aurelia/fetch-client";
+
+import {ipcRenderer} from "electron";
+
 import {ChannelInfo, IWindowService, IWindowState, WindowApiClient, WindowState, WindowViewStatus} from "@application";
-import {electronConstants} from "../electron-shared";
-import {ElectronIpcGateway} from "./electron-ipc-gateway";
+
+import {electronConstants} from "@shells/electron";
+import {ElectronIpcGateway} from "@shells/electron/services/electron-ipc-gateway";
 
 /**
  * IWindowService implementation that sends window control events to Electron's main process.

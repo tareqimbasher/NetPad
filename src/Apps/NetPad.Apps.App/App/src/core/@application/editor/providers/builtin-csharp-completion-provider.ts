@@ -1,8 +1,9 @@
 import * as monaco from "monaco-editor";
 import {CancellationToken, editor, languages, Position, Range} from "monaco-editor";
-import {ICompletionItemProvider} from "./interfaces";
-import {snippets} from "./snippets/csharp";
-import {TextLanguage} from "../text-language";
+
+import {TextLanguage} from "@application/editor/text-language";
+import {ICompletionItemProvider} from "@application/editor/providers/interfaces";
+import {snippets} from "@application/editor/providers/snippets";
 
 export class BuiltinCSharpCompletionProvider implements ICompletionItemProvider {
     // This must remain as "undefined", otherwise it will interfere with suggestions provided by omnisharp

@@ -1,4 +1,5 @@
 import {bindable, ILogger} from "aurelia";
+
 import {
     IAppService,
     IPackageService,
@@ -12,9 +13,9 @@ import {
     ViewModelBase,
     WindowControlsPosition
 } from "@application";
-import {INativeDialogService} from "@application/dialogs/inative-dialog-service";
-import {AppTheme, ThemeFamily, ThemeGround} from "@application/themes/app-theme";
 import {DialogUtil} from "@application/dialogs/dialog-util";
+import {INativeDialogService} from "@application/dialogs/inative-dialog-service";
+import {AppTheme, ThemeFamily, ThemeGround} from "@application/themes";
 import {Util} from "@common";
 
 interface ModeChoice {

@@ -1,7 +1,8 @@
-import {ScriptKind} from "../../../../../../src/core/@application/api";
+import {ScriptKind} from "@application/api";
+
 import {
     ViewableScriptDocument,
-} from "../../../../../../src/windows/main/work-area/viewers/script-viewer/viewable-script-document";
+} from "@windows/main/work-area/viewers/script-viewer/viewable-script-document";
 
 describe("ViewableScriptDocument.tryGetLanguageFromScriptKind", () => {
     test("maps Program to csharp", () => {

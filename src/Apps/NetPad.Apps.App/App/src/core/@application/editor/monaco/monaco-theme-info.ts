@@ -1,5 +1,6 @@
 import * as monaco from "monaco-editor";
-import {ResolvedTheme} from "@application/themes/app-theme";
+
+import {ResolvedTheme} from "@application/themes";
 
 export class MonacoThemeInfo {
     /**

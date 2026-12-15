@@ -1,5 +1,5 @@
-﻿import {DndType} from "./dnd-type";
-import {DragAndDropBase} from "./drag-and-drop-base";
+﻿import {DndType} from "@application/dnd/dnd-type";
+import {DragAndDropBase} from "@application/dnd/drag-and-drop-base";
 
 /**
  * Represents a drag-and-dropped DataConnection.

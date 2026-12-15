@@ -77,3 +77,113 @@ Concretely:
 
 These rules are enforced by the `import/no-restricted-paths` ESLint rule (see `.eslintrc.json`),
 which covers dynamic `import()` as well as static imports.
+
+# Imports
+
+## Module specifiers
+
+Never reach across a folder boundary with a relative path (`../../../../src/windows/...`).
+Four resolvers are kept in sync so that non-relative, root-anchored specifiers work everywhere:
+`tsconfig.json` (`baseUrl` + `paths`), `webpack.config.js` (`resolve.modules` + `resolve.alias`),
+`.eslintrc.json` (`import/resolver`, both `node.moduleDirectory` and `typescript`) and
+`package.json` (`jest.modulePaths` + `jest.moduleNameMapper`). Change one, change all four.
+
+- `@common`, `@common/*` and `@application`, `@application/*` for `core/@common` and
+  `core/@application`.
+- `@windows/*`, `@shells/*`, `@plugins/*` for `windows`, `shells` and `core/@plugins`.
+- `@styles/*` for stylesheets, in `.ts` and in `.scss` alike. That folder is literally named
+  `src/@styles`, the same trick as `@common` and `@application`: Sass resolves `@use` through its
+  own `loadPaths` and ignores webpack aliases entirely, so an alias would have worked in
+  TypeScript and failed in every stylesheet. A real directory under a load path works in both.
+- `@stubs/*`, `@dev/*`, `@root/*` reach test stubs, the dev playground and the app root.
+- Relative paths (`./x`, `../x`) only *within* a folder, for a genuine sibling or parent.
+
+The `@` aliases are declared in all four resolvers, and ESLint reads them through
+`eslint-import-resolver-typescript`. That part is not optional: ESLint's node resolver cannot
+resolve an alias by itself, and an import it cannot resolve is an import that
+`import/no-restricted-paths` silently stops checking. If the TypeScript resolver is ever removed,
+the layering rules above quietly stop covering every aliased import.
+
+## Folder barrels
+
+A folder may expose an `index.ts` re-exporting its modules, so callers import `@windows/settings`
+rather than `@windows/settings/settings-changes`. 75 folders have one. The set was not chosen by
+taste: it was derived, because two separate failure modes make a careless barrel break the app.
+
+**1. Cycles.** A barrel re-exports every module in its folder, so a module that reaches its own
+folder's barrel, directly or through a chain, is in a cycle. `extends` clauses and decorators are
+evaluated at class-definition time, unlike method bodies, so they resolve to `undefined`:
+
+    TypeError: Class extends value undefined is not a constructor or null
+    TypeError: decorator is not a function
+
+The second is Aurelia's DI failing, i.e. the app does not boot. Barrelling all 118 folders produced
+exactly this and took down 17 suites. Note the production build compiled successfully throughout, so
+a green build is not evidence.
+
+Four cycles already exist at file level, mostly around the `@application` root barrel, and are
+harmless because those bindings are only read inside function bodies. The test is therefore whether
+a barrel puts *new* modules into a cycle, not whether any cycle exists. 40 of 113 candidate folders
+failed that test and have no barrel.
+
+**2. Templates.** Aurelia pairs `foo.ts` with `foo.html` by filename, with no import, and
+`@aurelia/ts-jest` then looks for a `foo.html.ts` that does not exist. A barrel reaching a templated
+component therefore kills every suite whose graph touches it. This cannot be predicted from the
+graph, since the pairing is implicit, so the remaining folders were confirmed by running the suite.
+Three more were dropped that way.
+
+Two consequences worth keeping:
+
+- **Never import your own folder's barrel from inside that folder.** There is no non-cyclic way to
+  write a same-folder import as a folder-level one, so files inside a barrelled folder import their
+  siblings by file. That is why you will see three-segment imports inside a folder that has a barrel.
+- **Tests import the module under test by file, never through a barrel.** This was measured too:
+  pointing the specs at barrels broke 6 suites with `Cannot read properties of undefined`, another
+  eager-evaluation cycle, and stubbing `.html` did not help because the cause is not templates. A
+  test's graph is narrow, so a barrel widens it much further than the same import does from `src`.
+  A unit test naming its unit is the better practice regardless.
+
+A barrel generated from a folder listing will also silently overwrite a curated one -
+`core/@common/index.ts` re-exports its subfolders, which a per-folder generator does not - and must
+skip `.d.ts` files, which are not modules.
+
+## Grouping
+
+Imports are grouped outermost dependency first, with a blank line between groups:
+
+1. Framework core: `aurelia`, `@aurelia/*`
+2. Third party: `@microsoft/signalr`, `monaco-editor`, `bootstrap`, ...
+3. UI kit: `@application/ui/*` (includes icons, `@application/ui/np-icon`)
+4. Shared app code: `@common/*` and `@application/*` (one group; order within it is not enforced)
+5. Feature code: `windows/*`, `shells/*`
+6. Relative: `../*`, `./*`
+7. Types
+
+Enforced by `import/order` in `.eslintrc.json`, and autofixable with `npm run lint:js -- --fix`.
+Relative imports (`../*`, `./*`) are a single group, not two. `import/no-duplicates` merges two
+imports of the same module into one.
+It is currently a **warning**, but `src`, `test` and `dev` are all clean, so it can be raised to
+`"error"` to keep them that way.
+
+## Class members
+
+Aurelia components are classes, so the ordering runs from injected/external to component-specific:
+
+1. Static and `const` members, then component-local types
+2. Constructor-injected dependencies
+3. `@bindable` properties
+4. Plain fields and observable state
+5. Computed `get` accessors
+6. Methods and event handlers
+7. Lifecycle hooks last (`binding`, `attached`, `detaching`, `dispose`)
+
+## Style
+
+Prefer the concise form when a branch or arrow body is a single statement:
+
+```ts
+if (!this.isValid) return;
+const activeItems = () => this.items.filter(i => i.isActive);
+```
+
+Use a block only for multiple statements.

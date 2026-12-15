@@ -1,11 +1,11 @@
 import {ILogger} from "aurelia";
+
 import {Util, WithDisposables} from "@common";
 import {ChannelInfo, IBackgroundService} from "@application";
-import {IMainMenuService} from "@application/main-menu/imain-menu-service";
-import {IMenuItem} from "@application/main-menu/imenu-item";
-import {ClickMenuItemCommand} from "@application/main-menu/click-menu-item-command";
-import {ElectronIpcGateway} from "./electron-ipc-gateway";
-import {electronConstants} from "../electron-shared";
+import {ClickMenuItemCommand,IMainMenuService,IMenuItem} from "@application/main-menu";
+
+import {electronConstants} from "@shells/electron";
+import {ElectronIpcGateway} from "@shells/electron/services/electron-ipc-gateway";
 
 /**
  * Handles IPC events sent by the Electron main process related to the native main menu.

@@ -1,4 +1,5 @@
 import {DI} from "aurelia";
+
 import {ITextEditor} from "@application/editor/text-editor";
 
 export interface ITextEditorService {

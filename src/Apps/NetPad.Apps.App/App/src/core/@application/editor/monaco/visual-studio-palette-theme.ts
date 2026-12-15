@@ -1,6 +1,7 @@
 import * as monaco from "monaco-editor";
-import {buildAuroraTheme} from "./aurora-theme";
-import {buildVisualStudioTheme} from "./visual-studio-theme";
+
+import {buildAuroraTheme} from "@application/editor/monaco/aurora-theme";
+import {buildVisualStudioTheme} from "@application/editor/monaco/visual-studio-theme";
 
 /**
  * Visual Studio's syntax colors with the current aurora theme's background.

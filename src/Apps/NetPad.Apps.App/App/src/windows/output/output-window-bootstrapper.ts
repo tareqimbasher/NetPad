@@ -1,12 +1,14 @@
+import {Aurelia, Registration} from "aurelia";
+
 import {
     IPaneManager,
     IWindowBootstrapper,
     PaneHost,
     PaneManager
 } from "@application";
-import {Window} from "./window";
-import {Aurelia, Registration} from "aurelia";
 import {PaneToolbar} from "@application/panes/pane-toolbar";
+
+import {Window} from "@windows/output/window";
 
 export class OutputWindowBootstrapper implements IWindowBootstrapper {
     public getEntry = () => Window;

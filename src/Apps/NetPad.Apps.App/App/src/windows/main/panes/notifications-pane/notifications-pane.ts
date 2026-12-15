@@ -1,6 +1,8 @@
-import {INotification, INotificationService, ISession, Pane, PaneIds, severityIcon, severityTextClass} from "@application";
 import {resolve} from "aurelia";
+
 import {watch} from "@aurelia/runtime-html";
+
+import {INotification, INotificationService, ISession, Pane, PaneIds, severityIcon, severityTextClass} from "@application";
 
 export class NotificationsPane extends Pane {
     public readonly notificationService: INotificationService = resolve(INotificationService);

@@ -1,0 +1,29 @@
+@use "sass:map";
+@use "@styles/themes/registry" as *;
+@use "@styles/themes/common/build" as *;
+@use "neutral-grounds";
+@use "families/steel";
+@use "families/inkwell";
+@use "families/gunmetal";
+@use "families/rosewood";
+
+$palettes: (
+    steel: steel.$steel,
+    inkwell: inkwell.$inkwell,
+    gunmetal: gunmetal.$gunmetal,
+    rosewood: rosewood.$rosewood,
+);
+
+@each $family in $theme-family-ids {
+    @each $ground in $theme-grounds {
+        .#{theme-class($family, $ground)} {
+            color-scheme: $ground;
+
+            @each $key, $value in build-theme(map.get($palettes, $family, $ground), $ground) {
+                --#{$key}: #{$value};
+            }
+        }
+    }
+}
+
+@include neutral-grounds.overrides;

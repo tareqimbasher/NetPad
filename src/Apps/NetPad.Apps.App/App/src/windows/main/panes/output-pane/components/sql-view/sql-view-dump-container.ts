@@ -1,7 +1,8 @@
-import {DumpContainer} from "../dump-container";
 import {Settings} from "@application";
 import {shownContentChangedEvent} from "@application/find-text-box/shown-content-changed-event";
-import {Colorizer} from "./colorizer";
+
+import {DumpContainer} from "@windows/main/panes/output-pane/components/dump-container";
+import {Colorizer} from "@windows/main/panes/output-pane/components/sql-view/colorizer";
 
 interface ILoggerInfo {
     loggerName: string;

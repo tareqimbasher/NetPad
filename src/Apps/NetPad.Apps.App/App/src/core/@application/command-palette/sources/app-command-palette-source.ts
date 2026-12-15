@@ -1,12 +1,11 @@
 import {IContainer} from "aurelia";
-import {CommandContext} from "@application/commands/command";
-import {ICommandRegistry} from "@application/commands/icommand-registry";
-import {IKeybindingManager} from "@application/keybindings/ikeybinding-manager";
+
+import {CommandContext,ICommandRegistry} from "@application/commands";
+import {IKeybindingManager,KeybindingCaps} from "@application/keybindings";
 import {MonacoEditorUtil} from "@application/editor/monaco/monaco-editor-util";
-import {KeybindingCaps} from "@application/keybindings/keybinding-caps";
-import {IPaletteSource} from "../ipalette-source";
-import {PaletteMode} from "../palette-grammar";
-import {PaletteGroup} from "../palette-item";
+import {IPaletteSource} from "@application/command-palette/ipalette-source";
+import {PaletteMode} from "@application/command-palette/palette-grammar";
+import {PaletteGroup} from "@application/command-palette/palette-item";
 
 /**
  * The commands a window can run, from the command registry.

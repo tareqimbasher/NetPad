@@ -1,5 +1,5 @@
-import {IWindowDestinations} from "./iwindow-destinations";
-import {WindowParams} from "./window-params";
+import {IWindowDestinations} from "@application/windowing/iwindow-destinations";
+import {WindowParams} from "@application/windowing/window-params";
 
 /**
  * The pages of a window that shows one page at a time, and which one is showing. The window opens on the page

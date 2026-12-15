@@ -1,8 +1,10 @@
 import {watch} from "@aurelia/runtime-html";
-import {IDataConnectionViewComponent} from "./idata-connection-view-component";
+
 import {DatabaseConnection, ValueSelectOption} from "@application";
 import {Util} from "@common";
-import {CommonServices} from "../common-services";
+
+import {CommonServices} from "@windows/data-connection/connection-views";
+import {IDataConnectionViewComponent} from "@windows/data-connection/connection-views/components/idata-connection-view-component";
 
 export interface IConnectionDatabaseComponentOptions {
     allowSelectDatabaseFile: boolean;

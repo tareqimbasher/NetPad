@@ -1,4 +1,5 @@
 import Split from "split.js";
+
 import {CommandIds, Pane, PaneIds, splitterGutterSize} from "@application";
 import {LocalStorageValue, migrateLocalStorageKey} from "@common";
 

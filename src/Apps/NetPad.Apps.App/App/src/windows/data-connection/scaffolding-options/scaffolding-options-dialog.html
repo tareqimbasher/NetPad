@@ -7,43 +7,25 @@
         <div class="dialog-message">How the database model is generated for this connection.</div>
 
         <div class="setting-group">
-            <div class="setting-row">
-                <div class="setting-info">
-                    <div class="setting-title">No pluralize</div>
-                    <div class="setting-description">
-                        Keep entity names exactly as the table names are.
-                    </div>
-                </div>
-                <div class="setting-control">
-                    <input type="checkbox" class="toggle-switch" checked.bind="scaffoldOptions.noPluralize">
-                </div>
-            </div>
+            <np-setting-row label="No pluralize"
+                            description="Keep entity names exactly as the table names are.">
+                <input type="checkbox" class="toggle-switch" checked.bind="scaffoldOptions.noPluralize">
+            </np-setting-row>
 
-            <div class="setting-row">
-                <div class="setting-info">
-                    <div class="setting-title">Use database names</div>
-                    <div class="setting-description">
-                        Name entities and properties after the raw database names, without C#-friendly cleanup.
-                    </div>
-                </div>
-                <div class="setting-control">
-                    <input type="checkbox" class="toggle-switch" checked.bind="scaffoldOptions.useDatabaseNames">
-                </div>
-            </div>
+            <np-setting-row label="Use database names"
+                            description="Name entities and properties after the raw database names, without C#-friendly cleanup.">
+                <input type="checkbox" class="toggle-switch" checked.bind="scaffoldOptions.useDatabaseNames">
+            </np-setting-row>
 
-            <div class="setting-row">
-                <div class="setting-info">
-                    <div class="setting-title">Compiled model</div>
-                    <div class="setting-description">
-                        Precompile the EF model (faster startup on very large schemas, with limitations).
-                        <a href="https://learn.microsoft.com/en-us/ef/core/performance/advanced-performance-topics#compiled-models"
-                           external-link>Learn more</a>
-                    </div>
-                </div>
-                <div class="setting-control">
-                    <input type="checkbox" class="toggle-switch" checked.bind="scaffoldOptions.optimizeDbContext">
-                </div>
-            </div>
+            <np-setting-row label="Compiled model">
+                <span au-slot="description">
+                    Precompile the EF model (faster startup on very large schemas, with limitations).
+                    <a href="https://learn.microsoft.com/en-us/ef/core/performance/advanced-performance-topics#compiled-models"
+                       external-link>Learn more</a>
+                </span>
+
+                <input type="checkbox" class="toggle-switch" checked.bind="scaffoldOptions.optimizeDbContext">
+            </np-setting-row>
         </div>
 
         <div class="scaffolding-filters">

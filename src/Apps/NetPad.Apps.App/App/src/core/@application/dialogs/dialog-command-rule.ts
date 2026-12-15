@@ -1,5 +1,5 @@
-import {CommandIds} from "@application/commands/command-ids";
-import {OpenDialogs} from "./open-dialogs";
+import {CommandIds} from "@application/commands";
+import {OpenDialogs} from "@application/dialogs/open-dialogs";
 
 /**
  * Whether an open dialog stops an app command from running, by key or from a menu. Toggle Developer

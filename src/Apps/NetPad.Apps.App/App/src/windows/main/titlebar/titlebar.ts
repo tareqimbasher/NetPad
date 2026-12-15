@@ -1,3 +1,5 @@
+import {ILogger} from "aurelia";
+
 import {
     CommandIds,
     IAppService,
@@ -10,8 +12,7 @@ import {
     WindowState
 } from "@application";
 import {Util} from "@common";
-import {ILogger} from "aurelia";
-import {AppUpdateDialog} from "@application/app/app-update-dialog/app-update-dialog";
+import {AppUpdateDialog} from "@application/app/app-update-dialog";
 import {DialogUtil} from "@application/dialogs/dialog-util";
 
 export class Titlebar extends ViewModelBase {

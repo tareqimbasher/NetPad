@@ -1,6 +1,8 @@
 ﻿import {ILogger} from "aurelia";
+
 import {IPackageService, PackageIdentity} from "@application";
-import {IPackageWithExtendedMetadata} from "./package-view-models";
+
+import {IPackageWithExtendedMetadata} from "@windows/script-config/package-management/package-view-models";
 
 export class PackageExtendedMetadataLoader {
     private abortController: AbortController | undefined;

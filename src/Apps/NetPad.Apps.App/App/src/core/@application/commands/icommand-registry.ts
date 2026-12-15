@@ -1,5 +1,6 @@
 import {DI} from "aurelia";
-import {AppCommand} from "./command";
+
+import {AppCommand} from "@application/commands/command";
 
 /**
  * The central registry for all commands. Everything that can ask NetPad to do something (menus, toolbars,

@@ -1,5 +1,5 @@
-@use "styles/variables" as *;
-@use "styles/placeholders";
+@use "@styles/variables" as *;
+@use "@styles/placeholders";
 
 // Uses the editor's syntax tokens: nodes = type, tokens = keyword, trivia = comment, values = string.
 syntax-tree-view {

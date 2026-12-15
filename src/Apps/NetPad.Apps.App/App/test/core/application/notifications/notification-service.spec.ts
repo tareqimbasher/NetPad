@@ -1,4 +1,5 @@
 import {PLATFORM} from "aurelia";
+
 import {AppStatusMessagePublishedEvent, ScriptStatus} from "@application/api";
 import {IEventBus} from "@application/events/ievent-bus";
 import {ISession} from "@application/sessions/isession";

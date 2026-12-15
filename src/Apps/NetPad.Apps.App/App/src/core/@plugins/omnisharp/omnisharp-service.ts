@@ -1,9 +1,11 @@
 import {DI} from "aurelia";
+
 import {IHttpClient} from "@aurelia/fetch-client";
-import {IOmniSharpApiClient, OmniSharpApiClient, OmniSharpAsyncBufferUpdateCompletedEvent} from "./api";
+
 import {Semaphore, Util} from "@common";
 import {IEventBus} from "@application";
 import {ScriptCodeUpdatingEvent} from "@application/scripts/script-code-updating-event";
+import {IOmniSharpApiClient, OmniSharpApiClient, OmniSharpAsyncBufferUpdateCompletedEvent} from "@plugins/omnisharp/api";
 
 export interface IOmniSharpService extends IOmniSharpApiClient {
 }

@@ -1,15 +1,12 @@
 import {IAurelia, ILogger, Registration} from "aurelia";
-import {IIpcGateway, IWindowService} from "@application";
-import {IShell} from "../ishell";
-import {IBackgroundService} from "@application";
+
+import {IIpcGateway, IWindowService, IBackgroundService} from "@application";
 import {SignalRIpcGateway} from "@application/events/signalr-ipc-gateway";
 import {INativeDialogService} from "@application/dialogs/inative-dialog-service";
-import {ISystemService} from "@application/system/isystem-service";
-import {BrowserWindowService} from "./services/browser-window-service";
-import {BrowserNativeDialogService} from "./services/browser-native-dialog-service";
-import {BrowserSystemService} from "./services/browser-system-service";
-import {BrowserWindowBackgroundService} from "./services/browser-window-background-service";
-import {BrowserDialogBackgroundService} from "./services/browser-dialog-background-service";
+import {ISystemService} from "@application/system";
+
+import {BrowserDialogBackgroundService,BrowserNativeDialogService,BrowserSystemService,BrowserWindowBackgroundService,BrowserWindowService} from "@shells/browser/services";
+import {IShell} from "@shells/ishell";
 
 /**
  * Configurations for when the app is running in the Browser.

@@ -1,5 +1,5 @@
-@use "styles/variables" as *;
-@use "styles/placeholders";
+@use "@styles/variables" as *;
+@use "@styles/placeholders";
 
 // Everything a dump needs to render must live inside this file's `output-pane` block: the HTML
 // exporter picks up stylesheets by looking for that name.

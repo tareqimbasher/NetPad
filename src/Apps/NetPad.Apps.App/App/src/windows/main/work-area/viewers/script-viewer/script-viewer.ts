@@ -1,12 +1,14 @@
 import {ILogger} from "aurelia";
-import {Viewer} from "../viewer";
-import {ViewableObject} from "../viewable-object";
+
 import {ITextEditor} from "@application/editor/text-editor";
-import {ViewableScriptDocument} from "./viewable-script-document";
-import {Workbench} from "../../../workbench";
-import {DragAndDropBase} from "@application/dnd/drag-and-drop-base";
-import {VimStatusbarItem} from "@application/editor/vim/vim-statusbar-item";
 import {TextEditorCursorPositionStatusbarItem} from "@application/editor/text-editor-cursor-position-statusbar-item";
+import {DragAndDropBase} from "@application/dnd";
+import {VimStatusbarItem} from "@application/editor/vim";
+
+
+import {ViewableObject,Viewer} from "@windows/main/work-area/viewers";
+import {ViewableScriptDocument} from "@windows/main/work-area/viewers/script-viewer/viewable-script-document";
+import {Workbench} from "@windows/main";
 
 export class ScriptViewer extends Viewer {
     public editor: ITextEditor;

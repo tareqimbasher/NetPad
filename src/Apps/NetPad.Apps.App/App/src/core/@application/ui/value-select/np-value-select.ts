@@ -1,7 +1,10 @@
 import {bindable, BindingMode, ILogger} from "aurelia";
+
+import {ValueSelectOption} from "@application/ui/value-select/value-select-option";
+
 import {normalizeLogicalKey} from "@common";
 import {ViewModelBase} from "@application";
-import {ValueSelectOption} from "./value-select-option";
+
 
 /**
  * A select whose options can carry a glyph and a detail. With `editable`, it is a text field that

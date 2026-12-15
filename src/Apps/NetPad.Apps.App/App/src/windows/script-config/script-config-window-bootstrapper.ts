@@ -1,5 +1,5 @@
 import {Aurelia, Registration} from "aurelia";
-import {Window} from "./window";
+
 import {
     IAssemblyService,
     IBackgroundService,
@@ -8,11 +8,13 @@ import {
     IWindowBootstrapper,
     IWindowDestinations,
 } from "@application";
-import {AssemblyService} from "@application/assemblies/assembly-service";
+import {AssemblyService} from "@application/assemblies";
 import {PackageService} from "@application/packages/package-service";
 import {ScriptService} from "@application/scripts/script-service";
 import {WindowDestinationBackgroundService} from "@application/windowing/window-destination-background-service";
-import {ConfigStore} from "./config-store";
+
+import {Window} from "@windows/script-config/window";
+import {ConfigStore} from "@windows/script-config/config-store";
 
 export class ScriptConfigWindowBootstrapper implements IWindowBootstrapper {
     public getEntry = () => Window;

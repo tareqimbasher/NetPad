@@ -1,11 +1,7 @@
 import {DataConnection, MsSqlServerDatabaseConnection} from "@application";
-import {HostAndPortComponent} from "../components/host-and-port-component";
-import {AuthComponent} from "../components/auth-component";
-import {ConnectionDatabaseComponent} from "../components/connection-database-component";
-import {IDataConnectionViewComponent} from "../components/idata-connection-view-component";
-import {DataConnectionView} from "../data-connection-view";
-import {CommonServices} from "../common-services";
-import {hasTrustServerCertificate, setConnectionStringKey} from "../connection-string-util";
+
+import {AuthComponent,ConnectionDatabaseComponent,HostAndPortComponent,IDataConnectionViewComponent} from "@windows/data-connection/connection-views/components";
+import {CommonServices,hasTrustServerCertificate, setConnectionStringKey,DataConnectionView} from "@windows/data-connection/connection-views";
 
 export class MssqlView extends DataConnectionView<MsSqlServerDatabaseConnection> {
     public readonly credentialComponents: IDataConnectionViewComponent[];
