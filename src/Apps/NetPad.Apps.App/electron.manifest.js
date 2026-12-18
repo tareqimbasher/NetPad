@@ -26,6 +26,13 @@ const electronBuilderConfig = {
         artifactName: "${name}-${version}-${os}-${arch}.${ext}",
         icon: "../../../wwwroot/logo/circle/",
         category: "Development;IDE;Building;Database;TextEditor;",
+        // electron.after-install.sh loads it from here, the same place electron-builder 26 puts its own.
+        extraResources: [
+            {
+                from: "../../../electron.apparmor-profile",
+                to: "apparmor-profile"
+            }
+        ],
         desktop: {
             Type: "Application",
             Name: "NetPad",
@@ -90,10 +97,15 @@ const electronBuilderConfig = {
     },
     deb: {
         artifactName: "${name}-${version}-${os}-${arch}.${ext}",
-        depends: ["libnotify4", "libxtst6", "libnss3"]
+        // libasound2t64 first: on Ubuntu 24.04 a plain libasound2 can be satisfied by liboss4-salsa-asound2,
+        // an OSS emulation library that NetPad cannot start with. Older releases only have the real libasound2.
+        depends: ["libnotify4", "libxtst6", "libnss3", "libasound2t64 | libasound2", "libgbm1"],
+        afterInstall: "../../../electron.after-install.sh",
+        afterRemove: "../../../electron.after-remove.sh"
     },
     rpm: {
         artifactName: "${name}-${version}-${os}-${arch}.${ext}",
+        afterInstall: "../../../electron.after-install.sh",
         afterRemove: "../../../electron.after-remove.sh"
     },
     flatpak: {
