@@ -45,6 +45,7 @@ public static class DependencyInjection
         services.TryAddSingleton<IAppStatusMessagePublisher, AppStatusMessagePublisher>();
         services.AddTransient<ISettingsRepository, FileSystemSettingsRepository>();
         services.AddSingleton<Settings>(sp => sp.GetRequiredService<ISettingsRepository>().GetSettingsAsync().Result);
+        services.AddProcessSetupStep<PrivateTempDirectory>();
         services.AddProcessSetupStep<CodeToolingLanguage>();
         services.AddProcessSetupStep<DotNetRootVariable>();
         services.AddTransient<IScriptRepository, FileSystemScriptRepository>();

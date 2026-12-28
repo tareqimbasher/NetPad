@@ -11,14 +11,23 @@ public class SecurityToken
 {
     private const string DevToken = "dev";
     private readonly byte[] _tokenBytes;
+    private readonly byte[] _filesCookieValueBytes;
 
     public SecurityToken()
     {
         Token = GenerateToken();
         _tokenBytes = Encoding.UTF8.GetBytes(Token);
+        FilesCookieValue = Convert.ToHexString(HMACSHA256.HashData(_tokenBytes, "netpad-files-cookie"u8)).ToLowerInvariant();
+        _filesCookieValueBytes = Encoding.UTF8.GetBytes(FilesCookieValue);
     }
 
     public string Token { get; }
+
+    /// <summary>
+    /// A value derived from <see cref="Token"/> that is only accepted for reading files through <c>/files</c>. It goes
+    /// in a cookie, and browsers send cookies to every port on localhost, so it must not reveal the token itself.
+    /// </summary>
+    public string FilesCookieValue { get; }
 
     public bool Validate(string? candidate)
     {
@@ -34,14 +43,17 @@ public class SecurityToken
         }
 #endif
 
-        var candidateBytes = Encoding.UTF8.GetBytes(candidate);
+        return FixedTimeEquals(candidate, _tokenBytes);
+    }
 
-        if (candidateBytes.Length != _tokenBytes.Length)
-        {
-            return false;
-        }
+    public bool ValidateFilesCookie(string? candidate)
+    {
+        return candidate != null && FixedTimeEquals(candidate, _filesCookieValueBytes);
+    }
 
-        return CryptographicOperations.FixedTimeEquals(candidateBytes, _tokenBytes);
+    private static bool FixedTimeEquals(string candidate, byte[] expected)
+    {
+        return CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(candidate), expected);
     }
 
     private static string GenerateToken()

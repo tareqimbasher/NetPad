@@ -169,6 +169,9 @@ public class Startup
         });
 #endif
 
+        // The token check needs to know which endpoint, if any, a request matches.
+        app.UseRouting();
+
         app.UseMiddleware<TokenValidationMiddleware>();
 
 #if DEBUG
@@ -181,8 +184,6 @@ public class Startup
         // Initialize plugins
         var pluginManager = app.ApplicationServices.GetRequiredService<IPluginManager>();
         pluginManager.ConfigurePlugins(app, env);
-
-        app.UseRouting();
 
         Program.Shell?.ConfigureRequestPipeline(app, env);
 

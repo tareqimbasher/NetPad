@@ -23,15 +23,31 @@ public static class AppDataProvider
     /// <summary>Where log files are stored.</summary>
     public static readonly DirectoryPath LogDirectoryPath = AppDataDirectoryPath.Combine("Logs");
 
-    /// <summary>A "NetPad" directory inside the system's default temp directory.</summary>
-    public static readonly DirectoryPath TempDirectoryPath = Path.Combine(Path.GetTempPath(), AppIdentifier.AppName);
+    // Static fields initialize in order, and TempDirectoryPath needs these two.
+    private static readonly DirectoryPath _systemTempDirectoryPath =
+        Path.Combine(Path.GetTempPath(), AppIdentifier.AppName);
+
+    private static readonly DirectoryPath? _userCacheDirectoryPath = FindUserCacheDirectoryPath();
+
+    /// <summary>
+    /// Where NetPad keeps temporary files, including the file with its URL and access token.
+    /// </summary>
+    /// <remarks>
+    /// The system's temp directory is shared by all users on Linux and FreeBSD, so this is in the user's cache directory
+    /// there. The MCP server (NetPadConnectionDiscovery.cs) and the Tauri app (dotnet_server_manager.rs) work out this
+    /// path on their own and must be kept in step.
+    /// </remarks>
+    public static readonly DirectoryPath TempDirectoryPath =
+        PlatformUtil.IsOSLinuxOrFreeBsd() && _userCacheDirectoryPath != null
+            ? _userCacheDirectoryPath.Combine("Temp")
+            : _systemTempDirectoryPath;
 
     /// <summary>A per-process temp directory to avoid collisions when multiple NetPad instances run simultaneously.</summary>
     public static readonly DirectoryPath ProcessTempDirectoryPath =
         TempDirectoryPath.Combine($"pid_{Environment.ProcessId.ToString()}");
 
-    // We need TempDirectoryPath to be defined first
-    private static readonly DirectoryPath _cacheDirectoryPath = GetCacheDirectoryPath();
+    private static readonly DirectoryPath _cacheDirectoryPath =
+        _userCacheDirectoryPath ?? TempDirectoryPath.Combine("Cache");
 
     /// <summary>A directory where the "External" execution model caches its script build/deployments.</summary>
     public static readonly DirectoryPath ExternalExecutionModelDeploymentCacheDirectoryPath =
@@ -66,7 +82,7 @@ public static class AppDataProvider
         public static string? CacheDirectory => Environment.GetEnvironmentVariable("NETPAD_CACHE_DIR");
     }
 
-    private static DirectoryPath GetCacheDirectoryPath()
+    private static DirectoryPath? FindUserCacheDirectoryPath()
     {
         // Try to get it from env variable first
         var envVar = AppEnvironmentVariables.CacheDirectory;
@@ -101,21 +117,35 @@ public static class AppDataProvider
             return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Library", "Caches");
         }
 
-        // If we got here we couldn't determine a proper cache directory
-        return TempDirectoryPath.Combine("Cache");
+        return null;
+    }
+
+    /// <summary>
+    /// Gets the directories where this or an older version of NetPad may have left temporary files.
+    /// </summary>
+    public static IEnumerable<DirectoryPath> GetTempDirectoriesToCleanUp()
+    {
+        if (TempDirectoryPath.Exists())
+        {
+            yield return TempDirectoryPath;
+        }
+
+        // Older versions used the shared system temp directory on Linux and FreeBSD. If another user owns it, they
+        // could swap its contents for links while we delete, so it is only cleaned when it is ours.
+        if (_systemTempDirectoryPath != TempDirectoryPath
+            && _systemTempDirectoryPath.Exists()
+            && Try.Run(() => FileSystemUtil.CreatePrivateDirectory(_systemTempDirectoryPath.Path)))
+        {
+            yield return _systemTempDirectoryPath;
+        }
     }
 
     /// <summary>
     /// Deletes per-process temp directories left behind by previous NetPad instances that are no longer running.
     /// </summary>
-    public static void CleanUpStaleTempDirectories()
+    public static void CleanUpStaleTempDirectories(DirectoryPath tempDirectory)
     {
-        if (!TempDirectoryPath.Exists())
-        {
-            return;
-        }
-
-        foreach (var dir in Directory.GetDirectories(TempDirectoryPath.Path, "pid_*"))
+        foreach (var dir in Directory.GetDirectories(tempDirectory.Path, "pid_*"))
         {
             var dirName = Path.GetFileName(dir);
 

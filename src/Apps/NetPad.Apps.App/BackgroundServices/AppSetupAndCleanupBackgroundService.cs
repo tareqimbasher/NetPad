@@ -32,8 +32,11 @@ public class AppSetupAndCleanupBackgroundService(
         // Clean up temp directories and stale connection files left behind by previous instances
         _ = Task.Run(() =>
         {
-            AppDataProvider.CleanUpStaleTempDirectories();
-            ConnectionFileManager.CleanupStale();
+            foreach (var tempDirectory in AppDataProvider.GetTempDirectoriesToCleanUp())
+            {
+                AppDataProvider.CleanUpStaleTempDirectories(tempDirectory);
+                ConnectionFileManager.CleanupStale(tempDirectory);
+            }
         }, stoppingToken);
 
         // Pre-warm framework assembly cache in the background

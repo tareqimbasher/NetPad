@@ -1,6 +1,7 @@
 use std::borrow::BorrowMut;
 #[cfg(target_os = "windows")]
 use std::os::windows::process::CommandExt;
+use std::path::PathBuf;
 use std::process::{Child, Command};
 use std::sync::Mutex;
 
@@ -132,8 +133,35 @@ pub(crate) struct ConnectionInfo {
     pub token: String,
 }
 
+/// Mirrors `AppDataProvider.TempDirectoryPath` in NetPad.Runtime, which decides where the backend
+/// writes its connection file.
+fn netpad_temp_dir() -> PathBuf {
+    #[cfg(any(target_os = "linux", target_os = "freebsd"))]
+    {
+        let absolute_path_from = |name: &str| {
+            std::env::var_os(name)
+                .map(PathBuf::from)
+                .filter(|path| path.is_absolute())
+        };
+
+        let cache_dir = absolute_path_from("NETPAD_CACHE_DIR")
+            .or_else(|| absolute_path_from("XDG_CACHE_HOME").map(|dir| dir.join("NetPad")))
+            .or_else(|| {
+                std::env::home_dir()
+                    .filter(|home| home.is_absolute() && home.is_dir())
+                    .map(|home| home.join(".cache").join("NetPad"))
+            });
+
+        if let Some(cache_dir) = cache_dir {
+            return cache_dir.join("Temp");
+        }
+    }
+
+    std::env::temp_dir().join("NetPad")
+}
+
 pub(crate) fn read_connection_file(pid: u32) -> Option<ConnectionInfo> {
-    let hosts_dir = std::env::temp_dir().join("NetPad").join("hosts");
+    let hosts_dir = netpad_temp_dir().join("hosts");
     let path = hosts_dir.join(format!("connection-{}.json", pid));
     let contents = std::fs::read_to_string(path).ok()?;
     serde_json::from_str(&contents).ok()

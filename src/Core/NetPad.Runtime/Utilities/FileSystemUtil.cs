@@ -71,6 +71,36 @@ public static class FileSystemUtil
     }
 
     /// <summary>
+    /// Creates a directory that only the current user can access. On Linux and FreeBSD this fails if the directory
+    /// already exists and belongs to someone else. Elsewhere it creates a normal directory.
+    /// </summary>
+    /// <exception cref="IOException">The directory could not be created or made private.</exception>
+    public static void CreatePrivateDirectory(string path)
+    {
+        if (!PlatformUtil.IsOSLinuxOrFreeBsd())
+        {
+            Directory.CreateDirectory(path);
+            return;
+        }
+
+        if (Path.GetDirectoryName(path) is { } parent)
+        {
+            Directory.CreateDirectory(parent);
+        }
+
+        UnixNative.CreateOwnerOnlyDirectory(path);
+    }
+
+    /// <summary>
+    /// Creates or replaces a file that only the current user can access. On Linux and FreeBSD the file has that
+    /// access from the moment it exists. Elsewhere it creates a normal file.
+    /// </summary>
+    public static FileStream CreatePrivateFile(string path)
+    {
+        return PlatformUtil.IsOSLinuxOrFreeBsd() ? UnixNative.CreateOwnerOnlyFile(path) : File.Create(path);
+    }
+
+    /// <summary>
     /// Copies a directory. This method will throw an exception when copying a file and the file already exists
     /// in the destination.
     /// </summary>

@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -9,13 +10,13 @@ namespace NetPad.Apps.Mcp;
 /// </summary>
 public static class NetPadConnectionDiscovery
 {
-    private static readonly string _defaultHostsDirectory = Path.Combine(Path.GetTempPath(), "NetPad", "hosts");
+    private static readonly string _defaultHostsDirectory = Path.Combine(GetNetPadTempDirectory(), "hosts");
 
     /// <summary>
     /// Discovers a running NetPad instance.
     /// Priority:
     /// 1. NETPAD_URL + NETPAD_TOKEN environment variables
-    /// 2. Connection files in <paramref name="hostsDirectory"/> (or the default temp path), filtered to running PIDs
+    /// 2. Connection files in <paramref name="hostsDirectory"/> (or NetPad's default one), filtered to running PIDs
     /// </summary>
     /// <param name="hostsDirectory">
     /// Overrides the default directory containing connection files that will be used for discovery.
@@ -32,6 +33,38 @@ public static class NetPadConnectionDiscovery
 
         return DiscoverFromConnectionFiles(hostsDirectory ?? _defaultHostsDirectory);
     }
+
+    /// <summary>
+    /// Mirrors AppDataProvider.TempDirectoryPath in NetPad.Runtime, which decides where NetPad writes these files.
+    /// </summary>
+    private static string GetNetPadTempDirectory()
+    {
+        if (OperatingSystem.IsLinux() || OperatingSystem.IsFreeBSD())
+        {
+            var cacheDirectory = Environment.GetEnvironmentVariable("NETPAD_CACHE_DIR");
+            if (IsAbsolutePath(cacheDirectory))
+            {
+                return Path.Combine(cacheDirectory, "Temp");
+            }
+
+            var userCacheDirectory = Environment.GetEnvironmentVariable("XDG_CACHE_HOME");
+            if (IsAbsolutePath(userCacheDirectory))
+            {
+                return Path.Combine(userCacheDirectory, "NetPad", "Temp");
+            }
+
+            var homeDirectory = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            if (IsAbsolutePath(homeDirectory))
+            {
+                return Path.Combine(homeDirectory, ".cache", "NetPad", "Temp");
+            }
+        }
+
+        return Path.Combine(Path.GetTempPath(), "NetPad");
+    }
+
+    private static bool IsAbsolutePath([NotNullWhen(true)] string? path) =>
+        !string.IsNullOrWhiteSpace(path) && Path.IsPathRooted(path);
 
     private static NetPadConnection DiscoverFromConnectionFiles(string hostsDirectory)
     {

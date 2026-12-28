@@ -109,8 +109,7 @@ web-run-frontend:
 # Web: build a local release version (self-contained, runtime: {{var_rid}})
 [group('web')]
 web-build-release:
-    npm run build-web --prefix "{{ var_spa }}"
-    dotnet publish "{{ var_api }}" -c Release -r "{{ var_rid }}" --self-contained -o "{{ var_api }}/bin/publish"
+    dotnet publish "{{ var_api }}" -c Release -r "{{ var_rid }}" --self-contained -o "{{ var_api }}/bin/publish" /p:WebBuild=true
 
 # Web: run the built release version
 [group('web')]

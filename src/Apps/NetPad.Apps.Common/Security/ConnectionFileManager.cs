@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using NetPad.Configuration;
+using NetPad.IO;
 using JsonSerializer = NetPad.Common.JsonSerializer;
 
 namespace NetPad.Apps.Security;
@@ -10,7 +11,9 @@ namespace NetPad.Apps.Security;
 /// </summary>
 public static class ConnectionFileManager
 {
-    private static readonly string _directoryPath = Path.Combine(AppDataProvider.TempDirectoryPath.Path, "hosts");
+    private const string DirectoryName = "hosts";
+
+    private static readonly string _directoryPath = AppDataProvider.TempDirectoryPath.Combine(DirectoryName).Path;
 
     private static string GetConnectionFilePath(int pid)
     {
@@ -19,7 +22,7 @@ public static class ConnectionFileManager
 
     public static void Write(string url, string token, string? shell)
     {
-        Directory.CreateDirectory(_directoryPath);
+        FileSystemUtil.CreatePrivateDirectory(_directoryPath);
 
         var info = new ConnectionInfo
         {
@@ -31,7 +34,9 @@ public static class ConnectionFileManager
         };
 
         var json = JsonSerializer.Serialize(info);
-        File.WriteAllText(GetConnectionFilePath(Environment.ProcessId), json);
+        using var stream = FileSystemUtil.CreatePrivateFile(GetConnectionFilePath(Environment.ProcessId));
+        using var writer = new StreamWriter(stream);
+        writer.Write(json);
     }
 
     public static void Delete()
@@ -46,14 +51,16 @@ public static class ConnectionFileManager
         }
     }
 
-    public static void CleanupStale()
+    public static void CleanupStale(DirectoryPath tempDirectory)
     {
-        if (!Directory.Exists(_directoryPath))
+        var directory = tempDirectory.Combine(DirectoryName);
+
+        if (!directory.Exists())
         {
             return;
         }
 
-        foreach (var file in Directory.GetFiles(_directoryPath, "connection-*.json"))
+        foreach (var file in Directory.GetFiles(directory.Path, "connection-*.json"))
         {
             var fileName = Path.GetFileNameWithoutExtension(file);
             var pidStr = fileName.AsSpan("connection-".Length);
