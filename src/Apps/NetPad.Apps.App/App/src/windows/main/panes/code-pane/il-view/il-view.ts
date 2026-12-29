@@ -1,5 +1,10 @@
 import {bindable, ILogger} from "aurelia";
+
 import {watch} from "@aurelia/runtime-html";
+import {observable} from "@aurelia/runtime";
+
+import hljs from "highlight.js/lib/common";
+
 import {
     errorMessageOf,
     ICodeService,
@@ -12,9 +17,7 @@ import {
     ViewModelBase
 } from "@application";
 import {Util} from "@common";
-import hljs from "highlight.js/lib/common";
-import {observable} from "@aurelia/runtime";
-import {UiUtil} from "@common/utils/ui-util";
+import {UiUtil} from "@common/utils";
 
 export class IlView extends ViewModelBase {
     private current: string | null;

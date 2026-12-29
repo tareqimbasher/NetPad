@@ -26,6 +26,12 @@
             "node": {
                 "extensions": [".ts", ".js", ".json"],
                 "moduleDirectory": ["node_modules", "src", "src/core"]
+            },
+            // Resolves the "paths" aliases in tsconfig.json (@windows, @shells, ...). Without this
+            // the @-aliases would not resolve here and import/no-restricted-paths below would
+            // silently stop checking them.
+            "typescript": {
+                "project": "tsconfig.json"
             }
         }
     },
@@ -46,6 +52,37 @@
                 "message": "Import `currentOs` from \"@common\" instead: OS detection lives in core/@common/utils/operating-system.ts, and only there."
             }
         ],
+
+        // Import grouping, outermost dependency first, per src/README.md, "Imports".
+        // Aurelia core -> third-party -> UI kit -> shared (@common/@application) -> feature
+        // (windows/, shells/) -> relative -> types. Autofixable: `eslint --fix`.
+        "import/order": ["warn", {
+            "groups": ["builtin", "external", "internal", ["parent", "sibling", "index"], "type"],
+            "pathGroups": [
+                {"pattern": "aurelia", "group": "external", "position": "before"},
+                {"pattern": "@aurelia/**", "group": "external", "position": "before"},
+                {"pattern": "@application/ui/**", "group": "internal", "position": "before"},
+                {"pattern": "@common", "group": "internal"},
+                {"pattern": "@common/**", "group": "internal"},
+                {"pattern": "@application", "group": "internal"},
+                {"pattern": "@application/**", "group": "internal"},
+                {"pattern": "@plugins", "group": "internal"},
+                {"pattern": "@plugins/**", "group": "internal"},
+                {"pattern": "@styles/**", "group": "internal"},
+                {"pattern": "@stubs/**", "group": "internal"},
+                {"pattern": "@windows", "group": "internal", "position": "after"},
+                {"pattern": "@windows/**", "group": "internal", "position": "after"},
+                {"pattern": "@shells", "group": "internal", "position": "after"},
+                {"pattern": "@shells/**", "group": "internal", "position": "after"},
+                {"pattern": "windows/**", "group": "internal", "position": "after"},
+                {"pattern": "shells/**", "group": "internal", "position": "after"}
+            ],
+            "pathGroupsExcludedImportTypes": ["aurelia", "@aurelia/**"],
+            "newlines-between": "always"
+        }],
+
+        // Two imports of the same module are merged rather than separated.
+        "import/no-duplicates": "warn",
 
         // The dependency directions documented in src/README.md, "Folders".
         "import/no-restricted-paths": ["error", {

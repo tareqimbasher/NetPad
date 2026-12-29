@@ -1,5 +1,6 @@
 import * as monaco from "monaco-editor";
-import {ThemeTokens} from "@application/themes/theme-tokens";
+
+import {ThemeTokens} from "@application/themes";
 
 /**
  * Builds the "Aurora" editor theme from the app theme's color tokens.

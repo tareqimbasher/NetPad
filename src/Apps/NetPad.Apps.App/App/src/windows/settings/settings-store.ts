@@ -1,5 +1,6 @@
+import {RailNavPage} from "@application/ui/rail-nav";
+
 import {RoutedPages} from "@application/windowing/routed-pages";
-import {RailNavPage} from "@application/ui/rail-nav/np-rail-nav";
 
 export class SettingsStore extends RoutedPages<RailNavPage> {
     public readonly identityParams: string[] = [];

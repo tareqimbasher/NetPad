@@ -1,4 +1,4 @@
-import {AppStatusMessageSeverity} from "../api";
+import {AppStatusMessageSeverity} from "@application/api";
 
 /**
  * Where a notification can send the user; rendered as a link in the toast and the history row.

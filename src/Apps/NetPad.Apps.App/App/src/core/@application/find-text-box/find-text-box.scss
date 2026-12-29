@@ -1,5 +1,5 @@
-@use "styles/variables" as *;
-@use "styles/placeholders";
+@use "@styles/variables" as *;
+@use "@styles/placeholders";
 
 find-text-box {
     @extend %floating-surface;

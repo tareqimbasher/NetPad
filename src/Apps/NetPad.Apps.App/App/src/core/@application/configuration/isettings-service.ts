@@ -1,4 +1,5 @@
 import {DI} from "aurelia";
+
 import {ISettingsApiClient} from "@application";
 
 export interface ISettingsService extends ISettingsApiClient {

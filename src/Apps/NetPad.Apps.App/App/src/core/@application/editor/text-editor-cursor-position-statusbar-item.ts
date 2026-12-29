@@ -1,5 +1,6 @@
-import {ITextEditorService} from "@application/editor/itext-editor-service";
 import {resolve} from "aurelia";
+
+import {ITextEditorService} from "@application/editor/itext-editor-service";
 
 export class TextEditorCursorPositionStatusbarItem {
     private readonly textEditorService = resolve(ITextEditorService);

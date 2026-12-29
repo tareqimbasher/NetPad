@@ -1,10 +1,12 @@
 import {DI, ILogger, IObserverLocator} from "aurelia";
+
 import * as monaco from "monaco-editor";
+
 import {WithDisposables} from "@common";
 import {IEventBus, MonacoEditorUtil, Settings, ViewModelBase} from "@application";
-import {TextDocument} from "./text-document";
-import {ITextEditorService} from "./itext-editor-service";
-import "./text-editor-monaco.scss";
+import {TextDocument} from "@application/editor/text-document";
+import {ITextEditorService} from "@application/editor/itext-editor-service";
+import "@application/editor/text-editor-monaco.scss";
 
 export const ITextEditor = DI.createInterface<ITextEditor>();
 

@@ -1,6 +1,9 @@
 import {bindable, ILogger} from "aurelia";
+
 import {watch} from "@aurelia/runtime-html";
+
 import dragula from "dragula";
+
 import {migrateLocalStorageKey, Util} from "@common";
 import {
     CommandIds,
@@ -12,8 +15,8 @@ import {
     Settings,
     ViewModelBase
 } from "@application";
-import {ViewableObject} from "../viewers/viewable-object";
-import {ViewerHost} from "../viewers/viewer-host";
+
+import {ViewableObject,ViewerHost} from "@windows/main/work-area/viewers";
 
 export class TabBar extends ViewModelBase {
     @bindable viewables: ReadonlySet<ViewableObject>;

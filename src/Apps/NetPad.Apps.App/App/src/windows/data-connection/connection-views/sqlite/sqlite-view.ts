@@ -1,11 +1,11 @@
 import {Constructable} from "aurelia";
+
 import {DataConnection, MsSqlServerDatabaseConnection, SQLiteDatabaseConnection} from "@application";
-import {AuthComponent} from "../components/auth-component";
-import {ConnectionDatabaseComponent} from "../components/connection-database-component";
-import {DataConnectionView} from "../data-connection-view";
-import {WindowParams} from "@application/windowing/window-params";
 import {ShellType} from "@application/windowing/shell-type";
-import {CommonServices} from "../common-services";
+import {WindowParams} from "@application/windowing/window-params";
+
+import {AuthComponent,ConnectionDatabaseComponent} from "@windows/data-connection/connection-views/components";
+import {CommonServices,DataConnectionView} from "@windows/data-connection/connection-views";
 
 export class SqliteView extends DataConnectionView<SQLiteDatabaseConnection> {
     constructor(connection: DataConnection | undefined, commonServices: CommonServices) {

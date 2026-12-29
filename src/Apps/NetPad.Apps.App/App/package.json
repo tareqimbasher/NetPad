@@ -26,6 +26,9 @@
     },
     "jest": {
         "testEnvironment": "jsdom",
+        "modulePaths": [
+            "<rootDir>/src"
+        ],
         "setupFiles": [
             "<rootDir>/src/core/@common/globals.ts"
         ],
@@ -43,6 +46,15 @@
             "@common": "<rootDir>/src/core/@common",
             "@application/(.*)": "<rootDir>/src/core/@application/$1",
             "@application": "<rootDir>/src/core/@application",
+            "@windows/(.*)": "<rootDir>/src/windows/$1",
+            "@windows": "<rootDir>/src/windows",
+            "@shells/(.*)": "<rootDir>/src/shells/$1",
+            "@shells": "<rootDir>/src/shells",
+            "@plugins/(.*)": "<rootDir>/src/core/@plugins/$1",
+            "@plugins": "<rootDir>/src/core/@plugins",
+            "@stubs/(.*)": "<rootDir>/test/stubs/$1",
+            "@dev/(.*)": "<rootDir>/dev/$1",
+            "@root/(.*)": "<rootDir>/$1",
             "^monaco-editor(/.*)?$": "<rootDir>/test/stubs/monaco-stub.ts"
         },
         "collectCoverage": false,
@@ -86,6 +98,7 @@
         "css-loader": "^6.7.1",
         "dotenv-webpack": "^8.0.0",
         "eslint": "^8.47.0",
+        "eslint-import-resolver-typescript": "^3.6.3",
         "eslint-plugin-import": "^2.32.0",
         "html-webpack-plugin": "^5.5.0",
         "htmlhint": "^1.1.4",

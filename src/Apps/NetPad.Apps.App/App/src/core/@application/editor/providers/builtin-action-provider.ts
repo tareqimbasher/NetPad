@@ -1,4 +1,5 @@
 import * as monaco from "monaco-editor";
+
 import {IActionProvider} from "@application";
 
 export class BuiltinActionProvider implements IActionProvider {

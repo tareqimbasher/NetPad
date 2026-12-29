@@ -1,6 +1,8 @@
 import {ConsoleSink as AureliaConsoleSink, IPlatform} from "aurelia";
+
 import {ILogEvent} from "@aurelia/kernel";
-import {LogConfig} from "./log-config";
+
+import {LogConfig} from "@application/logging/log-config";
 
 /**
  * Logs events to the console.

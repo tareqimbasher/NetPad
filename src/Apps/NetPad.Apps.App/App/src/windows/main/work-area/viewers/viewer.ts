@@ -1,8 +1,12 @@
-import {ViewableObject} from "./viewable-object";
-import {ViewModelBase} from "@application/view-model-base";
-import {observable} from "@aurelia/runtime";
-import {ViewerHost} from "./viewer-host";
 import {ILogger} from "aurelia";
+
+import {observable} from "@aurelia/runtime";
+
+import {ViewModelBase} from "@application/view-model-base";
+
+import {ViewableObject} from "@windows/main/work-area/viewers/viewable-object";
+import {ViewerHost} from "@windows/main/work-area/viewers/viewer-host";
+
 
 export abstract class Viewer extends ViewModelBase {
     @observable public viewable: ViewableObject;

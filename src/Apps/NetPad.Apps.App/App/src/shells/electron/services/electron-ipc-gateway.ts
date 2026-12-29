@@ -1,5 +1,7 @@
-import {ipcRenderer, IpcRendererEvent} from "electron";
 import {ILogger} from "aurelia";
+
+import {ipcRenderer, IpcRendererEvent} from "electron";
+
 import {ChannelInfo, IIpcGateway, IpcMessageBatch} from "@application";
 import {IDisposable, SubscriptionToken} from "@common";
 

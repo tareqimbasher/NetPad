@@ -1,5 +1,6 @@
 import {readFileSync, readdirSync} from "node:fs";
 import {join} from "node:path";
+
 import {icons, iconSvgMarkup} from "@application/ui/np-icon/icons";
 
 function templates(dir: string): string[] {

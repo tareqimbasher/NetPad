@@ -1,4 +1,4 @@
-﻿import {DateTimeValueConverter} from "@application/value-converters/date-time-value-converter";
+﻿import {DateTimeValueConverter} from "@application/value-converters";
 
 describe("DateTime Value Converter", () => {
     it("should return null when value is not a date", () => {

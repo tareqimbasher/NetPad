@@ -1,7 +1,9 @@
 import Split from "split.js";
+
 import {Lazy, migrateLocalStorageKey} from "@common";
 import {IPaneHostViewStateController, PaneHost, PaneHostOrientation, splitterGutterSize} from "@application";
-import {IPaneHostsState, IPaneHostState, PaneHostViewState} from "./pane-host-view-state";
+
+import {IPaneHostsState, IPaneHostState, PaneHostViewState} from "@windows/main/panes/pane-host-view-state";
 
 /**
  * A pane host view state controller that splits the view horizontally or vertically with other content.

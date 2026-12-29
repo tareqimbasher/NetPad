@@ -1,4 +1,5 @@
 import {bindable} from "aurelia";
+
 import {Settings} from "@application";
 
 export class ResultsOptionsSettings {

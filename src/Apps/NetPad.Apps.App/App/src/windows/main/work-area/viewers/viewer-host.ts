@@ -1,8 +1,10 @@
 import {Constructable, IContainer, ILogger} from "aurelia";
-import {ViewableObject} from "./viewable-object";
-import {Viewer} from "./viewer";
-import {IViewerRegistry} from "./viewer-registry";
+
 import {Util} from "@common";
+
+import {ViewableObject} from "@windows/main/work-area/viewers/viewable-object";
+import {Viewer} from "@windows/main/work-area/viewers/viewer";
+import {IViewerRegistry} from "@windows/main/work-area/viewers/viewer-registry";
 
 export class ViewerHost {
     public readonly id: string;

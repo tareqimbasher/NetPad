@@ -1,4 +1,5 @@
 import {CancellationToken, editor, IRange, languages, Position} from "monaco-editor";
+
 import {
     ICommandProvider,
     ICompletionItemProvider,
@@ -7,9 +8,9 @@ import {
     MonacoEditorUtil,
     TextLanguage
 } from "@application";
-import {Converter, TextChangeUtil} from "../utils";
-import * as api from "../api";
-import {FeatureProvider} from "./feature-provider";
+import {Converter, TextChangeUtil} from "@plugins/omnisharp/utils";
+import * as api from "@plugins/omnisharp";
+import {FeatureProvider} from "@plugins/omnisharp/features/feature-provider";
 
 export class OmniSharpCompletionProvider extends FeatureProvider implements ICompletionItemProvider, ICommandProvider {
     public triggerCharacters = [".", " "];

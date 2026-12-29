@@ -1,6 +1,7 @@
-import * as api from "../api";
 import * as mco from "monaco-editor";
-import {Symbols} from "../types";
+
+import * as api from "@plugins/omnisharp";
+import {Symbols} from "@plugins/omnisharp";
 
 export class Converter {
     public static monacoIPositionToApiPoint(position: mco.IPosition): api.Point {

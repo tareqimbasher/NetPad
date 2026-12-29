@@ -1,9 +1,10 @@
 import {CancellationToken, editor, Emitter, IEvent, languages, Position} from "monaco-editor";
+
 import {ICodeLensProvider, IEventBus, MonacoEditorUtil} from "@application";
-import * as api from "../api";
-import {Converter} from "../utils";
-import {FeatureProvider} from "./feature-provider";
-import {findUsages, onServerReadyForShownScript} from "./common";
+import * as api from "@plugins/omnisharp";
+import {Converter} from "@plugins/omnisharp/utils";
+import {FeatureProvider} from "@plugins/omnisharp/features/feature-provider";
+import {findUsages, onServerReadyForShownScript} from "@plugins/omnisharp/features/common";
 
 export class OmniSharpCodeLensProvider extends FeatureProvider implements ICodeLensProvider {
     private methodNamesToExclude = [

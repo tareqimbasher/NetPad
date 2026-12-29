@@ -1,5 +1,6 @@
 import {shell} from "electron";
-import {ISystemService} from "@application/system/isystem-service";
+
+import {ISystemService} from "@application/system";
 
 export class ElectronSystemService implements ISystemService {
     public openUrlInBrowser(url: string): void {

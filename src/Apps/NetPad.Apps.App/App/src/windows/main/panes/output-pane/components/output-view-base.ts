@@ -1,7 +1,9 @@
-import {ViewModelBase} from "@application";
 import {bindable, ILogger, PLATFORM, resolve} from "aurelia";
-import {OutputModel} from "../output-model";
-import {DumpContainer} from "./dump-container";
+
+import {ViewModelBase} from "@application";
+
+import {OutputModel} from "@windows/main/panes/output-pane/output-model";
+import {DumpContainer} from "@windows/main/panes/output-pane/components/dump-container";
 
 export abstract class OutputViewBase extends ViewModelBase {
     @bindable public model: OutputModel;
@@ -42,7 +44,7 @@ export abstract class OutputViewBase extends ViewModelBase {
     }
 
     private async getDumpContainer(model: OutputModel) {
-        if (this instanceof (await import("./results-view/results-view")).ResultsView) {
+        if (this instanceof (await import("@windows/main/panes/output-pane/components/results-view")).ResultsView) {
             return model.resultsDumpContainer;
         } else {
             return model.sqlDumpContainer;

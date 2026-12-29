@@ -1,5 +1,7 @@
 import {DI, ILogger, Registration} from "aurelia";
+
 import {IDialogDom} from "@aurelia/dialog";
+
 import {
     AppDependencyCheckResult,
     DotNetFrameworkVersion,

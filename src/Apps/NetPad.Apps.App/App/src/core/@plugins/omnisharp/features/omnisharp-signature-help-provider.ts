@@ -1,7 +1,8 @@
 import {CancellationToken, editor, IMarkdownString, languages, Position} from "monaco-editor";
+
 import {MonacoEditorUtil, ISignatureHelpProvider} from "@application";
-import * as api from "../api";
-import {FeatureProvider} from "./feature-provider";
+import * as api from "@plugins/omnisharp";
+import {FeatureProvider} from "@plugins/omnisharp/features/feature-provider";
 
 export class OmniSharpSignatureHelpProvider extends FeatureProvider implements ISignatureHelpProvider {
     public signatureHelpTriggerCharacters = ["(", ","];

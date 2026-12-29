@@ -1,5 +1,6 @@
-import {IDisposable} from "@common";
 import {ILogger} from "aurelia";
+
+import {IDisposable} from "@common";
 
 class AppWindow {
     constructor(public readonly name: string) {

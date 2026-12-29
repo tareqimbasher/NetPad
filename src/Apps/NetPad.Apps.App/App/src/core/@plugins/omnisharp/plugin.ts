@@ -1,5 +1,7 @@
 import {IContainer, Registration} from "aurelia";
+
 import * as monaco from "monaco-editor";
+
 import {
     ICodeActionProvider,
     ICodeLensProvider,
@@ -21,26 +23,9 @@ import {
     ISignatureHelpProvider,
     Settings
 } from "@application";
-import {Actions} from "./actions";
-import {IOmniSharpService, OmniSharpService} from "./omnisharp-service";
-import {OmniSharpCompletionProvider} from "./features/omnisharp-completion-provider";
-import {OmniSharpSemanticTokensProvider} from "./features/omnisharp-semantic-tokens-provider";
-import {OmniSharpImplementationProvider} from "./features/omnisharp-implementation-provider";
-import {OmniSharpHoverProvider} from "./features/omnisharp-hover-provider";
-import {OmniSharpSignatureHelpProvider} from "./features/omnisharp-signature-help-provider";
-import {OmniSharpReferenceProvider} from "./features/omnisharp-reference-provider";
-import {OmniSharpCodeLensProvider} from "./features/omnisharp-code-lens-provider";
-import {OmniSharpInlayHintProvider} from "./features/omnisharp-inlay-hint-provider";
-import {OmniSharpCodeActionProvider} from "./features/omnisharp-code-action-provider";
-import {OmnisharpDiagnosticsProvider} from "./features/omnisharp-diagnostics-provider";
-import {OmnisharpDocumentHighlightProvider} from "./features/omnisharp-document-highlight-provider";
-import {OmnisharpDocumentSymbolProvider} from "./features/omnisharp-document-symbol-provider";
-import {OmnisharpFoldingProvider} from "./features/omnisharp-folding-provider";
-import {
-    OmnisharpDocumentRangeFormattingEditProvider
-} from "./features/omnisharp-document-range-formatting-edit-provider";
-import {OmnisharpOnTypeFormattingEditProvider} from "./features/omnisharp-on-type-formatting-edit-provider";
-import {OmnisharpRenameProvider} from "./features/omnisharp-rename-provider";
+import {Actions} from "@plugins/omnisharp/actions";
+import {IOmniSharpService, OmniSharpService} from "@plugins/omnisharp/omnisharp-service";
+import {OmniSharpCodeActionProvider,OmniSharpCodeLensProvider,OmniSharpCompletionProvider,OmnisharpDiagnosticsProvider,OmnisharpDocumentHighlightProvider,OmnisharpDocumentRangeFormattingEditProvider,OmnisharpDocumentSymbolProvider,OmnisharpFoldingProvider,OmniSharpHoverProvider,OmniSharpImplementationProvider,OmniSharpInlayHintProvider,OmnisharpOnTypeFormattingEditProvider,OmniSharpReferenceProvider,OmnisharpRenameProvider,OmniSharpSemanticTokensProvider,OmniSharpSignatureHelpProvider} from "@plugins/omnisharp/features";
 
 /**
  * Encapsulates all OmniSharp functionality.

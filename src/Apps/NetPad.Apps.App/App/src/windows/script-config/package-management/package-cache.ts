@@ -1,7 +1,9 @@
 import {ILogger} from "aurelia";
+
 import {IPackageService, PackageReference} from "@application";
-import {PackageExtendedMetadataLoader} from "./package-extended-metadata-loader";
-import {CachedPackageViewModel} from "./package-view-models";
+
+import {PackageExtendedMetadataLoader} from "@windows/script-config/package-management/package-extended-metadata-loader";
+import {CachedPackageViewModel} from "@windows/script-config/package-management/package-view-models";
 
 /**
  * The local-cache source containing every cached package version on disk.

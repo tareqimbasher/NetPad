@@ -1,6 +1,7 @@
 import {DI} from "aurelia";
+
 import {IWindowApiClient} from "@application";
-import {WindowState} from "./window-state";
+import {WindowState} from "@application/windowing/window-state";
 
 export interface IWindowService extends IWindowApiClient {
     getState(): Promise<WindowState>;

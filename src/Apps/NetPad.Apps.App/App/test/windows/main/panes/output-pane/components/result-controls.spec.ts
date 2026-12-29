@@ -1,5 +1,6 @@
-import {ResultControls} from "../../../../../../src/windows/main/panes/output-pane/components/result-controls";
-import {createIconElement} from "../../../../../../src/core/@application/ui/np-icon/icons";
+import {createIconElement} from "@application/ui/np-icon/icons";
+
+import {ResultControls} from "@windows/main/panes/output-pane/components/result-controls";
 
 const typeLineHtml = (type: string) => `${type}<span class="item-count">1 items</span><span class="dump-elapsed">at 1 ms</span>`;
 const tableHtml = (type: string, rows: string) =>

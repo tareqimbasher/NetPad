@@ -1,4 +1,5 @@
 import {DialogCloseResult} from "@aurelia/dialog";
+
 import {IAskDialogModel} from "@application/dialogs/ask-dialog/ask-dialog";
 import {IPromptDialogModel} from "@application/dialogs/prompt-dialog/prompt-dialog";
 

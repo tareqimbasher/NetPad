@@ -1,4 +1,5 @@
 import {ILogger} from "aurelia";
+
 import {FindTextBox} from "@application/find-text-box/find-text-box";
 
 // The barrel loads components, which need their templates, and these tests do not render one.

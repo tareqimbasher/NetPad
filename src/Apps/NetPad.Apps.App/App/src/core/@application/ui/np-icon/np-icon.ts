@@ -1,5 +1,6 @@
 import {bindable, customElement, INode, resolve} from "aurelia";
-import {IconName, iconSvgMarkup} from "./icons";
+
+import {IconName, iconSvgMarkup} from "@application/ui/np-icon/icons";
 
 /**
  * Renders one of the app's glyphs as inline SVG at `1em`, so `font-size` sizes it and `color` tints it.

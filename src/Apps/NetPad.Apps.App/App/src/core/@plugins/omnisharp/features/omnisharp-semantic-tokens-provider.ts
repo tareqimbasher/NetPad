@@ -1,4 +1,5 @@
 import {CancellationToken, editor, Emitter, IEvent, languages, Range} from "monaco-editor";
+
 import {
     IDocumentRangeSemanticTokensProvider,
     IDocumentSemanticTokensProvider,
@@ -6,11 +7,11 @@ import {
     MonacoEditorUtil,
     ScriptConfigPropertyChangedEvent
 } from "@application";
-import * as api from "../api";
-import {Converter} from "../utils";
-import {SemanticTokens} from "../types";
-import {FeatureProvider} from "./feature-provider";
-import {onServerReadyForShownScript} from "./common";
+import * as api from "@plugins/omnisharp";
+import {SemanticTokens} from "@plugins/omnisharp";
+import {Converter} from "@plugins/omnisharp/utils";
+import {FeatureProvider} from "@plugins/omnisharp/features/feature-provider";
+import {onServerReadyForShownScript} from "@plugins/omnisharp/features/common";
 
 export class OmniSharpSemanticTokensProvider extends FeatureProvider implements IDocumentSemanticTokensProvider, IDocumentRangeSemanticTokensProvider {
     private readonly legend: languages.SemanticTokensLegend;

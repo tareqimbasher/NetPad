@@ -1,5 +1,6 @@
 import {Settings} from "@application/api";
-import {collectChanges, mergeSavedSettings} from "../../../src/windows/settings/settings-changes";
+
+import {collectChanges, mergeSavedSettings} from "@windows/settings/settings-changes";
 
 const changes = (saved: unknown, edited: unknown) => {
     const changed = new Set<string>();

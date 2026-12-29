@@ -1,0 +1,17 @@
+<template class="setting-row">
+    <div class="setting-info">
+        <div class="setting-title">
+            <au-slot name="title">${label}</au-slot>
+        </div>
+
+        <div class="setting-description">
+            <au-slot name="description">${description}</au-slot>
+        </div>
+
+        <au-slot name="info"></au-slot>
+    </div>
+
+    <div class="setting-control ${wide ? 'setting-control-wide' : ''}">
+        <au-slot></au-slot>
+    </div>
+</template>

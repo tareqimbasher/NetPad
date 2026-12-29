@@ -1,4 +1,5 @@
 import {IContainer, ILogger} from "aurelia";
+
 import {AppCommand} from "@application/commands/command";
 import {CommandIds} from "@application/commands/command-ids";
 import {CommandRegistry} from "@application/commands/command-registry";

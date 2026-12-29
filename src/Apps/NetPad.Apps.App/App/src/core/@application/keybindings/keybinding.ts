@@ -1,4 +1,4 @@
-import {KeyCombo} from "./key-combo";
+import {KeyCombo} from "@application/keybindings/key-combo";
 
 /**
  * Binds a key combination to a command.

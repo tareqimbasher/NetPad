@@ -1,7 +1,10 @@
 import {DialogCloseResult} from "@aurelia/dialog";
+
 import {ConfirmOpenAsDuplicateCommand, ConfirmSaveCommand, RequestScriptSavePathCommand} from "@application/api";
-import {BrowserDialogBackgroundService} from "../../../src/shells/browser/services/browser-dialog-background-service";
-import {FakeDialogUtil, FakeEventBus, FakeIpcGateway, FakeLogger} from "../../stubs/dialog-fakes";
+import {FakeDialogUtil, FakeEventBus, FakeIpcGateway, FakeLogger} from "@stubs/dialog-fakes";
+
+import {BrowserDialogBackgroundService} from "@shells/browser/services/browser-dialog-background-service";
+
 
 // The barrel and the dialog modules load components, which need their templates.
 jest.mock("@application", () => ({

@@ -1,7 +1,4 @@
-import {
-    computeDetailState,
-    DetailStateInput,
-} from "../../../../src/windows/script-config/package-management/package-detail-state";
+import {computeDetailState, DetailStateInput} from "@windows/script-config/package-management/package-detail-state";
 
 function input(overrides: Partial<DetailStateInput> = {}): DetailStateInput {
     return {

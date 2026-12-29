@@ -1,8 +1,9 @@
 import {CancellationToken, editor, languages, Range} from "monaco-editor";
+
 import {ICodeActionProvider, ICommandProvider, IScriptService, ISession, MonacoEditorUtil} from "@application";
-import {Converter, TextChangeUtil} from "../utils";
-import * as api from "../api";
-import {FeatureProvider} from "./feature-provider";
+import {Converter, TextChangeUtil} from "@plugins/omnisharp/utils";
+import * as api from "@plugins/omnisharp";
+import {FeatureProvider} from "@plugins/omnisharp/features/feature-provider";
 
 export class OmniSharpCodeActionProvider extends FeatureProvider implements ICodeActionProvider, ICommandProvider {
     private readonly commandId = "netpad.command.omnisharp.runCodeAction";

@@ -1,10 +1,14 @@
 import {bindable, ILogger, IObserverLocator, resolve} from "aurelia";
+
 import {observable} from "@aurelia/runtime";
+
 import * as monaco from "monaco-editor";
+
 import {IDisposable} from "@common";
 import {CommandIds, EditorThemeSettings, MonacoEditorUtil, resolveKeybindings, Settings} from "@application";
 import {MonacoThemeManager} from "@application/editor/monaco/monaco-theme-manager";
-import {editorThemeSettings} from "../editor-theme-settings";
+
+import {editorThemeSettings} from "@windows/settings";
 
 export class EditorOptionsSettings {
     @bindable public settings: Settings;

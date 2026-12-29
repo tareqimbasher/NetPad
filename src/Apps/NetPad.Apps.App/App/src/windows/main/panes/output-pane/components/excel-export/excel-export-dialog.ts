@@ -1,5 +1,6 @@
 import {Dialog} from "@application/dialogs/dialog";
-import {IExcelExportOptions} from "./excel-service";
+
+import {IExcelExportOptions} from "@windows/main/panes/output-pane/components/excel-export/excel-service";
 
 interface IColorOption {
     text?: string,

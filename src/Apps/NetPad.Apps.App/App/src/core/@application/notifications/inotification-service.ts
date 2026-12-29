@@ -1,6 +1,7 @@
 import {DI} from "aurelia";
-import {INotification, INotificationLink} from "./inotification";
+
 import {AppStatusMessageKind, AppStatusMessageSeverity} from "@application/api";
+import {INotification, INotificationLink} from "@application/notifications/inotification";
 
 /** The parts of a client-raised notification beyond its text and kind. */
 export interface INotifyOptions {

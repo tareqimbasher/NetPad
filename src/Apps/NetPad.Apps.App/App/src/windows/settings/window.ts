@@ -1,4 +1,5 @@
 import {IContainer} from "aurelia";
+
 import {
     IEventBus,
     ISettingsService,
@@ -8,10 +9,11 @@ import {
     SettingsUpdatedEvent
 } from "@application";
 import {WindowBase} from "@application/windowing/window-base";
-import {SettingsStore} from "./settings-store";
-import {collectChanges} from "./settings-changes";
-import {SettingsDraft} from "./settings-draft";
 import {DialogUtil} from "@application/dialogs/dialog-util";
+
+import {SettingsStore} from "@windows/settings/settings-store";
+import {collectChanges} from "@windows/settings/settings-changes";
+import {SettingsDraft} from "@windows/settings/settings-draft";
 
 export class Window extends WindowBase {
     public editableSettings: Settings;

@@ -1,4 +1,5 @@
 import {IContainer, IRegistry, IResolver, LoggerConfiguration, LogLevel, Registration} from "aurelia";
+
 import {Class, DefaultLogEvent, IConsoleLike, ILogConfig, ILogEvent, ISink} from "@aurelia/kernel";
 
 export class LogConfig {

@@ -1,6 +1,7 @@
 import {IHttpClient} from "@aurelia/fetch-client";
+
 import {ISettingsService, Settings, SettingsApiClient} from "@application";
-import {AppTheme} from "@application/themes/app-theme";
+import {AppTheme} from "@application/themes";
 
 export class SettingsService extends SettingsApiClient implements ISettingsService {
     constructor(readonly settings: Settings,

@@ -1,12 +1,13 @@
 import {ILogger} from "aurelia";
-import {currentOs, Util, WithDisposables} from "@common";
-import {IBackgroundService} from "@application";
-import {IMainMenuService} from "@application/main-menu/imain-menu-service";
-import {IMenuItem} from "@application/main-menu/imenu-item";
+
 import {Menu, MenuItemOptions, PredefinedMenuItemOptions, Submenu, SubmenuOptions} from "@tauri-apps/api/menu"
 import {Window} from "@tauri-apps/api/window"
 import {MenuItem} from "@tauri-apps/api/menu/menuItem";
 import {PredefinedMenuItem} from "@tauri-apps/api/menu/predefinedMenuItem";
+
+import {currentOs, Util, WithDisposables} from "@common";
+import {IBackgroundService} from "@application";
+import {IMainMenuService,IMenuItem} from "@application/main-menu";
 
 /**
  * Manages the Tauri main menu.

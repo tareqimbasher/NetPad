@@ -1,5 +1,4 @@
-import {AppTheme} from "@application/themes/app-theme";
-import {CustomCss} from "@application/themes/custom-css";
+import {AppTheme,CustomCss} from "@application/themes";
 
 export class HtmlExportService {
     /**

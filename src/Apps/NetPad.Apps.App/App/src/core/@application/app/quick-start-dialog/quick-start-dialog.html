@@ -10,61 +10,31 @@
         <div class="dialog-message">From an empty editor to live results in under a minute.</div>
 
         <div class="setting-group">
-            <div class="setting-row">
-                <div class="setting-info">
-                    <div class="setting-title">Run your script</div>
-                    <div class="setting-description">Press it on any tab. Results land right below the editor.</div>
-                </div>
-                <div class="setting-control">
-                    <kbd class="kbd-lg" repeat.for="key of caps.run">${key}</kbd>
-                </div>
-            </div>
+            <np-setting-row label="Run your script"
+                            description="Press it on any tab. Results land right below the editor.">
+                <kbd class="kbd-lg" repeat.for="key of caps.run">${key}</kbd>
+            </np-setting-row>
 
-            <div class="setting-row">
-                <div class="setting-info">
-                    <div class="setting-title">Dump anything</div>
-                    <div class="setting-description">
-                        Renders any value (objects, lists, query results) as rich, explorable output.
-                    </div>
-                </div>
-                <div class="setting-control">
-                    <code>.Dump()</code>
-                </div>
-            </div>
+            <np-setting-row label="Dump anything"
+                            description="Renders any value (objects, lists, query results) as rich, explorable output.">
+                <code>.Dump()</code>
+            </np-setting-row>
 
-            <div class="setting-row">
-                <div class="setting-info">
-                    <div class="setting-title">Query a database</div>
-                    <div class="setting-description">
-                        Add a connection and its tables become typed LINQ you query like collections.
-                    </div>
-                </div>
-                <div class="setting-control">
-                    <np-icon name="database" class="quick-start-glyph"></np-icon>
-                </div>
-            </div>
+            <np-setting-row label="Query a database"
+                            description="Add a connection and its tables become typed LINQ you query like collections.">
+                <np-icon name="database" class="quick-start-glyph"></np-icon>
+            </np-setting-row>
 
-            <div class="setting-row">
-                <div class="setting-info">
-                    <div class="setting-title">Find everything</div>
-                    <div class="setting-description">
-                        One box searches your scripts; type <code>&gt;</code> to run any command.
-                    </div>
-                </div>
-                <div class="setting-control">
-                    <kbd class="kbd-lg" repeat.for="key of caps.palette">${key}</kbd>
-                </div>
-            </div>
+            <np-setting-row label="Find everything">
+                <span au-slot="description">One box searches your scripts; type <code>&gt;</code> to run any command.</span>
 
-            <div class="setting-row">
-                <div class="setting-info">
-                    <div class="setting-title">Make it yours</div>
-                    <div class="setting-description">Palettes, editor options, and every keyboard shortcut.</div>
-                </div>
-                <div class="setting-control">
-                    <kbd class="kbd-lg" repeat.for="key of caps.settings">${key}</kbd>
-                </div>
-            </div>
+                <kbd class="kbd-lg" repeat.for="key of caps.palette">${key}</kbd>
+            </np-setting-row>
+
+            <np-setting-row label="Make it yours"
+                            description="Palettes, editor options, and every keyboard shortcut.">
+                <kbd class="kbd-lg" repeat.for="key of caps.settings">${key}</kbd>
+            </np-setting-row>
         </div>
     </div>
 

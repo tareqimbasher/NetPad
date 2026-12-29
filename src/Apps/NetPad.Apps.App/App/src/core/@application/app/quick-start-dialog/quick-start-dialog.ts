@@ -1,9 +1,8 @@
 ﻿import {Dialog} from "@application/dialogs/dialog";
 import {DialogUtil} from "@application/dialogs/dialog-util";
-import {CommandIds} from "@application/commands/command-ids";
-import {IKeybindingManager} from "@application/keybindings/ikeybinding-manager";
-import {migrateLocalStorageKey} from "@common/data/local-storage-key";
-import {LocalStorageValue} from "@common/data/local-storage-value";
+import {CommandIds} from "@application/commands";
+import {IKeybindingManager} from "@application/keybindings";
+import {migrateLocalStorageKey,LocalStorageValue} from "@common/data";
 
 const seen = new LocalStorageValue<boolean>("netpad.quick-start.seen");
 

@@ -1,8 +1,9 @@
 import {CancellationToken, editor, Emitter, IEvent, languages} from "monaco-editor";
+
 import {IEventBus, IFoldingRangeProvider, MonacoEditorUtil} from "@application";
-import * as api from "../api";
-import {FeatureProvider} from "./feature-provider";
-import {onServerReadyForShownScript} from "./common";
+import * as api from "@plugins/omnisharp";
+import {FeatureProvider} from "@plugins/omnisharp/features/feature-provider";
+import {onServerReadyForShownScript} from "@plugins/omnisharp/features/common";
 
 export class OmnisharpFoldingProvider extends FeatureProvider implements IFoldingRangeProvider {
     private _onDidChange: Emitter<this>;

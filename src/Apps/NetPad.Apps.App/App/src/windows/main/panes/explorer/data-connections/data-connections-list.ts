@@ -1,5 +1,7 @@
 import {ILogger} from "aurelia";
+
 import {watch} from "@aurelia/runtime-html";
+
 import {html} from "@common";
 import {
     ContextMenuOptions,
@@ -19,12 +21,13 @@ import {
     ISession,
     ViewModelBase
 } from "@application";
-import {DataConnectionViewModel} from "./data-connection-view-model";
-import {csharpTypeName} from "./csharp-type-name";
-import {DatabaseServerViewModel} from "./database-server-view-model";
-import {DataConnectionDnd} from "@application/dnd/data-connection-dnd";
+import {DataConnectionDnd} from "@application/dnd";
 import {DialogUtil} from "@application/dialogs/dialog-util";
-import {ScaffoldToProjectDialog} from "./scaffold-to-project/scaffold-to-project-dialog";
+
+import {DataConnectionViewModel} from "@windows/main/panes/explorer/data-connections/data-connection-view-model";
+import {csharpTypeName} from "@windows/main/panes/explorer/data-connections/csharp-type-name";
+import {DatabaseServerViewModel} from "@windows/main/panes/explorer/data-connections/database-server-view-model";
+import {ScaffoldToProjectDialog} from "@windows/main/panes/explorer/data-connections/scaffold-to-project";
 
 export class DataConnectionsList extends ViewModelBase {
     public dataConnectionViewModels: DataConnectionViewModel[] = [];

@@ -1,10 +1,8 @@
 import {DI, IContainer, Registration} from "aurelia";
-import {ViewerHost} from "../../../../../src/windows/main/work-area/viewers/viewer-host";
-import {ViewerHostCollection} from "../../../../../src/windows/main/work-area/viewers/viewer-host-collection";
-import {
-    IViewerRegistry,
-    ViewerRegistry,
-} from "../../../../../src/windows/main/work-area/viewers/viewer-registry";
+
+import {ViewerHost} from "@windows/main/work-area/viewers/viewer-host";
+import {ViewerHostCollection} from "@windows/main/work-area/viewers/viewer-host-collection";
+import {IViewerRegistry, ViewerRegistry} from "@windows/main/work-area/viewers/viewer-registry";
 
 function makeContainer(): IContainer {
     const container = DI.createContainer();

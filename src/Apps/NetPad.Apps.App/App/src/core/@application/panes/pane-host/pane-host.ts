@@ -1,4 +1,5 @@
 import {Constructable, IHydratedParentController} from "aurelia";
+
 import {
     IPaneHostViewStateController,
     IWindowService,

@@ -1,4 +1,4 @@
-import {KeybindingCaps} from "@application/keybindings/keybinding-caps";
+import {KeybindingCaps} from "@application/keybindings";
 
 /**
  * Converts Monaco's label for a key combination ("Ctrl+K Ctrl+F") to {@link KeybindingCaps}. macOS

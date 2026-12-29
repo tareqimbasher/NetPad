@@ -1,21 +1,20 @@
 import {Constructable, DI, IContainer, ILogger, Registration} from "aurelia";
-import {EnvironmentsRemovedEvent, ScriptEnvironment} from "../../../../src/core/@application/api";
-import {IAppService} from "../../../../src/core/@application/app/iapp-service";
-import {IEventBus} from "../../../../src/core/@application/events/ievent-bus";
-import {IScriptService} from "../../../../src/core/@application/scripts/iscript-service";
-import {RunScriptCommand} from "../../../../src/core/@application/scripts/run-script-command";
-import {ISession} from "../../../../src/core/@application/sessions/isession";
-import {Viewer} from "../../../../src/windows/main/work-area/viewers/viewer";
-import {ViewableObject} from "../../../../src/windows/main/work-area/viewers/viewable-object";
-import {ViewerHost} from "../../../../src/windows/main/work-area/viewers/viewer-host";
-import {
-    IViewerRegistry,
-    ViewerRegistry,
-} from "../../../../src/windows/main/work-area/viewers/viewer-registry";
-import {WorkAreaService} from "../../../../src/windows/main/work-area/work-area-service";
+
+import {EnvironmentsRemovedEvent, ScriptEnvironment} from "@application/api";
+import {IAppService} from "@application/app/iapp-service";
+import {IEventBus} from "@application/events/ievent-bus";
+import {IScriptService} from "@application/scripts/iscript-service";
+import {RunScriptCommand} from "@application/scripts/run-script-command";
+import {ISession} from "@application/sessions/isession";
+
+import {ViewableObject} from "@windows/main/work-area/viewers/viewable-object";
+import {Viewer} from "@windows/main/work-area/viewers/viewer";
+import {ViewerHost} from "@windows/main/work-area/viewers/viewer-host";
+import {IViewerRegistry, ViewerRegistry} from "@windows/main/work-area/viewers/viewer-registry";
+import {WorkAreaService} from "@windows/main/work-area/work-area-service";
 import {
     ViewableScriptDocument,
-} from "../../../../src/windows/main/work-area/viewers/script-viewer/viewable-script-document";
+} from "@windows/main/work-area/viewers/script-viewer/viewable-script-document";
 
 class TestViewable extends ViewableObject {
     constructor(id: string) { super(id); }

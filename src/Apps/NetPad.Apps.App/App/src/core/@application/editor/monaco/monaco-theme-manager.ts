@@ -1,11 +1,12 @@
 ﻿import * as monaco from "monaco-editor";
+
 import {Util} from "@common";
 import {EditorThemeSettings, Settings, ThemeBackground} from "@application";
-import {AppTheme, ResolvedTheme, ThemeFamily, ThemeGround} from "@application/themes/app-theme";
-import {MonacoThemeInfo} from "./monaco-theme-info";
-import {buildAuroraTheme} from "./aurora-theme";
-import {buildVisualStudioTheme} from "./visual-studio-theme";
-import {buildVisualStudioPaletteTheme} from "./visual-studio-palette-theme";
+import {AppTheme, ResolvedTheme, ThemeFamily, ThemeGround} from "@application/themes";
+import {MonacoThemeInfo} from "@application/editor/monaco/monaco-theme-info";
+import {buildAuroraTheme} from "@application/editor/monaco/aurora-theme";
+import {buildVisualStudioTheme} from "@application/editor/monaco/visual-studio-theme";
+import {buildVisualStudioPaletteTheme} from "@application/editor/monaco/visual-studio-palette-theme";
 
 interface AuroraTheme {
     id: string;

@@ -1,4 +1,5 @@
 import {bindable} from "aurelia";
+
 import {ShellType} from "@application/windowing/shell-type";
 import {WindowParams} from "@application/windowing/window-params";
 

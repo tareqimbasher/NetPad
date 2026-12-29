@@ -1,8 +1,10 @@
 import {customElement, watch} from "aurelia";
+
 import {ISession} from "@application";
 import {FloatingPaneWindowBase, windowTemplate} from "@application/windowing/floating-pane-window-base";
-import {OutputPane} from "../main/panes";
-import {IOutputModelDto} from "../main/panes/output-pane/output-model";
+
+import {OutputPane} from "@windows/main/panes";
+import {IOutputModelDto} from "@windows/main/panes/output-pane/output-model";
 
 @customElement({
     name: 'floating-window',

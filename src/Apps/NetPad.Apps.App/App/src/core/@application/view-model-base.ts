@@ -1,4 +1,5 @@
 import {ILogger} from "aurelia";
+
 import {WithDisposables} from "@common";
 
 /**

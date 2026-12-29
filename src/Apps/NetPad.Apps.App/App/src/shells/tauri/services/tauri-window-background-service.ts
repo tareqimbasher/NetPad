@@ -1,12 +1,14 @@
 import {ILogger} from "aurelia";
+
+import {Window as TauriWindow} from "@tauri-apps/api/window"
+import {WebviewWindow as TauriWebviewWindow} from "@tauri-apps/api/webviewWindow"
+import {invoke} from "@tauri-apps/api/core";
+
 import {DisposableCollection} from "@common";
 import {AppActivatedEvent, IBackgroundService, IEventBus, OpenWindowCommand} from "@application";
 import {ShellType} from "@application/windowing/shell-type";
 import {WindowId} from "@application/windowing/window-id";
 import {WindowParams} from "@application/windowing/window-params";
-import {Window as TauriWindow} from "@tauri-apps/api/window"
-import {WebviewWindow as TauriWebviewWindow} from "@tauri-apps/api/webviewWindow"
-import {invoke} from "@tauri-apps/api/core";
 
 /**
  * This is utilized for the Tauri app.

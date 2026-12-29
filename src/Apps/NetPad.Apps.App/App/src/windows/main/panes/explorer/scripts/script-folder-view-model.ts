@@ -1,4 +1,4 @@
-import {ScriptViewModel} from "./script-view-model";
+import {ScriptViewModel} from "@windows/main/panes/explorer/scripts/script-view-model";
 
 export class ScriptFolderViewModel {
     constructor(public name: string, public path: string, public parent: ScriptFolderViewModel | null) {

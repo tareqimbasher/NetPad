@@ -1,9 +1,11 @@
 import {PLATFORM} from "aurelia";
+
 import {watch} from "@aurelia/runtime-html";
+
 import {Dropdown} from "bootstrap";
+
 import {Settings} from "@application";
-import {IMainMenuService} from "@application/main-menu/imain-menu-service";
-import {IMenuItem} from "@application/main-menu/imenu-item";
+import {IMainMenuService,IMenuItem} from "@application/main-menu";
 
 interface ITopLevelMenuItem {
     element: HTMLElement;

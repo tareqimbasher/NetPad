@@ -1,6 +1,7 @@
 import {DI} from "aurelia";
+
 import {IDisposable} from "@common";
-import {IMenuItem} from "./imenu-item";
+import {IMenuItem} from "@application/main-menu/imenu-item";
 
 export interface IMainMenuService {
     items: ReadonlyArray<IMenuItem>;

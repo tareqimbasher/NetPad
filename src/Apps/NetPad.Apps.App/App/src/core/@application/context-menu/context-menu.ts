@@ -1,4 +1,5 @@
 import {bindable, ILogger, PLATFORM} from "aurelia";
+
 import {
     ContextMenuOptions,
     ICommandRegistry,

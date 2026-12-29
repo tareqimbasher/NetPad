@@ -1,6 +1,8 @@
 import {ipcRenderer} from "electron";
+
 import {FileSelectorDialogOptions, INativeDialogService} from "@application/dialogs/inative-dialog-service";
-import {electronConstants} from "../electron-shared";
+
+import {electronConstants} from "@shells/electron";
 
 export class ElectronNativeDialogService implements INativeDialogService {
     public async showFileSelectorDialog(options: FileSelectorDialogOptions): Promise<string[] | null> {

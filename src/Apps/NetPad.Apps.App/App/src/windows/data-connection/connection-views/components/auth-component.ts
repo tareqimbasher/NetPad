@@ -1,7 +1,9 @@
 import {watch} from "@aurelia/runtime-html";
+
 import {DatabaseConnection, DatabaseServerConnection} from "@application";
-import {IDataConnectionViewComponent} from "./idata-connection-view-component";
-import {CommonServices} from "../common-services";
+
+import {CommonServices} from "@windows/data-connection/connection-views";
+import {IDataConnectionViewComponent} from "@windows/data-connection/connection-views/components/idata-connection-view-component";
 
 export class AuthComponent implements IDataConnectionViewComponent {
     public authType: "none" | "password" | "userAndPassword";

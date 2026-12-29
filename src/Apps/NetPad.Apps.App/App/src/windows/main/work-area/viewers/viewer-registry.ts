@@ -1,6 +1,7 @@
 import {Constructable, DI, ILogger, resolve} from "aurelia";
-import {Viewer} from "./viewer";
-import {ViewableObject} from "./viewable-object";
+
+import {Viewer} from "@windows/main/work-area/viewers/viewer";
+import {ViewableObject} from "@windows/main/work-area/viewers/viewable-object";
 
 export const IViewerRegistry = DI.createInterface<IViewerRegistry>();
 

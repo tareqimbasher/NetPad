@@ -1,4 +1,5 @@
 import {bindable, ILogger} from "aurelia";
+
 import {
     AppDependencyCheckResult,
     AppIdentifier,

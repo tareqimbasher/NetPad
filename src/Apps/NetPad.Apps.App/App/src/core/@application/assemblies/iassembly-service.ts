@@ -1,4 +1,5 @@
 import {DI} from "aurelia";
+
 import {IAssembliesApiClient} from "@application";
 
 export interface IAssemblyService extends IAssembliesApiClient {}

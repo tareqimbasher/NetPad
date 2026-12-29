@@ -1,6 +1,7 @@
 import {DI} from "aurelia";
+
 import {IDisposable} from "@common";
-import {ChannelInfo} from "./channel-info";
+import {ChannelInfo} from "@application/events/channel-info";
 
 /**
  * Provides an interface to interact with an external process.

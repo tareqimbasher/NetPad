@@ -1,12 +1,9 @@
 import {Constructable} from "aurelia";
+
 import {DatabaseServerConnection, DataConnection, MsSqlServerDatabaseServerConnection} from "@application";
-import {HostAndPortComponent} from "../components/host-and-port-component";
-import {AuthComponent} from "../components/auth-component";
-import {ServerDatabasesComponent} from "../components/server-databases-component";
-import {IDataConnectionViewComponent} from "../components/idata-connection-view-component";
-import {DataConnectionView} from "../data-connection-view";
-import {CommonServices} from "../common-services";
-import {hasTrustServerCertificate, setConnectionStringKey} from "../connection-string-util";
+
+import {AuthComponent,HostAndPortComponent,IDataConnectionViewComponent,ServerDatabasesComponent} from "@windows/data-connection/connection-views/components";
+import {CommonServices,hasTrustServerCertificate, setConnectionStringKey,DataConnectionView} from "@windows/data-connection/connection-views";
 
 export class ServerView extends DataConnectionView<DatabaseServerConnection> {
     public readonly credentialComponents: IDataConnectionViewComponent[];

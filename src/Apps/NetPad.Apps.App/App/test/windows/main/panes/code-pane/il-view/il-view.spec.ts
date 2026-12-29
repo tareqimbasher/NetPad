@@ -1,5 +1,6 @@
 import {ApiException} from "@application/api";
-import {IlView} from "../../../../../../src/windows/main/panes/code-pane/il-view/il-view";
+
+import {IlView} from "@windows/main/panes/code-pane/il-view/il-view";
 
 // The barrel loads components, which need their templates, and these tests do not render one.
 jest.mock("@application", () => {
@@ -12,7 +13,7 @@ jest.mock("@application", () => {
         ISession: DI.createInterface("ISession"),
     };
 });
-jest.mock("../../../../../../src/windows/main/panes/code-pane/il-view/il-view.html", () => ({name: "il-view", template: ""}));
+jest.mock("@windows/main/panes/code-pane/il-view/il-view.html", () => ({name: "il-view", template: ""}));
 
 const FALLBACK = "Could not load IL code. Check logs for more info.";
 

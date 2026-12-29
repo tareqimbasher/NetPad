@@ -1,5 +1,6 @@
 import {DatabaseServerConnection} from "@application";
-import {DataConnectionViewModel} from "./data-connection-view-model";
+
+import {DataConnectionViewModel} from "@windows/main/panes/explorer/data-connections/data-connection-view-model";
 
 export class DatabaseServerViewModel {
     public expanded = false;

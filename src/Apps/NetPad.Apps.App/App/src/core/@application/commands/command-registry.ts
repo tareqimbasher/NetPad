@@ -1,8 +1,9 @@
 import {IContainer, ILogger} from "aurelia";
+
 import {WindowParams} from "@application/windowing/window-params";
-import {AppCommand, CommandContext} from "./command";
-import {ICommandRegistry} from "./icommand-registry";
-import {createBuiltinCommands} from "./builtin-commands";
+import {AppCommand, CommandContext} from "@application/commands/command";
+import {ICommandRegistry} from "@application/commands/icommand-registry";
+import {createBuiltinCommands} from "@application/commands/builtin-commands";
 
 export class CommandRegistry implements ICommandRegistry {
     private readonly _commands = new Map<string, AppCommand>();

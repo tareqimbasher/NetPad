@@ -1,4 +1,5 @@
 import {IHttpClient} from "@aurelia/fetch-client";
+
 import {ApiException, PackagesApiClient} from "@application/api";
 
 const clientWhoseFetch = (fetch: () => Promise<unknown>) =>

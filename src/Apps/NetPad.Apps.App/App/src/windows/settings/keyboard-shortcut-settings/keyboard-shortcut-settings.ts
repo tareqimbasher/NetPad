@@ -1,4 +1,5 @@
 import {bindable, ILogger} from "aurelia";
+
 import {
     AppCommand,
     assignKeyCombo,
@@ -12,7 +13,8 @@ import {
     ViewModelBase
 } from "@application";
 import {DialogUtil} from "@application/dialogs/dialog-util";
-import {KeyCaptureDialog} from "./key-capture-dialog/key-capture-dialog";
+
+import {KeyCaptureDialog} from "@windows/settings/keyboard-shortcut-settings/key-capture-dialog";
 
 class ShortcutRow {
     constructor(public readonly command: AppCommand, public readonly keybinding: Keybinding) {

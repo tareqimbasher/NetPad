@@ -1,5 +1,5 @@
-@use "styles/variables" as *;
-@use "styles/placeholders";
+@use "@styles/variables" as *;
+@use "@styles/placeholders";
 
 // The highlighter's tokens are mapped onto the editor's syntax colors.
 il-view {

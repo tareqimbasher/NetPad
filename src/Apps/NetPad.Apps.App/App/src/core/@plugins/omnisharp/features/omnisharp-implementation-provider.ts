@@ -1,8 +1,9 @@
 import {CancellationToken, editor, languages, Position} from "monaco-editor";
+
 import {MonacoEditorUtil, IImplementationProvider} from "@application";
-import * as api from "../api";
-import {Converter} from "../utils";
-import {FeatureProvider} from "./feature-provider";
+import * as api from "@plugins/omnisharp";
+import {Converter} from "@plugins/omnisharp/utils";
+import {FeatureProvider} from "@plugins/omnisharp/features/feature-provider";
 
 export class OmniSharpImplementationProvider extends FeatureProvider implements IImplementationProvider {
     public async provideImplementation(model: editor.ITextModel, position: Position, token: CancellationToken)

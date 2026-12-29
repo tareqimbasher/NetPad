@@ -1,7 +1,9 @@
 import {Constructable, ILogger} from "aurelia";
+
 import {WithDisposables} from "@common";
 import {AppActivatedEvent, ChannelInfo, IBackgroundService, IEventBus} from "@application";
-import {ElectronIpcGateway} from "./electron-ipc-gateway";
+
+import {ElectronIpcGateway} from "@shells/electron/services/electron-ipc-gateway";
 
 /**
  * Forwards events between the main Electron process and the app's EventBus.

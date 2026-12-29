@@ -1,6 +1,6 @@
 import {currentOs, LogicalKey, normalizeLogicalKey, OperatingSystem} from "@common";
 import {IKeyboardShortcutConfiguration} from "@application";
-import {KeybindingCaps} from "./keybinding-caps";
+import {KeybindingCaps} from "@application/keybindings/keybinding-caps";
 
 export interface KeyComboParts {
     primary?: boolean;

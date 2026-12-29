@@ -1,5 +1,6 @@
 import {bindable, BindingMode} from "aurelia";
-import {IconName} from "../np-icon/icons";
+
+import {IconName} from "@application/ui/np-icon";
 
 /**
  * One page listed by a {@link NpRailNav}.

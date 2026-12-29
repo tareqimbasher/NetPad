@@ -1,4 +1,4 @@
-﻿import {DndType} from "./dnd-type";
+﻿import {DndType} from "@application/dnd/dnd-type";
 
 /**
  * Represents a drag-and-dropped object.

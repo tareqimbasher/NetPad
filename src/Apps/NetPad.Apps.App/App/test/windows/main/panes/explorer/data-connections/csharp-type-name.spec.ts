@@ -1,4 +1,4 @@
-import {csharpTypeName} from "../../../../../../src/windows/main/panes/explorer/data-connections/csharp-type-name";
+import {csharpTypeName} from "@windows/main/panes/explorer/data-connections/csharp-type-name";
 
 describe("csharpTypeName", () => {
     it.each([

@@ -1,4 +1,5 @@
 import {Constructable, EventAggregator, ILogger} from "aurelia";
+
 import {ChannelInfo, IEventBus, IIpcGateway} from "@application";
 import {IDisposable} from "@common";
 

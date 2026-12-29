@@ -1,5 +1,6 @@
 import {DatabaseConnection, DatabaseServerConnection, DataConnectionType} from "@application";
-import {IDataConnectionViewComponent} from "./idata-connection-view-component";
+
+import {IDataConnectionViewComponent} from "@windows/data-connection/connection-views/components/idata-connection-view-component";
 
 const defaultPorts = new Map<DataConnectionType, string>([
     ["MSSQLServer", "1433"],

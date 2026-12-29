@@ -7,34 +7,19 @@
         <div>
             <span class="group-label">Options</span>
             <div class="setting-group">
-                <label class="setting-row">
-                    <div class="setting-info">
-                        <div class="setting-title">Export code</div>
-                        <div class="setting-description">Your script's code goes to a worksheet of its own.</div>
-                    </div>
-                    <div class="setting-control">
-                        <input type="checkbox" class="form-check-input" checked.bind="options.includeCode">
-                    </div>
+                <label as-element="np-setting-row" label="Export code"
+                                                   description="Your script's code goes to a worksheet of its own.">
+                    <input type="checkbox" class="form-check-input" checked.bind="options.includeCode">
                 </label>
 
-                <label class="setting-row">
-                    <div class="setting-info">
-                        <div class="setting-title">Sheet per output item</div>
-                        <div class="setting-description">Uncheck to export all output to a single worksheet.</div>
-                    </div>
-                    <div class="setting-control">
-                        <input type="checkbox" class="form-check-input" checked.bind="options.sheetPerOutputItem">
-                    </div>
+                <label as-element="np-setting-row" label="Sheet per output item"
+                                                   description="Uncheck to export all output to a single worksheet.">
+                    <input type="checkbox" class="form-check-input" checked.bind="options.sheetPerOutputItem">
                 </label>
 
-                <label class="setting-row">
-                    <div class="setting-info">
-                        <div class="setting-title">Freeze headers</div>
-                        <div class="setting-description">Keep table header rows visible while scrolling.</div>
-                    </div>
-                    <div class="setting-control">
-                        <input type="checkbox" class="form-check-input" checked.bind="options.freezeHeaders">
-                    </div>
+                <label as-element="np-setting-row" label="Freeze headers"
+                                                   description="Keep table header rows visible while scrolling.">
+                    <input type="checkbox" class="form-check-input" checked.bind="options.freezeHeaders">
                 </label>
             </div>
         </div>
@@ -48,57 +33,42 @@
             </button>
 
             <div class="setting-group" if.bind="showAdvancedOptions">
-                <label class="setting-row">
-                    <div class="setting-info">
-                        <div class="setting-title">Export non-tabular data</div>
-                        <div class="setting-description">Uncheck to export tables only.</div>
-                    </div>
-                    <div class="setting-control">
-                        <input type="checkbox" class="form-check-input" checked.bind="options.includeNonTabularData">
-                    </div>
+                <label as-element="np-setting-row" label="Export non-tabular data"
+                                                   description="Uncheck to export tables only.">
+                    <input type="checkbox" class="form-check-input" checked.bind="options.includeNonTabularData">
                 </label>
 
-                <div class="setting-row">
-                    <div class="setting-info">
-                        <div class="setting-title">Header background</div>
-                    </div>
-                    <div class="setting-control">
-                        <label class="field-check" repeat.for="option of headerBackgroundOptions.options">
-                            <input type="radio"
-                                   class="form-check-input"
-                                   name="headerBackground"
-                                   model.bind="option"
-                                   checked.bind="headerBackgroundOptions.selected">
-                            <span class="${headerBackgroundOptions.selected === option ? '' : 'text-muted'}">${option.text}</span>
-                            <input if.bind="option.isSelector"
-                                   type="color"
-                                   class="color-swatch"
-                                   value.bind="option.color"
-                                   disabled.bind="headerBackgroundOptions.selected !== option">
-                        </label>
-                    </div>
-                </div>
+                <np-setting-row label="Header background">
+                    <label class="field-check" repeat.for="option of headerBackgroundOptions.options">
+                        <input type="radio"
+                               class="form-check-input"
+                               name="headerBackground"
+                               model.bind="option"
+                               checked.bind="headerBackgroundOptions.selected">
+                        <span class="${headerBackgroundOptions.selected === option ? '' : 'text-muted'}">${option.text}</span>
+                        <input if.bind="option.isSelector"
+                               type="color"
+                               class="color-swatch"
+                               value.bind="option.color"
+                               disabled.bind="headerBackgroundOptions.selected !== option">
+                    </label>
+                </np-setting-row>
 
-                <div class="setting-row">
-                    <div class="setting-info">
-                        <div class="setting-title">Header foreground</div>
-                    </div>
-                    <div class="setting-control">
-                        <label class="field-check" repeat.for="option of headerForegroundOptions.options">
-                            <input type="radio"
-                                   class="form-check-input"
-                                   name="headerForeground"
-                                   model.bind="option"
-                                   checked.bind="headerForegroundOptions.selected">
-                            <span class="${headerForegroundOptions.selected === option ? '' : 'text-muted'}">${option.text}</span>
-                            <input if.bind="option.isSelector"
-                                   type="color"
-                                   class="color-swatch"
-                                   value.bind="option.color"
-                                   disabled.bind="headerForegroundOptions.selected !== option">
-                        </label>
-                    </div>
-                </div>
+                <np-setting-row label="Header foreground">
+                    <label class="field-check" repeat.for="option of headerForegroundOptions.options">
+                        <input type="radio"
+                               class="form-check-input"
+                               name="headerForeground"
+                               model.bind="option"
+                               checked.bind="headerForegroundOptions.selected">
+                        <span class="${headerForegroundOptions.selected === option ? '' : 'text-muted'}">${option.text}</span>
+                        <input if.bind="option.isSelector"
+                               type="color"
+                               class="color-swatch"
+                               value.bind="option.color"
+                               disabled.bind="headerForegroundOptions.selected !== option">
+                    </label>
+                </np-setting-row>
             </div>
         </div>
     </div>

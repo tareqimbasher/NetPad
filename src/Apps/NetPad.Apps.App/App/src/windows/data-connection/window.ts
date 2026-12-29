@@ -1,5 +1,7 @@
 import {Constructable} from "aurelia";
+
 import {watch} from "@aurelia/runtime-html";
+
 import {
     DatabaseConnection,
     DatabaseServerConnection,
@@ -20,18 +22,18 @@ import {
 import {WindowBase} from "@application/windowing/window-base";
 import {WindowParams} from "@application/windowing/window-params";
 import {Util} from "@common";
-import {IDataConnectionView} from "./connection-views/idata-connection-view";
-import {MssqlView} from "./connection-views/mssql/mssql-view";
-import {PostgresqlView} from "./connection-views/postgresql/postgresql-view";
-import {SqliteView} from "./connection-views/sqlite/sqlite-view";
-import {MysqlView} from "./connection-views/mysql/mysql-view";
-import {OracleView} from "./connection-views/oracle/oracle-view";
-import {MariaDbView} from "./connection-views/mariadb/mariadb-view";
-import {ServerView} from "./connection-views/server/server-view";
-import {CommonServices} from "./connection-views/common-services";
-import {INativeDialogService} from "@application/dialogs/inative-dialog-service";
 import {DialogUtil} from "@application/dialogs/dialog-util";
-import {ScaffoldableConnection, ScaffoldingOptionsDialog} from "./scaffolding-options/scaffolding-options-dialog";
+import {INativeDialogService} from "@application/dialogs/inative-dialog-service";
+
+import {CommonServices,IDataConnectionView} from "@windows/data-connection/connection-views";
+import {MssqlView} from "@windows/data-connection/connection-views/mssql";
+import {PostgresqlView} from "@windows/data-connection/connection-views/postgresql";
+import {SqliteView} from "@windows/data-connection/connection-views/sqlite";
+import {MysqlView} from "@windows/data-connection/connection-views/mysql";
+import {OracleView} from "@windows/data-connection/connection-views/oracle";
+import {MariaDbView} from "@windows/data-connection/connection-views/mariadb";
+import {ServerView} from "@windows/data-connection/connection-views/server";
+import {ScaffoldableConnection, ScaffoldingOptionsDialog} from "@windows/data-connection/scaffolding-options";
 
 const serverViewRegistry = new Map<DataConnectionType, Constructable<DatabaseServerConnection>>([
     ["MSSQLServer", MsSqlServerDatabaseServerConnection],

@@ -1,3 +1,5 @@
+import {IObserverLocator} from "aurelia";
+
 import * as monaco from "monaco-editor";
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 // @ts-ignore
@@ -6,13 +8,13 @@ import {IQuickInputService} from "monaco-editor/esm/vs/platform/quickinput/commo
 import {IKeybindingService} from "monaco-editor/esm/vs/platform/keybinding/common/keybinding";
 // @ts-ignore
 import {StandaloneServices} from "monaco-editor/esm/vs/editor/standalone/browser/standaloneServices";
+
 /* eslint-enable @typescript-eslint/ban-ts-comment */
-import {IObserverLocator} from "aurelia";
 import {IDisposable} from "@common";
-import {KeybindingCaps} from "@application/keybindings/keybinding-caps";
-import {AppTheme, EditorThemeSettings} from "@application/themes/app-theme";
-import {MonacoThemeManager} from "./monaco-theme-manager";
-import {parseMonacoKeybindingLabel} from "./monaco-keybinding-label";
+import {KeybindingCaps} from "@application/keybindings";
+import {AppTheme, EditorThemeSettings} from "@application/themes";
+import {MonacoThemeManager} from "@application/editor/monaco/monaco-theme-manager";
+import {parseMonacoKeybindingLabel} from "@application/editor/monaco/monaco-keybinding-label";
 
 export class MonacoEditorUtil {
     public static constructModelUri(scriptId: string): monaco.Uri {

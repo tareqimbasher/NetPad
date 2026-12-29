@@ -1,5 +1,7 @@
 ﻿import {PLATFORM} from "aurelia";
+
 import {watch} from "@aurelia/runtime-html";
+
 import {
     EnvironmentPropertyChangedEvent,
     CommandIds,
@@ -16,9 +18,10 @@ import {
     Settings
 } from "@application";
 import {AppWindows} from "@application/windowing/app-windows";
-import {OutputModel} from "./output-model";
 import {DisposableCollection} from "@common";
 import {FindTextBox} from "@application/find-text-box/find-text-box";
+
+import {OutputModel} from "@windows/main/panes/output-pane/output-model";
 
 export class OutputPane extends Pane {
     public outputModels = new Map<string, OutputModel>();

@@ -1,7 +1,9 @@
 import {customElement, watch} from "aurelia";
+
 import {ISession} from "@application";
 import {FloatingPaneWindowBase, windowTemplate} from "@application/windowing/floating-pane-window-base";
-import {CodePane} from "../main/panes";
+
+import {CodePane} from "@windows/main/panes";
 
 @customElement({
     name: 'floating-window',

@@ -9,10 +9,11 @@ import {
     severityIcon,
     severityTextClass,
 } from "@application";
-import {AppDependenciesCheckDialog} from "@application/app/app-dependencies-check-dialog/app-dependencies-check-dialog";
-import {Workbench} from "../workbench";
+import {AppDependenciesCheckDialog} from "@application/app/app-dependencies-check-dialog";
 import {DialogUtil} from "@application/dialogs/dialog-util";
 import {Util} from "@common";
+
+import {Workbench} from "@windows/main";
 
 export class Statusbar {
     public readonly icon = severityIcon;

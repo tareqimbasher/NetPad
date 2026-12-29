@@ -1,7 +1,8 @@
 import {Constructable, resolve} from "aurelia";
+
 import {IPaneManager, Pane, PaneHost, PaneHostOrientation} from "@application";
-import {WindowBase} from "./window-base";
-import template from "./floating-pane-window-base.html";
+import {WindowBase} from "@application/windowing/window-base";
+import template from "@application/windowing/floating-pane-window-base.html";
 
 export const windowTemplate = template;
 

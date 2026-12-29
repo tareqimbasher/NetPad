@@ -1,4 +1,4 @@
-import {ApiException} from "./api";
+import {ApiException} from "@application/api";
 
 /**
  * The text to show the user for a failure: the backend's reason for a failed request that has one, else `fallback`.

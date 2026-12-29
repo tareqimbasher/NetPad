@@ -1,5 +1,6 @@
 import {DI, IDisposable} from "aurelia";
-import {Keybinding} from "./keybinding";
+
+import {Keybinding} from "@application/keybindings/keybinding";
 
 export interface IKeybindingManager {
     /** The keybindings in effect, kept in sync with the user's settings. */

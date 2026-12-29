@@ -1,10 +1,12 @@
 import {Constructable} from "aurelia";
+
 import {DialogCloseResult, IDialogService} from "@aurelia/dialog";
-import {Dialog} from "./dialog";
-import {OpenDialogs} from "./open-dialogs";
-import {IPromptDialogModel, PromptDialog} from "./prompt-dialog/prompt-dialog";
-import {AskDialog, IAskDialogModel} from "./ask-dialog/ask-dialog";
-import {AlertDialog, IAlertDialogModel} from "./alert-dialog/alert-dialog";
+
+import {Dialog} from "@application/dialogs/dialog";
+import {OpenDialogs} from "@application/dialogs/open-dialogs";
+import {IPromptDialogModel, PromptDialog} from "@application/dialogs/prompt-dialog";
+import {AskDialog, IAskDialogModel} from "@application/dialogs/ask-dialog";
+import {AlertDialog, IAlertDialogModel} from "@application/dialogs/alert-dialog";
 
 export class DialogUtil {
     constructor(@IDialogService private readonly dialogService: IDialogService) {

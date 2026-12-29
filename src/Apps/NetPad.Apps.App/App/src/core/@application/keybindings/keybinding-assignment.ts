@@ -1,6 +1,6 @@
 import {KeyboardShortcutConfiguration, Settings} from "@application/api";
-import {KeyCombo} from "./key-combo";
-import {Keybinding} from "./keybinding";
+import {KeyCombo} from "@application/keybindings/key-combo";
+import {Keybinding} from "@application/keybindings/keybinding";
 
 /**
  * The keybindings, other than the one for `exceptCommandId`, that hold the combination. An unassigned

@@ -1,5 +1,6 @@
 import {DataConnection} from "@application";
-import {IDataConnectionViewComponent} from "./components/idata-connection-view-component";
+
+import {IDataConnectionViewComponent} from "@windows/data-connection/connection-views/components";
 
 export interface IDataConnectionView {
     readonly connection: DataConnection;

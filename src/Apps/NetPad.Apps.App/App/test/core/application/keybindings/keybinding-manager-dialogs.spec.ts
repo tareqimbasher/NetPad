@@ -1,5 +1,7 @@
 import {ILogger} from "aurelia";
+
 import {DialogOpenResult} from "@aurelia/dialog";
+
 import {currentOs} from "@common";
 import {KeybindingManager} from "@application/keybindings/keybinding-manager";
 import {CommandIds} from "@application/commands/command-ids";

@@ -1,8 +1,9 @@
 import {CancellationTokenSource, editor, MarkerSeverity, MarkerTag} from "monaco-editor";
+
 import {IDiagnosticsProvider, IEventBus, MonacoEditorUtil, Settings} from "@application";
-import * as api from "../api";
-import {FeatureProvider} from "./feature-provider";
-import {getScriptModel} from "./common";
+import * as api from "@plugins/omnisharp";
+import {FeatureProvider} from "@plugins/omnisharp/features/feature-provider";
+import {getScriptModel} from "@plugins/omnisharp/features/common";
 
 export class OmnisharpDiagnosticsProvider extends FeatureProvider implements IDiagnosticsProvider {
     private readonly unnecessaryMarkerTag = MarkerTag[MarkerTag.Unnecessary].toLowerCase();

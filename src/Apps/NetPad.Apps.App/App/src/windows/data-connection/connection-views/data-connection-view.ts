@@ -1,4 +1,5 @@
 import {Constructable} from "aurelia";
+
 import {
     DatabaseConnection,
     DatabaseServerConnection,
@@ -15,9 +16,10 @@ import {
     SQLiteDatabaseConnection,
     MariaDbDatabaseConnection,
 } from "@application";
-import {IDataConnectionView} from "./idata-connection-view";
-import {IDataConnectionViewComponent} from "./components/idata-connection-view-component";
 import {Util} from "@common";
+
+import {IDataConnectionView} from "@windows/data-connection/connection-views/idata-connection-view";
+import {IDataConnectionViewComponent} from "@windows/data-connection/connection-views/components";
 
 const connectionTypeMap = new Map<Constructable, DataConnectionType>([
     [MsSqlServerDatabaseConnection, "MSSQLServer"],

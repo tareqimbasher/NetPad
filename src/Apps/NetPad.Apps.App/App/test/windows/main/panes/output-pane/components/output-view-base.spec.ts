@@ -1,12 +1,13 @@
 import {DI, ILogger, Registration} from "aurelia";
-import type {OutputModel} from "../../../../../../src/windows/main/panes/output-pane/output-model";
-import {OutputViewBase} from "../../../../../../src/windows/main/panes/output-pane/components/output-view-base";
+
+import type {OutputModel} from "@windows/main/panes/output-pane/output-model";
+import {OutputViewBase} from "@windows/main/panes/output-pane/components/output-view-base";
 
 jest.mock("@application", () => ({
     ViewModelBase: class {},
 }));
 
-jest.mock("../../../../../../src/windows/main/panes/output-pane/components/results-view/results-view", () => ({
+jest.mock("@windows/main/panes/output-pane/components/results-view/results-view", () => ({
     ResultsView: class {},
 }));
 

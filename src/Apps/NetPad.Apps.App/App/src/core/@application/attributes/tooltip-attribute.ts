@@ -1,5 +1,7 @@
 import {bindable, ILogger} from "aurelia";
+
 import {Tooltip} from "bootstrap";
+
 import {ViewModelBase} from "@application";
 
 /**

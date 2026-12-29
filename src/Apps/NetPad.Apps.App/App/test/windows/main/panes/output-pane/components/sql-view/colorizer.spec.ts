@@ -1,4 +1,4 @@
-import {Colorizer} from "../../../../../../../src/windows/main/panes/output-pane/components/sql-view/colorizer";
+import {Colorizer} from "@windows/main/panes/output-pane/components/sql-view/colorizer";
 
 // Logged entries arrive with their spaces as `&nbsp;`, their quotes as `&quot;` and `&apos;` and their
 // line breaks as `<br/>`.

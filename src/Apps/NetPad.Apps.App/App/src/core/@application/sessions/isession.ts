@@ -1,4 +1,5 @@
 import {DI} from "aurelia";
+
 import {ISessionApiClient, ScriptEnvironment} from "@application";
 
 export interface ISession extends ISessionApiClient {

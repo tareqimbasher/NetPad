@@ -1,6 +1,7 @@
 import * as monaco from "monaco-editor";
+
 import {LogicalKey} from "@common";
-import {KeyCombo} from "@application/keybindings/key-combo";
+import {KeyCombo} from "@application/keybindings";
 
 const namedKeys: Record<string, monaco.KeyCode> = {
     Backspace: monaco.KeyCode.Backspace,

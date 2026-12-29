@@ -1,7 +1,9 @@
 import {ILogger, resolve} from "aurelia";
+
 import {IDialogDom} from "@aurelia/dialog";
+
 import {ViewModelBase} from "@application/view-model-base";
-import {OpenDialogs} from "./open-dialogs";
+import {OpenDialogs} from "@application/dialogs/open-dialogs";
 
 const FADE_MS = 180;
 

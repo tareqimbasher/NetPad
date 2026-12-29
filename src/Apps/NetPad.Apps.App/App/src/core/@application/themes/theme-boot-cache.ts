@@ -1,6 +1,6 @@
 import {ThemeBackground, ThemeMode} from "@application";
-import {AppTheme, ThemeGround} from "./app-theme";
-import {ThemeTokens} from "./theme-tokens";
+import {AppTheme, ThemeGround} from "@application/themes/app-theme";
+import {ThemeTokens} from "@application/themes/theme-tokens";
 
 export interface ThemeBootEntry {
     cssClasses: string;

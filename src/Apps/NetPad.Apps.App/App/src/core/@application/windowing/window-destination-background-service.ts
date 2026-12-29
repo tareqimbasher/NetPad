@@ -2,8 +2,8 @@ import {DisposableCollection} from "@common";
 import {IBackgroundService} from "@application/background-services/ibackground-service";
 import {IEventBus} from "@application/events/ievent-bus";
 import {WindowDeepLinkRequestedEvent} from "@application/api";
-import {IWindowDestinations} from "./iwindow-destinations";
-import {WindowParams} from "./window-params";
+import {IWindowDestinations} from "@application/windowing/iwindow-destinations";
+import {WindowParams} from "@application/windowing/window-params";
 
 /**
  * Completes a deep link that reached a window after it was already open. Shells raise an open

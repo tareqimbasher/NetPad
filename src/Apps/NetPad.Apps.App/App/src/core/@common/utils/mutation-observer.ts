@@ -1,4 +1,5 @@
 import {ILogger} from "aurelia";
+
 import {SubscriptionToken} from "@common";
 
 export class AppMutationObserver {

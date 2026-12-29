@@ -1,7 +1,9 @@
 import {ILogger} from "aurelia";
+
+import {webUtils} from "electron";
+
 import {WithDisposables} from "@common";
 import {IBackgroundService, ISession} from "@application";
-import {webUtils} from "electron";
 
 /**
  * Handles drag-and-drop of `.netpad` files onto the Electron window.

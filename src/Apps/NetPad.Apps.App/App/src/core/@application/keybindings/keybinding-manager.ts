@@ -1,11 +1,12 @@
 import {IDisposable, ILogger} from "aurelia";
+
 import {IEventBus} from "@application/events/ievent-bus";
 import {Settings, SettingsUpdatedEvent} from "@application/api";
-import {ICommandRegistry} from "@application/commands/icommand-registry";
-import {Keybinding} from "./keybinding";
-import {IKeybindingManager} from "./ikeybinding-manager";
-import {resolveKeybindings} from "./builtin-keybindings";
+import {ICommandRegistry} from "@application/commands";
 import {isBlockedByOpenDialog} from "@application/dialogs/dialog-command-rule";
+import {Keybinding} from "@application/keybindings/keybinding";
+import {IKeybindingManager} from "@application/keybindings/ikeybinding-manager";
+import {resolveKeybindings} from "@application/keybindings/builtin-keybindings";
 
 const editableField = "textarea, [contenteditable]:not([contenteditable='false']), input:not([type='button'], "
     + "[type='checkbox'], [type='color'], [type='file'], [type='image'], [type='radio'], [type='range'], "

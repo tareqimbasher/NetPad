@@ -1,4 +1,4 @@
-import {ICommandPalette} from "./icommand-palette";
+import {ICommandPalette} from "@application/command-palette/icommand-palette";
 
 /**
  * Holds the command palette's state.

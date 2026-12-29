@@ -1,8 +1,11 @@
 ﻿import {bindable, ILogger, IObserverLocator} from "aurelia";
+
+import * as monaco from "monaco-editor";
+
 import {IDisposable} from "@common";
 import {EditorThemeSettings, MonacoEditorUtil, Settings} from "@application";
-import * as monaco from "monaco-editor";
-import {editorThemeSettings} from "../editor-theme-settings";
+
+import {editorThemeSettings} from "@windows/settings";
 
 export class StyleOptionsSettings {
     @bindable public settings: Settings;
